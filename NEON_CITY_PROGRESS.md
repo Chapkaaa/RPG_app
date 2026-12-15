@@ -4,7 +4,7 @@ Second app `app.liferpg.neon` ("Life RPG Neon"). Plan: `prompts/NEON_CITY_MASTER
 
 | Phase | What | Status | Commit | versionCode | Not verified |
 |---|---|---|---|---|---|
-| 0 | Second app id/name, doc fixes, progress + copy registry, backup import test | code done; build pending on Mac | see `git log` (`Neon 0:`) | — (set by build-release.sh) | Gradle build, tests, lint, APK: the cloud session has no Android SDK and no access to Google Maven |
+| 0 | Second app id/name, doc fixes, progress + copy registry, backup import test | done (built on the Mac) | `Neon 0:` | 12 (0.7.0-neon.0) | Run on the S21 |
 | A | Miss twice, comeback quest, Static number, crits, `LegendSigned` model | not started | | | |
 | B | Game section, character creation, Dossier, vows, weekly note | not started | | | |
 | C | Weekly board, chests, inventory, consumables | not started | | | |
@@ -15,7 +15,7 @@ Second app `app.liferpg.neon` ("Life RPG Neon"). Plan: `prompts/NEON_CITY_MASTER
 
 ## Baseline (phase 0)
 - Imported from the original app at 0.6.1 (versionCode 11), Room v8, 178 `@Test` methods (counted, not yet run in this repo).
-- To do on the Mac before phase A: `./gradlew :game-engine:test testDebugUnitTest lintRelease`, then `scripts/build-release.sh phase-neon0 0.7.0-neon.0`; record results here.
+- Mac, 2026-12-15: `:game-engine:test testDebugUnitTest lintRelease` green, 178 tests, 0 failed; strict lint clean. APK `releases/life-rpg-neon-0.7.0-neon.0-phase-neon0.apk`, package `app.liferpg.neon`, versionCode 12, cert SHA-256 64:b5:d7:32…7e:b3.
 
 ## Open gaps carried forward
 - Existing generated events (rollover, missed, clean day, reconciled finance/notes/metrics) still use random ids (sync gap 1 in `05_DATA_AND_SYNC.md`). Not touched by Neon City (N7).
