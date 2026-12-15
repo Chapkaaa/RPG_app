@@ -90,6 +90,8 @@ abstract class DataBindsModule {
     @Binds @IntoSet abstract fun notesBackup(impl: app.liferpg.core.data.backup.NotesBackupContributor): BackupContributor
     @Binds abstract fun wardrobe(impl: app.liferpg.core.data.wardrobe.WardrobeRepositoryImpl): app.liferpg.core.data.wardrobe.WardrobeRepository
     @Binds abstract fun character(impl: app.liferpg.core.data.neon.CharacterRepositoryImpl): app.liferpg.core.data.neon.CharacterRepository
+    @Binds abstract fun quests(impl: app.liferpg.core.data.neon.QuestRepositoryImpl): app.liferpg.core.data.neon.QuestRepository
+    @Binds @IntoSet abstract fun questsCatchUp(impl: app.liferpg.core.data.neon.QuestRepositoryImpl): app.liferpg.core.data.game.CatchUpListener
     @Binds @IntoSet abstract fun wardrobeBackup(impl: app.liferpg.core.data.backup.WardrobeBackupContributor): BackupContributor
     @Binds @IntoSet abstract fun metricsReporter(impl: app.liferpg.core.data.progress.MetricsReporter): app.liferpg.core.data.notify.AppStartHook
     @Binds @IntoSet abstract fun financeBackup(impl: app.liferpg.core.data.backup.FinanceBackupContributor): BackupContributor

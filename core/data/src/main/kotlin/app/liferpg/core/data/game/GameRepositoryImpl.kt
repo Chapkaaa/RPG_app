@@ -269,6 +269,8 @@ class GameRepositoryImpl @Inject constructor(
             _toasts.tryEmit(GameToast.Crit(xp))
         }
         if (effects.any { it.reason == app.liferpg.game.Reason.COMEBACK_COMPLETED && it.kind == EffectKind.NOTE }) _toasts.tryEmit(GameToast.ComebackDone)
+        effects.filter { it.reason == app.liferpg.game.Reason.QUEST_PROGRESS }.forEach { _toasts.tryEmit(GameToast.Quest(it.amount, it.value ?: it.amount)) }
+        if (effects.any { it.kind == EffectKind.CHEST && it.reason == app.liferpg.game.Reason.CHEST_DROPPED }) _toasts.tryEmit(GameToast.ChestDropped)
         // achievements: announce each id once ever (a replay never re-announces)
         val ids = effects.filter { it.kind == EffectKind.ACHIEVEMENT }.mapNotNull { it.sourceId }
         if (ids.isNotEmpty()) {
@@ -298,7 +300,7 @@ class GameRepositoryImpl @Inject constructor(
     private suspend fun <T> io(block: suspend () -> T): T = withContext(Dispatchers.IO) { block() }
 
     companion object {
-        const val ENGINE_VERSION = 5 // v5: Neon City phase B (vow votes, LegendRevised); v4: phase A (miss twice, legend, Static, comeback, crits)
+        const val ENGINE_VERSION = 6 // v6: phase C (board, quests, chests, inventory, tally); v5: Neon City phase B (vow votes, LegendRevised); v4: phase A (miss twice, legend, Static, comeback, crits)
         const val MAX_CATCH_UP_DAYS = 400
         private const val KEY_SNAPSHOT = "game.snapshot"
         private const val KEY_FINGERPRINT = "game.fingerprint"

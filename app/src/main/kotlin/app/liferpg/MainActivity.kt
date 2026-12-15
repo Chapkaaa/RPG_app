@@ -83,6 +83,8 @@ class MainActivity : AppCompatActivity() {
                         val text = when (t) {
                             is GameToast.Crit -> stringResource(R.string.toast_crit, t.xp.toInt())
                             GameToast.ComebackDone -> stringResource(R.string.toast_comeback, viewModel.economy.comeback.rewardHp)
+                            is GameToast.Quest -> stringResource(R.string.toast_quest, t.progress.toInt(), t.target.toInt())
+                            GameToast.ChestDropped -> stringResource(R.string.toast_chest)
                         }
                         LrToast(
                             text, LrToastKind.Success,

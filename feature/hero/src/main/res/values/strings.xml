@@ -197,4 +197,20 @@
     <string name="reason_comeback_expired">Comeback quest expired. No penalty</string>
     <string name="reason_static">Static</string>
     <string name="mod_crit">crit ×%1$s</string>
+    <string name="reason_board">New quest board</string>
+    <string name="reason_quest_accepted">Quest accepted</string>
+    <string name="reason_quest_rerolled">Quest card replaced</string>
+    <string name="reason_quest_progress">Quest progress</string>
+    <string name="reason_quest_completed">Quest done</string>
+    <string name="reason_quest_expired">Quest ended unfinished. No penalty</string>
+    <string name="reason_unavailable">Not available</string>
+    <string name="reason_weekly_chest">All three quests done: weekly chest</string>
+    <string name="reason_chest_dropped">Chest found</string>
+    <string name="reason_chest_opened">Chest opened</string>
+    <string name="reason_loot">From a chest</string>
+    <string name="reason_item_bought">Item bought</string>
+    <string name="reason_item_used">Item used</string>
+    <string name="reason_streak_freeze">Streak freeze: %1$s</string>
+    <string name="mod_focus">focus ×%1$s</string>
+    <string name="wardrobe_claim">Take for a voucher</string>
 </resources>

@@ -39,9 +39,12 @@ fun GameScreen(
     onBack: () -> Unit,
     onCreateCharacter: () -> Unit,
     onOpenHeroSheet: () -> Unit,
+    onOpenWardrobe: () -> Unit,
     vm: GameViewModel = hiltViewModel(),
 ) {
     val ui by vm.ui.collectAsStateWithLifecycle()
+    val tiers by vm.tiers.collectAsStateWithLifecycle()
+    val loot by vm.loot.collectAsStateWithLifecycle()
     LrScaffold(title = stringResource(R.string.game_title), onBack = onBack) { pad ->
         Column(
             Modifier.padding(pad).verticalScroll(rememberScrollState()).padding(LrSpacing.screen),
@@ -52,6 +55,8 @@ fun GameScreen(
                 CharacterGate(onCreateCharacter)
             } else {
                 ui.comeback?.let { ComebackBanner(ui) }
+                BoardCard(ui, tiers, vm::pickTier, { vm.accept(it) }, { vm.reroll(it) })
+                InventoryCard(ui, loot, { vm.openChest() }, vm::dismissLoot, { vm.buy(it) }, { id, st -> vm.use(id, st) }, onOpenWardrobe)
                 Dossier(ui)
                 ui.note?.let { WeeklyNoteCard(it) }
             }

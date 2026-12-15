@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0-neon.3 — Phase C of Neon City: weekly board, chests, inventory
+
+- **Quest board** in the Game section every week: five cards from your own last four weeks. Pick a tier (Bronze, Silver, Gold) and accept up to three until Thursday; one card can be replaced. Unfinished quests just end on Sunday, no penalty.
+- Finished quests give XP to their district and credits; all three give a weekly chest. Hard habits and tasks sometimes drop a chest too.
+- **Chests** give credits, consumables, wardrobe vouchers or shards (five shards = a legendary voucher). Take an item for a voucher in the wardrobe.
+- **Consumables**: streak freeze, recovery potion, focus scroll, extra board reroll.
+- Toasts "Quest: 3/5" and "Chest in the inventory" in the tools (same switch).
+
 ## 0.7.0-neon.2 — Phase B of Neon City: Game section and character
 
 - **Tap the hero on the Hub** to open the new Game section. The hero sheet, wardrobe, achievements and economy log are one tap further ("Hero sheet").

@@ -211,3 +211,18 @@ One line per non-obvious decision. Newest at the bottom of each phase.
 - **Hold to sign** = 2 s (`CharacterConfig.holdToSignMillis`); accessibility services get a plain "Sign" click action. Quick start fills every recommendation and jumps to the signing step (the hold stays).
 - **Game toasts** (crit, comeback done) go through `GameRepository.gameToasts`, live play only, switch `NotificationPrefs.gameToasts` (Settings → Notifications → Game toasts), default on.
 - `ENGINE_VERSION` 4 → 5 (new `vowVotes` state): every install replays once. No change for history before a character exists.
+
+## 0.7 — Neon City, phase C (weekly board, chests, inventory)
+
+- **Board = 5 cards: 4 districts + 1 wild.** The spec says "one per district + 1 wild" and also "5 offers"; with 5 stats in use the district with the largest 4-week average of actions is left out (it needs the push least). Unused stats (no live habit or open task) give their place to more wild cards. 3 reserve cards in the event for rerolls (taken in order).
+- **Board is written by the app, not by the rollover** (`QuestRepository.ensureBoard`, after every catch-up and when the Game section opens): first time in an ISO week with a character and no vacation, id `board:<weekId>` (N6/N7). The engine ignores a second board for the same week and any board whose week is not the event's week. A character signed mid-week gets a board at once.
+- **Baselines come from `HeroState.tally`**: per-week counts of quest metrics over **all history** (not only after the legend), last 4 closed weeks kept. So a veteran's first board already fits their norm. Day metrics ("days with …") cap at 7.
+- **Metrics** (`QuestMetrics.hits`): one event can count for several keys; multi-stat events count for each stat (N8). Progress counts only events after `QuestAccepted` in the same week.
+- Targets: Bronze `ceil(b)`, Silver `ceil(1.25b)` and ≥ Bronze+1, Gold `ceil(1.5b)` and ≥ Bronze+2, Bronze ≥ `boardMinTarget` (2). Night shift: ×0.8 for 28 days after signing. Accept and reroll until Thursday inclusive; unfinished quests vanish at the new week without penalty.
+- **Quest reward (N9)** is flat XP to the card's stat(s), past the soft cap and buffs; wild cards pay the source's stats or all five. 3/3 done → weekly chest.
+- **Chests**: id-based (`chest:<eventId>`, `chest:<week>:week`, `chest:<week>:<offer>:gold`); drop and loot rolls use `GameRng(legendSeed, chestId, purpose)`, so a replay gives the same chests and loot. Hard habit/task 8 % after the legend.
+- **Loot** (spec § 8): 60 % CR 50–200, 25 % consumable, 12 % wardrobe voucher (common 60 / rare 30 / epic 10), 3 % shard; 5 shards = legendary voucher. **Vouchers** instead of concrete wardrobe items: the catalog lives in Room, the engine must not depend on it. The wardrobe takes a voucher via `ItemPurchased(voucher = rarity)` (no credits).
+- **Consumables** (`ConsumableBought` / `ItemUsed`, prices in `ConsumableConfig`): freeze 300 (max 2, works by itself after the rest token, keeps the miss-twice counter; habit streaks follow `HabitRules`), potion 200 (+20 HP, once a day), focus 250 (+10 % XP for one stat for the game day, a rule modifier before buffs), reroll 150. An item at its limit from a chest becomes 100 CR.
+- **Undo (N12)**: the inventory is rebuilt by replay; using or opening what is not there is refused (`ITEM_REFUSED`), so it never goes below 0.
+- Toasts "Quest: N/M" and "Chest" go through `GameToast` with the same switch. Items and chests stay out of the economy log (Game section only).
+- `ENGINE_VERSION` 5 → 6 (tally, board, inventory state).

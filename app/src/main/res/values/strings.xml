@@ -4,4 +4,6 @@
     <!-- Neon City 0.7 -->
     <string name="toast_crit">Critical hit · +%1$d XP</string>
     <string name="toast_comeback">Comeback quest done · +%1$d HP</string>
+    <string name="toast_quest">Quest: %1$d/%2$d</string>
+    <string name="toast_chest">Chest in the inventory.</string>
 </resources>

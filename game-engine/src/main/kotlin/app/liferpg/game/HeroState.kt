@@ -76,6 +76,22 @@ data class HeroState(
     /** Critical hits on [critDay] (daily limit). */
     val critDay: String? = null,
     val critsToday: Int = 0,
+    /** Weekly quest board of the current ISO week (spec § 5). */
+    val board: WeekBoard? = null,
+    /** Template ids of the previous week's board (no repeat two weeks in a row). */
+    val lastBoardTemplates: Set<String> = emptySet(),
+    /** Quest-metric counts: current week + up to 4 closed weeks (baselines). Counted from all history. */
+    val tally: WeekTally? = null,
+    val pastTallies: List<WeekTally> = emptyList(),
+    /** Unopened chests. */
+    val chests: List<Chest> = emptyList(),
+    /** Consumables and wardrobe vouchers by id ([Items]). Never below 0. */
+    val inventory: Map<String, Int> = emptyMap(),
+    val shards: Int = 0,
+    val potionDay: String? = null,
+    /** Focus scroll: +XP for [focusStat] on [focusDay]. */
+    val focusDay: String? = null,
+    val focusStat: Stat? = null,
 
     /** Last processed event; a new event sorting before it forces a full replay. */
     val lastKey: EventKey? = null,

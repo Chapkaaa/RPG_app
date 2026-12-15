@@ -29,6 +29,9 @@ data class HeroSnapshot(
 sealed interface GameToast {
     data class Crit(val xp: Long) : GameToast
     data object ComebackDone : GameToast
+    /** Weekly quest progress "Quest: 3/5". */
+    data class Quest(val progress: Long, val target: Long) : GameToast
+    data object ChestDropped : GameToast
 }
 
 /** A level-up worth a one-time celebration (shown once per level, never on replays). */

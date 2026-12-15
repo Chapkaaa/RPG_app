@@ -43,6 +43,7 @@ class GameEngine(
     fun apply(state: HeroState, event: GameEvent): Step {
         val b = Builder(state, event)
         b.touchWeek()
+        b.rotateQuestWeek()
         when (event) {
             is HabitCompleted -> b.habitCompleted(event)
             is HabitMissed -> b.habitMissed(event)
@@ -68,6 +69,12 @@ class GameEngine(
             is MetricsObserved -> b.metrics.putAll(event.metrics)
             is LegendSigned -> b.legendSigned(event)
             is LegendRevised -> b.legendRevised(event)
+            is BoardGenerated -> b.boardGenerated(event)
+            is QuestAccepted -> b.questAccepted(event)
+            is QuestRerolled -> b.questRerolled(event)
+            is ChestOpened -> b.chestOpened(event)
+            is ConsumableBought -> b.consumableBought(event)
+            is ItemUsed -> b.itemUsed(event)
         }
         if (event is PositiveAction) {
             if (b.lastPositiveDay != event.day) b.inc(Keys.ACTIVE_DAYS)
@@ -170,6 +177,16 @@ class GameEngine(
         var idleDays = orig.idleDays
         var critDay = orig.critDay
         var critsToday = orig.critsToday
+        var board = orig.board
+        var lastBoardTemplates = orig.lastBoardTemplates
+        var tally = orig.tally
+        val pastTallies = orig.pastTallies.toMutableList()
+        val chests = orig.chests.toMutableList()
+        val inventory = orig.inventory.toMutableMap()
+        var shards = orig.shards
+        var potionDay = orig.potionDay
+        var focusDay = orig.focusDay
+        var focusStat = orig.focusStat
         /** One crit roll per event, even when the event credits XP more than once. */
         private var critRolled = false
         val effects = ArrayList<Effect>()
@@ -199,6 +216,9 @@ class GameEngine(
             unlocked = unlocked.toMap(), relapsedHabits = relapsed.toSet(),
             legend = legend, vowVotes = vowVotes.toMap(), staticCharge = staticCharge, comeback = comeback, comebackHpDay = comebackHpDay,
             missStreaks = missStreaks.toMap(), idleDays = idleDays, critDay = critDay, critsToday = critsToday,
+            board = board, lastBoardTemplates = lastBoardTemplates, tally = tally, pastTallies = pastTallies.toList(),
+            chests = chests.toList(), inventory = inventory.filterValues { it > 0 }, shards = shards, potionDay = potionDay,
+            focusDay = focusDay, focusStat = focusStat,
             lastKey = event.key, eventCount = orig.eventCount + 1,
         )
 
@@ -238,6 +258,10 @@ class GameEngine(
             val mods = ruleModifiers.toMutableList()
             var raw = base.toDouble()
             ruleModifiers.forEach { raw = raw * it.percent / 100.0 }
+            if (focusDay == event.day && focusStat != null && (focusStat == stat || focusStat in extraStats)) {
+                mods += Modifier(ModifierCode.FOCUS, config.consumables.focusXpPercent)
+                raw = raw * config.consumables.focusXpPercent / 100.0
+            }
             if (rollCrit()) {
                 mods += Modifier(ModifierCode.CRIT, config.surprise.critMultiplierPercent)
                 raw = raw * config.surprise.critMultiplierPercent / 100.0
@@ -322,7 +346,7 @@ class GameEngine(
             val bonus = minOf(config.streakBonusCapPercent, config.streakBonusPercentPerPeriod * (e.streak - 1).coerceAtLeast(0))
             val mods = if (bonus > 0) listOf(Modifier(ModifierCode.STREAK, 100 + bonus)) else emptyList()
             gainXpFor(config.base(e.difficulty), statsOf(e.stat, e.stats), Reason.HABIT_COMPLETED, e.habitId, e.habitName, e.streak.toLong(), mods)
-            if (e.difficulty == Difficulty.HARD) changeHp(config.hardCompletionHp, Reason.HARD_COMPLETION, e.habitId, e.habitName)
+            if (e.difficulty == Difficulty.HARD) { changeHp(config.hardCompletionHp, Reason.HARD_COMPLETION, e.habitId, e.habitName); rollHardChest() }
         }
 
         fun habitMissed(e: HabitMissed) {
@@ -352,6 +376,11 @@ class GameEngine(
                 if (i == 0 && restTokens > 0) {
                     restTokens -= 1
                     emit(EffectKind.REST_TOKEN, Reason.REST_TOKEN_USED, -1, sourceId = m.habitId, sourceName = m.habitName, day = day)
+                    return@forEachIndexed
+                }
+                if ((inventory[Items.FREEZE] ?: 0) > 0) {
+                    takeItem(Items.FREEZE, Reason.STREAK_FREEZE_USED, day)
+                    note(Reason.STREAK_FREEZE_USED, m.habitId, m.habitName, day = day)
                     return@forEachIndexed
                 }
                 // always logged, even when HP/stat are already at 0 and nothing else changes
@@ -397,7 +426,7 @@ class GameEngine(
                 if (overdue) add(Modifier(ModifierCode.OVERDUE, config.overdueTaskPercent))
             }
             gainXpFor(config.base(d), stats, reason, id, title, ruleModifiers = mods)
-            if (d == Difficulty.HARD) changeHp(config.hardCompletionHp, Reason.HARD_COMPLETION, id, title)
+            if (d == Difficulty.HARD) { changeHp(config.hardCompletionHp, Reason.HARD_COMPLETION, id, title); rollHardChest() }
         }
 
         // ---- notes
@@ -585,6 +614,221 @@ class GameEngine(
             }
         }
 
+        // ---- Neon City (0.7) phase C: weekly board, quests, chests, inventory
+
+        /** New ISO week: close the tally and drop last week's board (no penalty, spec § 5.1). */
+        fun rotateQuestWeek() {
+            val week = GameClock.weekId(LocalDate.parse(event.day))
+            val t = tally
+            if (t == null) tally = WeekTally(week)
+            else if (week > t.weekId) {
+                pastTallies += t
+                while (pastTallies.size > config.quest.baselineWeeks) pastTallies.removeAt(0)
+                tally = WeekTally(week)
+            }
+            val bd = board ?: return
+            if (week <= bd.weekId) return
+            bd.accepted.filterValues { !it.done }.keys.forEach { note(Reason.QUEST_EXPIRED, it) }
+            lastBoardTemplates = bd.offers.map { it.templateId }.toSet()
+            board = null
+        }
+
+        fun boardGenerated(e: BoardGenerated) {
+            if (!storyOn() || legend == null) return
+            if (e.weekId != GameClock.weekId(LocalDate.parse(e.day))) return
+            if (board?.weekId == e.weekId) return
+            board = WeekBoard(e.weekId, e.offers, e.reserve)
+            note(Reason.BOARD_GENERATED, sourceName = e.weekId, value = e.offers.size.toLong())
+        }
+
+        fun questAccepted(e: QuestAccepted) {
+            val bd = board
+            val offer = bd?.offers?.firstOrNull { it.offerId == e.offerId }
+            val ok = bd != null && offer != null && bd.weekId == e.weekId && e.offerId !in bd.accepted &&
+                bd.accepted.size < config.quest.acceptMax && BoardGenerator.canAccept(e.day, config.quest)
+            if (!ok) { note(Reason.QUEST_REJECTED, e.offerId); return }
+            board = bd!!.copy(accepted = bd.accepted + (e.offerId to AcceptedQuest(e.tier, offer!!.target(e.tier))))
+            note(Reason.QUEST_ACCEPTED, e.offerId, offer.templateId, value = e.tier.ordinal.toLong())
+        }
+
+        fun questRerolled(e: QuestRerolled) {
+            val bd = board
+            val i = bd?.offers?.indexOfFirst { it.offerId == e.offerId } ?: -1
+            val ok = bd != null && bd.weekId == e.weekId && i >= 0 && e.offerId !in bd.accepted &&
+                bd.rerollsUsed < config.quest.rerollsPerWeek + bd.extraRerolls && bd.rerollsUsed < bd.reserve.size &&
+                BoardGenerator.canAccept(e.day, config.quest)
+            if (!ok) { note(Reason.QUEST_REJECTED, e.offerId); return }
+            val next = bd!!.reserve[bd.rerollsUsed]
+            board = bd.copy(offers = bd.offers.toMutableList().also { it[i] = next }, rerollsUsed = bd.rerollsUsed + 1)
+            note(Reason.QUEST_REROLLED, next.offerId, next.templateId)
+        }
+
+        /** Counts this event for the tally (all history) and for accepted quests (after acceptance, N8). */
+        private fun countQuests() {
+            val hits = QuestMetrics.hits(event, legend, config.dailyNoteMinWords)
+            if (hits.isEmpty()) return
+            tally?.let { t ->
+                val counts = t.counts.toMutableMap()
+                val days = t.lastDay.toMutableMap()
+                hits.distinct().forEach { k ->
+                    if (k.startsWith("vow:")) return@forEach
+                    if (QuestMetrics.isDayKey(k)) { if (days[k] == event.day) return@forEach; days[k] = event.day }
+                    counts[k] = (counts[k] ?: 0) + 1
+                }
+                tally = t.copy(counts = counts, lastDay = days)
+            }
+            val bd = board ?: return
+            if (!storyOn()) return
+            var changed = false
+            val accepted = bd.accepted.mapValues { (offerId, q) ->
+                if (q.done) return@mapValues q
+                val offer = bd.offers.firstOrNull { it.offerId == offerId } ?: return@mapValues q
+                var next = q
+                if (offer.metric == QuestMetrics.VOW_EACH) {
+                    val seen = q.seen + hits.filter { it.startsWith("vow:") }
+                    if (seen.size != q.seen.size) next = q.copy(seen = seen, progress = seen.size)
+                } else if (offer.metric in hits) {
+                    if (QuestMetrics.isDayKey(offer.metric) || offer.templateId.endsWith("_days")) {
+                        if (q.lastDay != event.day) next = q.copy(progress = q.progress + 1, lastDay = event.day)
+                    } else next = q.copy(progress = q.progress + 1)
+                }
+                if (next === q) return@mapValues q
+                changed = true
+                emit(EffectKind.NOTE, Reason.QUEST_PROGRESS, minOf(next.progress, next.target).toLong(), sourceId = offerId, sourceName = offer.templateId, value = next.target.toLong())
+                if (next.progress >= next.target) next = next.copy(done = true).also { completeQuest(bd.weekId, offer, it) }
+                next
+            }
+            if (!changed) return
+            var nb = bd.copy(accepted = accepted)
+            if (!nb.weeklyChest && nb.accepted.size >= config.quest.acceptMax && nb.accepted.values.all { it.done }) {
+                nb = nb.copy(weeklyChest = true)
+                note(Reason.WEEKLY_CHEST, sourceName = nb.weekId)
+                dropChest("chest:${nb.weekId}:week")
+            }
+            board = nb
+        }
+
+        /** Quest reward (N9): XP to the district stat(s), past the soft cap and without buffs. */
+        private fun completeQuest(weekId: String, offer: QuestOffer, q: AcceptedQuest) {
+            val tier = q.tier.ordinal
+            note(Reason.QUEST_COMPLETED, offer.offerId, offer.templateId, value = tier.toLong())
+            val xp = config.quest.tierXp.getOrElse(tier) { 0 }
+            if (xp > 0) {
+                totalXp += xp
+                emit(EffectKind.XP, Reason.QUEST_COMPLETED, xp, offer.rewardStats.firstOrNull(), sourceId = offer.offerId, sourceName = offer.templateId)
+                offer.rewardStats.zip(splitEvenly(xp, offer.rewardStats.size)).forEach { (st, share) ->
+                    if (share <= 0) return@forEach
+                    statXp[st] = (statXp[st] ?: 0) + share
+                    statLastGainDay[st] = maxOf(statLastGainDay[st] ?: event.day, event.day)
+                    decayWindows.remove(st)
+                    emit(EffectKind.STAT_XP, Reason.QUEST_COMPLETED, share, st, sourceId = offer.offerId)
+                }
+            }
+            val cr = config.quest.tierCredits.getOrElse(tier) { 0 }
+            if (cr > 0) { credits += cr; emit(EffectKind.CREDITS, Reason.QUEST_COMPLETED, cr, sourceId = offer.offerId) }
+            val lg = legend ?: return
+            if (q.tier == QuestTier.GOLD) {
+                val chestId = "chest:$weekId:${offer.offerId}:gold"
+                if (GameRng.of(lg.seed, chestId, "gold_chest").chance(config.quest.goldChestPercent)) dropChest(chestId)
+            }
+        }
+
+        private fun rollHardChest() {
+            val lg = legend ?: return
+            if (!storyOn() || event.occurredAt < lg.signedAt) return
+            val chestId = "chest:${event.id}"
+            if (GameRng.of(lg.seed, chestId, "hard_chest").chance(config.surprise.hardChestPercent)) dropChest(chestId)
+        }
+
+        private fun dropChest(chestId: String) {
+            if (chests.any { it.chestId == chestId }) return
+            chests += Chest(chestId, event.day)
+            emit(EffectKind.CHEST, Reason.CHEST_DROPPED, 1, sourceId = chestId)
+        }
+
+        fun chestOpened(e: ChestOpened) {
+            val lg = legend
+            val chest = chests.firstOrNull { it.chestId == e.chestId }
+            if (lg == null || chest == null) { note(Reason.ITEM_REFUSED, e.chestId); return }
+            chests.remove(chest)
+            emit(EffectKind.CHEST, Reason.CHEST_OPENED, -1, sourceId = e.chestId)
+            val sp = config.surprise
+            val rng = GameRng.of(lg.seed, e.chestId, "loot")
+            val roll = rng.nextInt(100)
+            when {
+                roll < sp.lootCreditsBand -> lootCredits(sp.lootCreditsMin + rng.nextInt((sp.lootCreditsMax - sp.lootCreditsMin + 1).toInt()), e.chestId)
+                roll < sp.lootConsumableBand -> {
+                    val item = Items.CONSUMABLES[rng.nextInt(Items.CONSUMABLES.size)]
+                    val max = config.consumables.maxHeld[item]
+                    if (max != null && (inventory[item] ?: 0) >= max) lootCredits(config.consumables.overflowCredits, e.chestId)
+                    else giveItem(item, Reason.LOOT, e.chestId)
+                }
+                roll < sp.lootVoucherBand -> {
+                    val r = rng.nextInt(100)
+                    val rarity = when { r < sp.voucherCommonBand -> Rarity.COMMON; r < sp.voucherRareBand -> Rarity.RARE; else -> Rarity.EPIC }
+                    giveItem(Items.voucher(rarity), Reason.LOOT, e.chestId)
+                }
+                else -> {
+                    shards += 1
+                    emit(EffectKind.ITEM, Reason.LOOT, 1, sourceId = SHARD, sourceName = e.chestId, value = shards.toLong())
+                    if (shards >= sp.shardsForLegendary) {
+                        shards -= sp.shardsForLegendary
+                        emit(EffectKind.ITEM, Reason.LOOT, -sp.shardsForLegendary.toLong(), sourceId = SHARD, value = shards.toLong())
+                        giveItem(Items.voucher(Rarity.LEGENDARY), Reason.LOOT, e.chestId)
+                    }
+                }
+            }
+        }
+
+        private fun lootCredits(cr: Long, chestId: String) {
+            credits += cr
+            emit(EffectKind.CREDITS, Reason.LOOT, cr, sourceId = chestId)
+        }
+
+        private fun giveItem(item: String, reason: Reason, source: String? = null) {
+            inventory[item] = (inventory[item] ?: 0) + 1
+            emit(EffectKind.ITEM, reason, 1, sourceId = item, sourceName = source, value = inventory[item]!!.toLong())
+        }
+
+        /** Takes one; false (nothing changes) when there is none: the inventory never goes below 0 (N12). */
+        private fun takeItem(item: String, reason: Reason, day: String = event.day): Boolean {
+            val have = inventory[item] ?: 0
+            if (have <= 0) return false
+            inventory[item] = have - 1
+            emit(EffectKind.ITEM, reason, -1, sourceId = item, value = (have - 1).toLong(), day = day)
+            return true
+        }
+
+        fun consumableBought(e: ConsumableBought) {
+            val price = config.consumables.prices[e.itemId]
+            val max = config.consumables.maxHeld[e.itemId]
+            when {
+                price == null || legend == null -> note(Reason.ITEM_REFUSED, e.itemId)
+                max != null && (inventory[e.itemId] ?: 0) >= max -> note(Reason.ITEM_REFUSED, e.itemId)
+                price > credits -> note(Reason.NOT_ENOUGH_CREDITS, e.itemId, value = price)
+                else -> {
+                    credits -= price
+                    emit(EffectKind.CREDITS, Reason.ITEM_BOUGHT, -price, sourceId = e.itemId)
+                    giveItem(e.itemId, Reason.ITEM_BOUGHT)
+                }
+            }
+        }
+
+        fun itemUsed(e: ItemUsed) {
+            val ok = when (e.itemId) {
+                Items.POTION -> potionDay != e.day
+                Items.FOCUS -> e.stat != null && focusDay != e.day
+                Items.REROLL -> board != null
+                else -> false // the streak freeze works by itself; vouchers go through the wardrobe
+            }
+            if (!ok || !takeItem(e.itemId, Reason.ITEM_USED)) { note(Reason.ITEM_REFUSED, e.itemId); return }
+            when (e.itemId) {
+                Items.POTION -> { potionDay = e.day; changeHp(config.consumables.potionHp, Reason.ITEM_USED, e.itemId) }
+                Items.FOCUS -> { focusDay = e.day; focusStat = e.stat; note(Reason.ITEM_USED, e.itemId, value = e.stat!!.ordinal.toLong()) }
+                Items.REROLL -> board = board?.let { it.copy(extraRerolls = it.extraRerolls + 1) }
+            }
+        }
+
         // ---- misc
         fun achievement(e: AchievementUnlocked) {
             if (e.xp > 0) {
@@ -598,6 +842,12 @@ class GameEngine(
         }
 
         fun purchase(e: ItemPurchased) {
+            e.voucher?.let { r ->
+                if ((inventory[Items.voucher(r)] ?: 0) <= 0) { note(Reason.ITEM_REFUSED, e.itemId); return }
+                takeItem(Items.voucher(r), Reason.ITEM_PURCHASED)
+                note(Reason.ITEM_PURCHASED, e.itemId)
+                return
+            }
             if (e.price > credits) { note(Reason.NOT_ENOUGH_CREDITS, e.itemId, value = e.price); return }
             credits -= e.price
             emit(EffectKind.CREDITS, Reason.ITEM_PURCHASED, -e.price, sourceId = e.itemId)
@@ -650,6 +900,7 @@ class GameEngine(
         }
 
         fun finish(): Step {
+            countQuests()
             evaluateAchievements()
             val next = snapshot()
             val levelBefore = levels.levelFor(orig.totalXp)
@@ -670,5 +921,7 @@ class GameEngine(
 
     companion object {
         private const val MAX_REFUNDABLE = 50
+        /** Effect sourceId for legendary shards. */
+        const val SHARD = "shard"
     }
 }

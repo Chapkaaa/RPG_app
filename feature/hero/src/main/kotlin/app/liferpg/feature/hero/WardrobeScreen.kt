@@ -77,6 +77,10 @@ class WardrobeViewModel @Inject constructor(
     fun selectSlot(s: WardrobeSlot) { handle[KEY_SLOT] = s; handle[KEY_PREVIEW] = null }
     fun togglePreview(id: String) { handle[KEY_PREVIEW] = if (preview.value == id) null else id }
 
+    fun claim(id: String) = viewModelScope.launch {
+        if (wardrobe.claim(id)) wardrobe.equip(id)
+    }
+
     fun buy(id: String) = viewModelScope.launch {
         if (wardrobe.buy(id) == BuyResult.BOUGHT) wardrobe.equip(id)
         handle[KEY_PREVIEW] = null
@@ -159,7 +163,7 @@ fun WardrobeScreen(onBack: () -> Unit, viewModel: WardrobeViewModel = hiltViewMo
             s.items.filter { it.item.slot == slot }.forEach { v ->
                 ItemCard(v, lang, selected = v.item.id == preview, unlocked = viewModel.unlockedAchievements,
                     onTry = { viewModel.togglePreview(v.item.id) },
-                    onBuy = { confirm = v }, onEquip = { viewModel.equip(v.item.id) }, onUnequip = { viewModel.unequip(v.item.slot) })
+                    onBuy = { confirm = v }, canClaim = s.canClaim(v), onClaim = { viewModel.claim(v.item.id) }, onEquip = { viewModel.equip(v.item.id) }, onUnequip = { viewModel.unequip(v.item.slot) })
             }
         }
     }
@@ -179,7 +183,7 @@ fun WardrobeScreen(onBack: () -> Unit, viewModel: WardrobeViewModel = hiltViewMo
 @Composable
 private fun ItemCard(
     v: ItemView, lang: String, selected: Boolean, unlocked: Set<String>,
-    onTry: () -> Unit, onBuy: () -> Unit, onEquip: () -> Unit, onUnequip: () -> Unit,
+    onTry: () -> Unit, onBuy: () -> Unit, canClaim: Boolean, onClaim: () -> Unit, onEquip: () -> Unit, onUnequip: () -> Unit,
 ) {
     val c = LifeRpgTheme.colors
     val t = LifeRpgTheme.type
@@ -223,5 +227,6 @@ private fun ItemCard(
             ItemState.NOT_ENOUGH_CREDITS -> Text(stringResource(R.string.wardrobe_no_credits), style = t.bodySmall, color = c.textMuted)
             else -> Unit
         }
+        if (canClaim) LrSecondaryButton(stringResource(R.string.wardrobe_claim), onClaim, Modifier.fillMaxWidth())
     }
 }

@@ -121,6 +121,8 @@ data class EconomyConfig(
     val city: CityConfig = CityConfig(),
     val surprise: SurpriseConfig = SurpriseConfig(),
     val character: CharacterConfig = CharacterConfig(),
+    val quest: QuestConfig = QuestConfig(),
+    val consumables: ConsumableConfig = ConsumableConfig(),
 ) {
     fun base(d: Difficulty): Long = baseXp.getValue(d)
 }
@@ -166,6 +168,49 @@ data class SurpriseConfig(
     /** XP multiplier of a critical hit, in % (200 = ×2). */
     val critMultiplierPercent: Int = 200,
     val critsPerDayMax: Int = 3,
+    /** Chest drop from a Hard habit/task (after the legend), %. */
+    val hardChestPercent: Int = 8,
+    /** Loot table of a chest, cumulative bands out of 100: credits, consumable, wardrobe voucher, rest = shard. */
+    val lootCreditsBand: Int = 60,
+    val lootConsumableBand: Int = 85,
+    val lootVoucherBand: Int = 97,
+    val lootCreditsMin: Long = 50,
+    val lootCreditsMax: Long = 200,
+    /** Voucher rarity bands out of 100 (COMMON, RARE, rest EPIC); legendary only from shards. */
+    val voucherCommonBand: Int = 60,
+    val voucherRareBand: Int = 90,
+    val shardsForLegendary: Int = 5,
+)
+
+/** Weekly quest board (spec § 5). Tier lists are Bronze, Silver, Gold. */
+data class QuestConfig(
+    val boardOffers: Int = 5,
+    val reserveOffers: Int = 3,
+    val acceptMax: Int = 3,
+    val rerollsPerWeek: Int = 1,
+    /** ISO day of week (1 = Monday) until which cards can be accepted, inclusive. */
+    val acceptUntilDayOfWeek: Int = 4,
+    val baselineWeeks: Int = 4,
+    val boardMinTarget: Int = 2,
+    val tierPercent: List<Int> = listOf(100, 125, 150),
+    val tierMinIncrement: List<Int> = listOf(0, 1, 2),
+    val tierXp: List<Long> = listOf(30, 60, 100),
+    val tierCredits: List<Long> = listOf(20, 45, 80),
+    val goldChestPercent: Int = 35,
+    /** Night shift origin: targets at this % for the first days after signing (spec § 2.3). */
+    val nightShiftTargetPercent: Int = 80,
+    val nightShiftDays: Int = 28,
+)
+
+/** Consumables (spec § 8.1): prices in CR, holding limits, effects. */
+data class ConsumableConfig(
+    val prices: Map<String, Long> = mapOf(Items.FREEZE to 300, Items.POTION to 200, Items.FOCUS to 250, Items.REROLL to 150),
+    /** Most that can be held; buying past it is refused, a chest gives credits instead. */
+    val maxHeld: Map<String, Int> = mapOf(Items.FREEZE to 2),
+    val potionHp: Int = 20,
+    val focusXpPercent: Int = 110,
+    /** Credits a chest gives instead of an item already at its limit. */
+    val overflowCredits: Long = 100,
 )
 
 /** Character creation (spec § 1.2, § 2.2): thresholds for recommendations and vows. */

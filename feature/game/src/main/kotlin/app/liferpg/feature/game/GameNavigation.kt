@@ -23,6 +23,7 @@ fun NavGraphBuilder.gameScreens(
             onBack = onBack,
             onCreateCharacter = { navigate(CharacterCreationRoute) },
             onOpenHeroSheet = { navigate(heroSheetRoute) },
+            onOpenWardrobe = { navigate(wardrobeRoute) },
         )
     }
     composable<CharacterCreationRoute> {
