@@ -49,6 +49,31 @@ data class LegendSigned(
     val heroName: String = "",
     val legendSeed: Long,
     val quickStart: Boolean = false,
+    /**
+     * Endowed progress (spec § 1.2 p.6): completions of each vow's habits in the 30 days before
+     * signing, counted by the app when the character is created. Stored in the event so a replay
+     * never depends on what Room holds later.
+     */
+    val startingVotes: Map<String, Long> = emptyMap(),
+) : GameEvent
+
+/**
+ * The character changes some answers (end of an act, spec § 2.5). Null fields stay as they are.
+ * Votes are kept; a new vow id starts from [startingVotes] or 0.
+ */
+@Serializable @SerialName("legend_revised")
+data class LegendRevised(
+    override val id: String,
+    override val occurredAt: Long,
+    override val day: String,
+    val homeStat: Stat? = null,
+    val harmony: Boolean = false,
+    val shadows: List<String>? = null,
+    val vows: List<Vow>? = null,
+    val horizonMonths: Int? = null,
+    val address: Address? = null,
+    val heroName: String? = null,
+    val startingVotes: Map<String, Long> = emptyMap(),
 ) : GameEvent
 
 /** What started a comeback quest (spec § 7.2). */

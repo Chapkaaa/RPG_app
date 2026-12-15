@@ -67,6 +67,7 @@ class GameEngine(
             is RestTokenApplied -> b.manualToken(event)
             is MetricsObserved -> b.metrics.putAll(event.metrics)
             is LegendSigned -> b.legendSigned(event)
+            is LegendRevised -> b.legendRevised(event)
         }
         if (event is PositiveAction) {
             if (b.lastPositiveDay != event.day) b.inc(Keys.ACTIVE_DAYS)
@@ -161,6 +162,7 @@ class GameEngine(
         val unlocked = orig.unlocked.toMutableMap()
         val relapsed = orig.relapsedHabits.toMutableSet()
         var legend = orig.legend
+        val vowVotes = orig.vowVotes.toMutableMap()
         var staticCharge = orig.staticCharge
         var comeback = orig.comeback
         var comebackHpDay = orig.comebackHpDay
@@ -195,7 +197,7 @@ class GameEngine(
             pendingMisses = pendingMisses.toList(), refundableMisses = refundable.takeLast(MAX_REFUNDABLE),
             vacations = vacations.toList(), counters = counters.toMap(), metrics = metrics.toMap(),
             unlocked = unlocked.toMap(), relapsedHabits = relapsed.toSet(),
-            legend = legend, staticCharge = staticCharge, comeback = comeback, comebackHpDay = comebackHpDay,
+            legend = legend, vowVotes = vowVotes.toMap(), staticCharge = staticCharge, comeback = comeback, comebackHpDay = comebackHpDay,
             missStreaks = missStreaks.toMap(), idleDays = idleDays, critDay = critDay, critsToday = critsToday,
             lastKey = event.key, eventCount = orig.eventCount + 1,
         )
@@ -314,6 +316,7 @@ class GameEngine(
         // ---- habits
         fun habitCompleted(e: HabitCompleted) {
             missStreaks[e.habitId] = 0
+            legend?.vows?.forEach { v -> if (e.habitId in v.habitIds) vowVotes[v.vowId] = (vowVotes[v.vowId] ?: 0) + 1 }
             inc(Keys.HABIT_COMPLETED)
             max(Keys.HABIT_MAX_STREAK, e.streak.toLong())
             val bonus = minOf(config.streakBonusCapPercent, config.streakBonusPercentPerPeriod * (e.streak - 1).coerceAtLeast(0))
@@ -465,11 +468,28 @@ class GameEngine(
                 horizonMonths = e.horizonMonths, address = e.address, heroName = e.heroName,
                 seed = e.legendSeed, signedDay = e.day, signedAt = e.occurredAt, quickStart = e.quickStart,
             )
+            vowVotes.clear()
+            e.vows.forEach { v -> vowVotes[v.vowId] = (e.startingVotes[v.vowId] ?: 0).coerceAtLeast(0) }
             val start = config.city.staticStart.getValue(e.origin).coerceIn(0, config.city.staticMax)
             emit(EffectKind.STATIC, Reason.LEGEND_SIGNED, (start - staticCharge).toLong(), value = start.toLong())
             staticCharge = start
             idleDays = 0
             comeback = null
+            note(Reason.LEGEND_SIGNED)
+        }
+
+        fun legendRevised(e: LegendRevised) {
+            val lg = legend ?: return
+            val vows = e.vows ?: lg.vows
+            legend = lg.copy(
+                homeStat = if (e.harmony) null else e.homeStat ?: lg.homeStat,
+                shadows = e.shadows ?: lg.shadows,
+                vows = vows,
+                horizonMonths = e.horizonMonths ?: lg.horizonMonths,
+                address = e.address ?: lg.address,
+                heroName = e.heroName ?: lg.heroName,
+            )
+            vows.forEach { v -> if (v.vowId !in vowVotes) vowVotes[v.vowId] = (e.startingVotes[v.vowId] ?: 0).coerceAtLeast(0) }
             note(Reason.LEGEND_SIGNED)
         }
 

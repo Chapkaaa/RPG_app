@@ -25,6 +25,12 @@ data class HeroSnapshot(
     val ledgerSize: Long,
 )
 
+/** A short game toast for the tools (Neon City, spec § 1.1): live play only, never on replays. */
+sealed interface GameToast {
+    data class Crit(val xp: Long) : GameToast
+    data object ComebackDone : GameToast
+}
+
 /** A level-up worth a one-time celebration (shown once per level, never on replays). */
 data class Celebration(val level: Int, val title: HeroTitle)
 
@@ -58,6 +64,8 @@ interface GameRepository {
     val celebrations: SharedFlow<Celebration>
     /** Achievement ids unlocked just now (live play only; each id is announced once, ever). */
     val achievementUnlocks: SharedFlow<String>
+    /** Neon City toasts (crit, comeback) from live play. */
+    val gameToasts: SharedFlow<GameToast>
 
     suspend fun stamp(atMillis: Long? = null): EventStamp
     suspend fun clock(): GameClock

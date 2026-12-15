@@ -44,6 +44,8 @@ data class NotificationPrefs(
     /** 1 = Monday … 7 = Sunday. */
     val weeklyDay: Int = 7,
     val weeklyMinutes: Int = 19 * 60,
+    /** Neon City: short game toasts inside the tools (crit, comeback, later "Quest 3/5"). */
+    val gameToasts: Boolean = true,
     val quietHours: Boolean = true,
     val quietStartMinutes: Int = 23 * 60,
     val quietEndMinutes: Int = 8 * 60,

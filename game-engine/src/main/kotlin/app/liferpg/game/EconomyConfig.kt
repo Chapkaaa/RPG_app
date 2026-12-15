@@ -120,6 +120,7 @@ data class EconomyConfig(
     val comeback: ComebackConfig = ComebackConfig(),
     val city: CityConfig = CityConfig(),
     val surprise: SurpriseConfig = SurpriseConfig(),
+    val character: CharacterConfig = CharacterConfig(),
 ) {
     fun base(d: Difficulty): Long = baseXp.getValue(d)
 }
@@ -165,6 +166,27 @@ data class SurpriseConfig(
     /** XP multiplier of a critical hit, in % (200 = ×2). */
     val critMultiplierPercent: Int = 200,
     val critsPerDayMax: Int = 3,
+)
+
+/** Character creation (spec § 1.2, § 2.2): thresholds for recommendations and vows. */
+data class CharacterConfig(
+    /** "Veteran" is recommended above any of these. */
+    val veteranMinDays: Int = 60,
+    val veteranMinHabits: Int = 30,
+    val veteranMinTasksDone: Int = 500,
+    /** "After the fall": the last 14 days earned less than this % of the best 14-day stretch (with ≥ [afterFallMinDays] of history). */
+    val afterFallWindowDays: Int = 14,
+    val afterFallBelowPercent: Int = 50,
+    val afterFallMinDays: Int = 30,
+    /** Vow suggestions: the N most-done live habits over the window. */
+    val vowCandidates: Int = 10,
+    val vowWindowDays: Int = 28,
+    val vowsMax: Int = 3,
+    /** Endowed progress: completions in the last N days count as starting votes. */
+    val startingVotesDays: Int = 30,
+    val shadowsMax: Int = 2,
+    val horizonMonths: List<Int> = listOf(3, 6, 12),
+    val holdToSignMillis: Long = 2_000,
 )
 
 /** Unlock labels on the roadmap; UI localises them. */

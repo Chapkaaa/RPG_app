@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import app.liferpg.core.data.common.TimeProvider
 import app.liferpg.core.data.game.Celebration
 import app.liferpg.core.data.game.GameRepository
+import app.liferpg.core.data.game.GameToast
 import app.liferpg.core.data.settings.SettingsRepository
 import app.liferpg.core.data.settings.ThemePreference
 import app.liferpg.core.design.theme.ThemeMode
@@ -13,6 +14,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -22,7 +24,7 @@ data class MainUiState(val loaded: Boolean, val themeMode: ThemeMode, val extern
 
 @HiltViewModel
 class MainViewModel @Inject constructor(
-    settings: SettingsRepository,
+    private val settings: SettingsRepository,
     time: TimeProvider,
     private val game: GameRepository,
 ) : ViewModel() {
@@ -37,7 +39,17 @@ class MainViewModel @Inject constructor(
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
     val economy get() = game.config
 
+    private val _toast = MutableStateFlow<GameToast?>(null)
+    /** Neon City game toast currently shown (Settings → Notifications → Game toasts). */
+    val toast: StateFlow<GameToast?> = _toast.asStateFlow()
+    fun dismissToast() { _toast.value = null }
+
     init {
+        viewModelScope.launch {
+            game.gameToasts.collect { t ->
+                if (settings.settings.first().notifications.gameToasts) _toast.value = t
+            }
+        }
         viewModelScope.launch { settings.ensureInstalledAt(time.nowMillis()) }
         viewModelScope.launch { game.celebrations.collect { _celebration.value = it } }
         viewModelScope.launch { game.achievementUnlocks.collect { id -> _achievements.value = _achievements.value + id } }

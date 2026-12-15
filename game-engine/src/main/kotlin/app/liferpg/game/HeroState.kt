@@ -61,6 +61,8 @@ data class HeroState(
     // ---- Neon City (0.7)
     /** The signed character; null = not created yet (the story layer is off). */
     val legend: Legend? = null,
+    /** Votes per vow id (spec § 2.5): +1 for every completion of one of the vow's habits after signing. */
+    val vowVotes: Map<String, Long> = emptyMap(),
     /** Static, 0–100 (spec § 3.3). Narrative only. */
     val staticCharge: Int = 0,
     /** The open comeback quest, if any (spec § 7.2). */

@@ -9,6 +9,16 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.res.stringResource
+import app.liferpg.core.data.game.GameToast
+import app.liferpg.core.design.component.LrToast
+import app.liferpg.core.design.component.LrToastKind
+import app.liferpg.core.design.theme.LrSpacing
+import kotlinx.coroutines.delay
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -57,6 +67,7 @@ class MainActivity : AppCompatActivity() {
             val celebration by viewModel.celebration.collectAsStateWithLifecycle()
             val achievement by viewModel.achievement.collectAsStateWithLifecycle()
             val deepLink by viewModel.deepLink.collectAsStateWithLifecycle()
+            val toast by viewModel.toast.collectAsStateWithLifecycle()
             LifeRpgTheme(darkTheme = dark) {
                 Box(Modifier.fillMaxSize().background(LifeRpgTheme.colors.bg)) {
                     if (state.loaded) {
@@ -65,6 +76,17 @@ class MainActivity : AppCompatActivity() {
                             externalAppPackage = state.externalAppPackage,
                             deepLink = deepLink,
                             onDeepLinkHandled = viewModel::deepLinkHandled,
+                        )
+                    }
+                    toast?.let { t ->
+                        LaunchedEffect(t) { delay(TOAST_MILLIS); viewModel.dismissToast() }
+                        val text = when (t) {
+                            is GameToast.Crit -> stringResource(R.string.toast_crit, t.xp.toInt())
+                            GameToast.ComebackDone -> stringResource(R.string.toast_comeback, viewModel.economy.comeback.rewardHp)
+                        }
+                        LrToast(
+                            text, LrToastKind.Success,
+                            Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(horizontal = LrSpacing.s16, vertical = LrSpacing.s24),
                         )
                     }
                     // Overlays live above the nav host (HANDOFF §8.15): one at a time.
@@ -79,6 +101,8 @@ class MainActivity : AppCompatActivity() {
             }
         }
     }
+
+    private companion object { const val TOAST_MILLIS = 2_500L }
 
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)

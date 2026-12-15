@@ -197,3 +197,17 @@ One line per non-obvious decision. Newest at the bottom of each phase.
 - **Not done in phase A:** a crit toast in the tools. There is no XP toast pipeline yet; the crit shows in the economy log as "crit ×2". Goes with phase B (Game section) or G.
 - `ENGINE_VERSION` 3 → 4: every install replays once.
 
+
+## 0.7 — Neon City, phase B (Game section, character, Dossier)
+
+- **Entry:** tapping the hero on the Hub opens the new `:feature:game` section (`GameRoute`); the hero sheet, wardrobe, achievements and economy log stay one tap away ("Hero sheet"). Deep link `HERO` still opens the hero sheet. Before `LegendSigned` the section shows only a gate with "Create character".
+- **History scan** lives in `core:data` (`CharacterScanner`, pure function, JVM-tested) and reads through `StatsRepository.input()`, never DAOs. Origin recommendation: Veteran if days ≥ 60 or live habits ≥ 30 or tasks done ≥ 500; After the fall if the last 14 days have < 50 % of the earlier daily action rate (history ≥ 30 days); else Clean slate. Night shift is never recommended (needs self-report). Thresholds in `EconomyConfig.character`.
+- **Class:** home stat = strongest `statXp`; Harmony (null) when it is below 1.2× the second. Class names are not approved copy yet: the UI shows "district · stat" (e.g. "Dojo · DIS"); class titles are registry keys.
+- **Shadows** are suggested by keyword match (uk + en stems) on quit trackers and the most-missed habits. Labels are short factual UI names (owner to review in the copy registry).
+- **Vows:** up to 3, each a list of habit ids; a habit belongs to one vow. Candidates = top 10 live positive habits by completions in 28 days, plus search over all live positive habits. A newcomer gets a "Create a habit" button that opens Habits; nothing is created by the game.
+- **Endowed votes are stored in the event** (`LegendSigned.startingVotes`, completions in the 30 days before signing), so a replay never depends on what Room holds later. After signing, +1 vote per `HabitCompleted` of a vow habit, counted by the engine. Deleted/archived habit: votes stay, no new ones, Dossier shows "habit archived" (N11).
+- **`LegendRevised`** (model + tests only, no UI): null fields unchanged, `harmony = true` sets the class to Harmony, votes kept; a new vow id starts from its `startingVotes` or 0.
+- **Weekly note has no ledger event.** Facts (`WeeklyNote.compose`) are computed from the effects of the last closed ISO week on screen; the text is a template of facts, so there is nothing to store and nothing to drift. Signature "F."/"Ф." is the approved spec example; the advice line is a copy key and is not shown until approved. Deviation from the master prompt (`WeeklyNoteComposed`), recorded here; the event can be added when notifications need it (N14).
+- **Hold to sign** = 2 s (`CharacterConfig.holdToSignMillis`); accessibility services get a plain "Sign" click action. Quick start fills every recommendation and jumps to the signing step (the hold stays).
+- **Game toasts** (crit, comeback done) go through `GameRepository.gameToasts`, live play only, switch `NotificationPrefs.gameToasts` (Settings → Notifications → Game toasts), default on.
+- `ENGINE_VERSION` 4 → 5 (new `vowVotes` state): every install replays once. No change for history before a character exists.

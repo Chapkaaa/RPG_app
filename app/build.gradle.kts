@@ -69,6 +69,7 @@ dependencies {
     implementation(project(":core:data"))
     implementation(project(":feature:hub"))
     implementation(project(":feature:hero"))
+    implementation(project(":feature:game"))
     implementation(project(":feature:debug"))
     implementation(project(":feature:habits"))
     implementation(project(":feature:tasks"))

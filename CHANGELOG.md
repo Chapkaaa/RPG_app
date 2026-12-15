@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.0-neon.2 — Phase B of Neon City: Game section and character
+
+- **Tap the hero on the Hub** to open the new Game section. The hero sheet, wardrobe, achievements and economy log are one tap further ("Hero sheet").
+- **Create a character** in seven short steps: a scan of your history, origin (with a recommendation), name and form of address, class (district), 1–2 shadows, up to three vows built from your habits, horizon of 3, 6 or 12 months, then hold to sign. "Quick start" takes every recommendation.
+- **Dossier:** origin, class, shadows, vows with votes, horizon date and Static. Vows start with the completions of the last 30 days; every completion adds a vote.
+- **Weekly note** with last week's facts: actions, best day, weakest district.
+- **Game toasts** in the tools for critical hits and a finished comeback quest; switch them off in Settings → Notifications.
+- The app recalculates history once (engine update). Nothing changes until you create a character.
+
 ## 0.7.0-neon.1 — Phase A of Neon City: safety and comeback
 
 - **Don't miss twice.** The first miss of a strict habit right after you did it is a crack: a quarter of the usual HP and stat penalty, and the streak pauses instead of resetting. Miss it again the next time and it is a normal miss, and the streak resets.
