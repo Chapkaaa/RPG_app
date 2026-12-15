@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="design_back">Назад</string>
+    <string name="common_save">Зберегти</string>
+    <string name="common_cancel">Скасувати</string>
+    <string name="common_ok">Гаразд</string>
+    <string name="common_less">Зменшити</string>
+    <string name="common_more">Збільшити</string>
+    <string name="common_delete">Видалити</string>
+    <string name="common_edit">Редагувати</string>
+    <string name="tags_title">Теги</string>
+    <string name="tags_new">Новий тег</string>
+    <string name="tags_name">Назва тегу</string>
+    <string name="tags_add">Додати тег</string>
+    <string name="color_primary">Пурпуровий</string>
+    <string name="color_secondary">Блакитний</string>
+    <string name="color_accent">Помаранчевий</string>
+    <string name="color_gold">Золотий</string>
+    <string name="color_success">Зелений</string>
+    <string name="color_violet">Фіолетовий</string>
+    <string name="color_warning">Бурштиновий</string>
+    <string name="color_danger">Червоний</string>
+</resources>

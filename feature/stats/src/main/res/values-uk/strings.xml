@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="stats_title">Статистика</string>
+    <string name="stats_settings">Налаштування</string>
+    <string name="stats_7d">7 днів</string>
+    <string name="stats_30d">30 днів</string>
+    <string name="stats_90d">90 днів</string>
+    <string name="stats_all">Увесь час</string>
+    <string name="stats_xp_per_day">XP за день</string>
+    <string name="stats_xp_per_week">XP за тиждень</string>
+    <string name="stats_xp_total" tools:ignore="PluralsCandidate">+%1$d XP за період</string>
+    <string name="stats_xp_a11y" tools:ignore="PluralsCandidate">Стовпчикова діаграма XP: %1$d стовпчиків, найбільше %2$d, разом %3$d.</string>
+    <string name="stats_tap_hint">Торкніться, щоб побачити деталі</string>
+    <string name="stats_level_history">Історія рівнів</string>
+    <string name="stats_level_on">%1$s: рівень %2$d</string>
+    <string name="stats_level_a11y" tools:ignore="PluralsCandidate">За період рівень зріс з %1$d до %2$d.</string>
+    <string name="stats_radar">П’ять характеристик</string>
+    <string name="stats_habits">Звички</string>
+    <string name="stats_completion">Рівень виконання</string>
+    <string name="stats_done_of_due">Виконано / заплановано</string>
+    <string name="stats_good_bad">Корисні / шкідливі звички</string>
+    <string name="stats_streaks">Поточна / найкраща серія</string>
+    <string name="stats_days_pair" tools:ignore="PluralsCandidate">%1$d / %2$d д</string>
+    <string name="stats_relapses">Зриви</string>
+    <string name="stats_longest_clean">Найдовший період без зривів</string>
+    <string name="stats_days" tools:ignore="PluralsCandidate">%1$d д</string>
+    <string name="stats_tasks_notes">Завдання й нотатки</string>
+    <string name="stats_tasks_done">Виконано завдань</string>
+    <string name="stats_notes_created">Створено нотаток</string>
+    <string name="stats_words">Слова</string>
+    <string name="stats_money">Гроші</string>
+    <string name="stats_money_in">Надійшло</string>
+    <string name="stats_money_out">Витрачено</string>
+    <string name="stats_money_net">Різниця</string>
+    <string name="roadmap_title">Дорожня карта</string>
+    <string name="roadmap_now" tools:ignore="PluralsCandidate">Місяць %1$d · день %2$d · рівень %3$d</string>
+    <string name="roadmap_month">Місяць %1$d</string>
+    <string name="roadmap_current">Зараз</string>
+    <string name="roadmap_reached">Ціль досягнуто</string>
+    <string name="roadmap_target">Ціль: рівень %1$d</string>
+    <string name="roadmap_progress">Рівень %1$d із %2$d</string>
+    <string name="recap_open">Підсумок сезону</string>
+    <string name="recap_locked" tools:ignore="PluralsCandidate">Підсумок сезону відкриється через 180 днів (лишилось %1$d).</string>
+    <string name="recap_title">Підсумок сезону</string>
+    <string name="recap_headline">Шість місяців</string>
+    <string name="recap_level">Рівень %1$d</string>
+    <string name="recap_summary" tools:ignore="PluralsCandidate">+%1$d XP · %2$d досягнень · %3$d завдань · %4$d нотаток</string>
+</resources>

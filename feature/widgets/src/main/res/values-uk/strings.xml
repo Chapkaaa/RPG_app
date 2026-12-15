@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="widget_hero_name">Герой</string>
+    <string name="widget_hero_desc">Аватар, рівень, HP і XP.</string>
+    <string name="widget_habits_name">Звички сьогодні</string>
+    <string name="widget_habits_desc">Звички на сьогодні; торкніться, щоб виконати.</string>
+    <string name="widget_quit_name">Лічильник відмови</string>
+    <string name="widget_quit_desc">Час без зривів для вибраного лічильника.</string>
+    <string name="widget_loading">Завантаження…</string>
+    <string name="widget_level">Рівень</string>
+    <string name="widget_hero_a11y" tools:ignore="PluralsCandidate">Рівень %1$d. HP %2$d зі 100. XP %3$d із %4$d. Відкриває героя.</string>
+    <string name="widget_habits_title">Звички</string>
+    <string name="widget_habits_a11y" tools:ignore="PluralsCandidate">Звички сьогодні: виконано %1$d із %2$d.</string>
+    <string name="widget_habits_none">Сьогодні нічого не заплановано.</string>
+    <string name="widget_habit_open_a11y">%1$s, не виконано. Торкніться, щоб виконати.</string>
+    <string name="widget_habit_done_a11y">%1$s, виконано.</string>
+    <string name="widget_quit_none">Лічильника відмови ще немає. Додайте його у Звичках.</string>
+    <string name="widget_quit_pick">Оберіть лічильник відмови</string>
+    <string name="widget_clean_for">%1$s · без зривів</string>
+    <string name="widget_best">рекорд %1$s</string>
+    <string name="widget_updated">станом на %1$s</string>
+    <string name="widget_unit_d">д</string>
+    <string name="widget_unit_h">год</string>
+    <string name="widget_quit_a11y" tools:ignore="PluralsCandidate">%1$s: без зривів %2$d днів %3$d годин. Відкриває лічильник із точним часом.</string>
+    <string name="widget_preview_hero_title">НОВАЧОК</string>
+    <string name="widget_preview_habit_a">Ранкова пробіжка</string>
+    <string name="widget_preview_habit_b">Читати 30 хв</string>
+    <string name="widget_preview_habit_c">Віджимання</string>
+    <string name="widget_preview_quit_name">КУРІННЯ · БЕЗ ЗРИВІВ</string>
+</resources>

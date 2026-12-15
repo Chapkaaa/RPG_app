@@ -1,0 +1,34 @@
+<!-- @dsCard group="Data" height=560 subtitle="Radar, XP line, bars, heatmap" -->
+<style>
+  svg text { font: 500 11px/1 var(--font-mono); fill: var(--text-muted); } svg .t { font: 600 11px/1 var(--font-display); letter-spacing: .08em; }
+  .lbl { fill: var(--text); } .g { stroke: var(--gridline); fill: none; stroke-width: 1; } .box { max-width: 480px; }
+  .hm { display: grid; grid-template-columns: repeat(14, 1fr); gap: 3px; } .hm i { aspect-ratio: 1; background: var(--surface-3); display: block; } .hm i.a { background: var(--primary); opacity: .4; } .hm i.b { background: var(--primary); opacity: .7; } .hm i.c { background: var(--primary); }
+</style>
+<div class="box col">
+  <span class="cap">Radar · five stats</span>
+  <svg viewBox="0 0 300 220" width="100%" role="img" aria-label="Radar: STR 64, INT 78, DIS 41, WLT 55, WIL 72">
+    <g transform="translate(150 112)">
+      <polygon class="g" points="0,-80 76,-25 47,65 -47,65 -76,-25"/><polygon class="g" points="0,-40 38,-12 24,32 -24,32 -38,-12"/>
+      <polygon points="0,-51 58,-19 19,27 -26,36 -55,-18" fill="var(--stat-int)" fill-opacity=".18" stroke="var(--stat-int)" stroke-width="2"/>
+      <circle cx="0" cy="-51" r="4" fill="var(--stat-str)"/><circle cx="58" cy="-19" r="4" fill="var(--stat-int)"/><circle cx="19" cy="27" r="4" fill="var(--stat-dis)"/><circle cx="-26" cy="36" r="4" fill="var(--stat-wlt)"/><circle cx="-55" cy="-18" r="4" fill="var(--stat-wil)"/>
+      <text class="t lbl" x="0" y="-92" text-anchor="middle" style="fill:var(--stat-str)">STR 64</text><text class="t" x="88" y="-22" style="fill:var(--stat-int)">INT 78</text><text class="t" x="52" y="86" style="fill:var(--stat-dis)">DIS 41</text><text class="t" x="-100" y="86" style="fill:var(--stat-wlt)">WLT 55</text><text class="t" x="-140" y="-22" style="fill:var(--stat-wil)">WIL 72</text>
+    </g>
+  </svg>
+  <span class="cap">XP per week · line</span>
+  <svg viewBox="0 0 300 120" width="100%" role="img" aria-label="XP per week rising from 180 to 620">
+    <path class="g" d="M30 20H290M30 60H290M30 100H290"/>
+    <polyline fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linejoin="round" points="30,92 80,80 130,84 180,58 230,46 280,24"/>
+    <circle cx="280" cy="24" r="4" fill="var(--primary)"/>
+    <text x="4" y="24">600</text><text x="4" y="64">300</text><text x="14" y="104">0</text><text x="262" y="14" style="fill:var(--text)">620</text>
+    <text x="30" y="116">W42</text><text x="130" y="116">W44</text><text x="256" y="116">W46</text>
+  </svg>
+  <span class="cap">Tasks per day · bars</span>
+  <svg viewBox="0 0 300 100" width="100%" role="img" aria-label="Tasks done Mon to Sun: 4, 6, 3, 7, 5, 2, 6">
+    <path class="g" d="M20 80H290M20 40H290"/>
+    <g fill="var(--stat-dis)"><rect x="34" y="48" width="24" height="32"/><rect x="74" y="32" width="24" height="48"/><rect x="114" y="56" width="24" height="24"/><rect x="154" y="24" width="24" height="56"/><rect x="194" y="40" width="24" height="40"/><rect x="234" y="64" width="24" height="16"/><rect x="274" y="32" width="14" height="48"/></g>
+    <g style="font-weight:500"><text x="38" y="94">M</text><text x="78" y="94">T</text><text x="118" y="94">W</text><text x="158" y="94">T</text><text x="198" y="94">F</text><text x="238" y="94">S</text><text x="274" y="94">S</text><text x="158" y="19" style="fill:var(--text)">7</text></g>
+  </svg>
+  <span class="cap">Habit heatmap · 14 days</span>
+  <div class="hm"><i class="c"></i><i class="b"></i><i class="c"></i><i class="c"></i><i></i><i class="a"></i><i class="c"></i><i class="b"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="a"></i><i class="b"></i><i class="c"></i></div>
+  <span class="small muted">Tap a point for a tooltip: value in mono, label in words. Gridlines are `gridline`.</span>
+</div>

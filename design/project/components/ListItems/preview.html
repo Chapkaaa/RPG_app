@@ -1,0 +1,43 @@
+<!-- @dsCard group="Lists" height=560 subtitle="Habit, task, note, transaction rows; achievement cards" -->
+<style>
+  .box { max-width: 480px; } .nm { font: 600 17px/22px var(--font-display); } .grow { flex: 1; min-width: 0; }
+  .ind { margin-left: 24px; position: relative; } .ind::before { content: ""; position: absolute; left: -14px; top: -6px; bottom: 50%; width: 10px; border-left: 1.5px solid var(--outline); border-bottom: 1.5px solid var(--outline); }
+  .ach { width: 148px; height: 128px; } .ach .lr-fill { flex-direction: column; justify-content: center; text-align: center; gap: 6px; padding: 12px; }
+  .lockd { filter: grayscale(1); opacity: .75; }
+</style>
+<div class="box col">
+  <div class="lr-shape lr-row cut-row"><div class="lr-fill">
+    <i class="lr-i" data-i="habits" style="color:var(--primary)"></i>
+    <div class="grow"><div class="nm">Morning run</div><div class="lr-heat" style="margin-top:4px"><i class="on"></i><i class="on"></i><i class="on"></i><i class="miss"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+    <span class="mono" style="color:var(--accent);display:flex;align-items:center;gap:4px"><i class="lr-i sm" data-i="habits"></i>14</span>
+    <span class="lr-check on" role="checkbox" aria-checked="true"><b><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></b></span>
+  </div></div>
+  <div class="lr-shape lr-row cut-row"><div class="lr-fill">
+    <span class="lr-check"><b><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></b></span>
+    <div class="grow"><div class="nm">Ship the invoice</div><div class="row" style="gap:6px;margin-top:4px"><span class="lr-shape lr-chip cut-chip"><span class="lr-fill"><i class="dot" style="--c:var(--secondary)"></i>#work</span></span></div></div>
+    <span class="mono small" style="color:var(--warning)">Due today</span>
+  </div></div>
+  <div class="lr-shape lr-row cut-row ind"><div class="lr-fill">
+    <span class="lr-check on"><b><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></b></span>
+    <div class="grow"><div class="nm" style="font-size:15px">Attach receipts</div></div><span class="mono small muted">Done</span>
+  </div></div>
+  <div class="lr-shape lr-row cut-row"><div class="lr-fill">
+    <i class="lr-i" data-i="notes" style="color:var(--secondary)"></i>
+    <div class="grow"><div class="nm">Trip ideas</div><div class="small muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">[[Lisbon]] flights, hotels and the old tram line…</div></div>
+    <span class="small muted mono">Nov 16</span>
+  </div></div>
+  <div class="lr-shape lr-row cut-row"><div class="lr-fill">
+    <i class="lr-i" data-i="finance" style="color:var(--success)"></i>
+    <div class="grow"><div class="nm">Salary</div><div class="small muted">Income · Mono card</div></div>
+    <span class="mono" style="color:var(--success)">+ 42 000 ₴</span>
+  </div></div>
+  <div class="lr-shape lr-row cut-row"><div class="lr-fill">
+    <i class="lr-i" data-i="finance" style="color:var(--text-muted)"></i>
+    <div class="grow"><div class="nm">Groceries</div><div class="small muted">Expense · Food</div></div>
+    <span class="mono">− 1 280 ₴</span>
+  </div></div>
+  <div class="row" style="gap:12px">
+    <div class="lr-shape lr-row ach cut-tile" style="--lr-bd:var(--gold-fill)"><div class="lr-fill"><i class="lr-i lg" data-i="star" style="color:var(--gold)"></i><b class="cap" style="color:var(--text)">Iron Streak</b><span class="small muted">30 days</span></div></div>
+    <div class="lr-shape lr-row ach cut-tile lockd"><div class="lr-fill"><i class="lr-i lg" data-i="lock" style="color:var(--text-muted)"></i><b class="cap">Locked</b><span class="small muted">Reach level 20</span></div></div>
+  </div>
+</div>

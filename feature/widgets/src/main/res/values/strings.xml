@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="widget_hero_name">Hero</string>
+    <string name="widget_hero_desc">Avatar, level, HP and XP.</string>
+    <string name="widget_habits_name">Habits today</string>
+    <string name="widget_habits_desc">Today’s habits; tap one to mark it done.</string>
+    <string name="widget_quit_name">Quit counter</string>
+    <string name="widget_quit_desc">Time clean for a chosen quit tracker.</string>
+    <string name="widget_loading">Loading…</string>
+    <string name="widget_level">Level</string>
+    <string name="widget_hero_a11y" tools:ignore="PluralsCandidate">Level %1$d. HP %2$d of 100. XP %3$d of %4$d. Opens the hero.</string>
+    <string name="widget_habits_title">Habits</string>
+    <string name="widget_habits_a11y" tools:ignore="PluralsCandidate">Habits today: %1$d of %2$d done.</string>
+    <string name="widget_habits_none">Nothing due today.</string>
+    <string name="widget_habit_open_a11y">%1$s, not done. Tap to mark done.</string>
+    <string name="widget_habit_done_a11y">%1$s, done.</string>
+    <string name="widget_quit_none">No quit tracker yet. Add one in Habits.</string>
+    <string name="widget_quit_pick">Choose a quit tracker</string>
+    <string name="widget_clean_for">%1$s · clean for</string>
+    <string name="widget_best">best %1$s</string>
+    <string name="widget_updated">as of %1$s</string>
+    <string name="widget_unit_d">d</string>
+    <string name="widget_unit_h">h</string>
+    <string name="widget_quit_a11y" tools:ignore="PluralsCandidate">%1$s: clean for %2$d days %3$d hours. Opens the tracker with the exact time.</string>
+    <string name="widget_preview_hero_title">NOVICE</string>
+    <string name="widget_preview_habit_a">Morning run</string>
+    <string name="widget_preview_habit_b">Read 30 min</string>
+    <string name="widget_preview_habit_c">Push-ups</string>
+    <string name="widget_preview_quit_name">SMOKING · CLEAN FOR</string>
+</resources>

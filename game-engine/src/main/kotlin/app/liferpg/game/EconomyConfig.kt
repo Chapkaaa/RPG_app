@@ -1,0 +1,141 @@
+package app.liferpg.game
+
+/**
+ * EVERY number of the game economy lives here (spec §4). Rebalancing = editing these defaults;
+ * the ledger is replayed, so history is re-scored with the new numbers.
+ * Percentages are integers (100 = ×1.0) so the maths stays exact until the final rounding.
+ */
+data class EconomyConfig(
+    // ---- levels (spec §4.2): cumulative XP for level L = factor · L², level = max(1, ⌊√(xp / factor)⌋)
+    val levelXpFactor: Long = 40,
+    val softCapLevel: Int = 50,
+
+    // ---- base XP per difficulty
+    val baseXp: Map<Difficulty, Long> = mapOf(
+        Difficulty.TRIVIAL to 5, Difficulty.EASY to 10, Difficulty.MEDIUM to 20, Difficulty.HARD to 40,
+    ),
+
+    // ---- habits
+    /** +2 % per previous consecutive completed period … */
+    val streakBonusPercentPerPeriod: Int = 2,
+    /** … capped at +50 %. */
+    val streakBonusCapPercent: Int = 50,
+
+    // ---- tasks
+    val parentAllSubtasksBonusPercent: Int = 20,
+    val overdueTaskPercent: Int = 50,
+
+    // ---- notes (INT)
+    val noteCreatedXp: Long = 5,
+    val dailyNoteXp: Long = 10,
+    val dailyNoteMinWords: Int = 50,
+    /** Max base INT XP per day from notes. */
+    val notesDailyCapXp: Long = 30,
+
+    // ---- finance (WLT)
+    val firstTransactionOfDayXp: Long = 5,
+    val budgetKeptXp: Long = 30,
+    val savingsGoalXp: Long = 100,
+
+    // ---- credits
+    val creditsPerXpPercent: Int = 50,
+
+    // ---- anti-self-cheating daily soft cap
+    val dailySoftCapXp: Long = 400,
+    val overSoftCapPercent: Int = 25,
+
+    // ---- HP / Vitality (spec §4.3)
+    val hpMax: Int = 100,
+    val hpStart: Int = 100,
+    val missedHabitHp: Map<Difficulty, Int> = mapOf(
+        Difficulty.TRIVIAL to 2, Difficulty.EASY to 4, Difficulty.MEDIUM to 8, Difficulty.HARD to 12,
+    ),
+    /** Linked-stat XP lost on a miss, as % of the base XP completion would have given. */
+    val missedHabitStatXpPercent: Int = 50,
+    val relapseHp: Map<RelapseSeverity, Int> = mapOf(RelapseSeverity.MINOR to 10, RelapseSeverity.MAJOR to 25),
+    /** Relapse costs this × base XP of the habit's difficulty, on the linked stat. */
+    val relapseStatXpMultiplier: Int = 5,
+    val shakenDurationMillis: Long = 24L * 60 * 60 * 1000,
+    val shakenXpPercent: Int = 75,
+    /** +8 HP at rollover if the day had at least one positive action. */
+    val hpRecoveryPerActiveDay: Int = 8,
+    /** Completing a Hard habit/task gives +3 HP immediately. */
+    val hardCompletionHp: Int = 3,
+    val tiredBelowHp: Int = 30,
+    val tiredXpPercent: Int = 85,
+    val exhaustedXpPercent: Int = 50,
+    val exhaustedRecoverAtHp: Int = 30,
+    val energeticFromHp: Int = 70,
+
+    // ---- inactivity decay
+    /** A stat with no XP for this many days starts to decay … */
+    val decayAfterDays: Int = 7,
+    /** … by this % of its XP per day … */
+    val decayPercentPerDay: Int = 2,
+    /** … losing at most one level per this many days, never below level 1. */
+    val decayWindowDays: Int = 7,
+
+    // ---- forgiveness
+    val restTokensPerWeek: Int = 1,
+    /** No penalties during the first N game days after install. */
+    val graceDays: Int = 3,
+
+    // ---- negative habits: clean-day milestones (days → bonus XP; credits follow the normal rate)
+    val cleanDayMilestoneXp: Map<Int, Long> = mapOf(
+        1 to 10L, 3 to 20L, 7 to 40L, 14 to 60L, 30 to 100L, 60 to 150L, 90 to 200L, 180 to 300L, 365 to 500L,
+    ),
+
+    // ---- buffs
+    val onFireAfterDays: Int = 7,
+    val onFireXpPercent: Int = 110,
+
+    // ---- visuals (spec §4.4): stat level thresholds that unlock avatar tiers 1..5
+    val visualTierLevels: List<Int> = listOf(5, 10, 15, 20, 25),
+
+    // ---- achievements (spec §11): reward by rarity
+    /** false = unlock without XP/credits (lets rule tests measure one rule at a time). */
+    val achievementRewards: Boolean = true,
+    val achievementXpCommon: Long = 25,
+    val achievementXpRare: Long = 75,
+    val achievementXpEpic: Long = 200,
+    val achievementXpLegendary: Long = 500,
+    val achievementCrCommon: Long = 50,
+    val achievementCrRare: Long = 150,
+    val achievementCrEpic: Long = 400,
+    val achievementCrLegendary: Long = 1_000,
+    /** "Phoenix": back from Exhausted to this HP. */
+    val phoenixHp: Int = 70,
+
+    // ---- wardrobe slots open with hero level (follows the roadmap months)
+    val slotUnlockLevels: Map<WardrobeSlot, Int> = mapOf(
+        WardrobeSlot.HEAD to 1, WardrobeSlot.TORSO to 1, WardrobeSlot.LEGS to 1, WardrobeSlot.FEET to 1,
+        WardrobeSlot.FACE to 10, WardrobeSlot.ACCESSORY to 10, WardrobeSlot.BACK to 13,
+        WardrobeSlot.AURA to 16, WardrobeSlot.BACKGROUND to 19,
+    ),
+
+    // ---- Hero sheet roadmap (spec §4.6), data-driven
+    val roadmap: List<RoadmapStep> = DefaultRoadmap,
+) {
+    fun base(d: Difficulty): Long = baseXp.getValue(d)
+}
+
+/** Unlock labels on the roadmap; UI localises them. */
+enum class Unlock {
+    SLOTS_TORSO_LEGS_FEET, FIRST_RARE_ITEM, FIRST_VISUAL_TIER,
+    SLOTS_FACE_ACCESSORY, TITLE_OPERATIVE, STREAK_30_MILESTONE,
+    SLOT_BACK, FIRST_EPIC_ITEM, SECOND_VISUAL_TIERS,
+    SLOT_AURA, TITLE_VETERAN_COSMETIC,
+    SLOT_BACKGROUND, TITLE_ELITE, LEGENDARY_GEAR,
+    FULL_WARDROBE, SEASON_RECAP,
+}
+
+data class RoadmapStep(val month: Int, val targetLevel: Int, val unlocks: List<Unlock>)
+
+val DefaultRoadmap: List<RoadmapStep> = listOf(
+    RoadmapStep(1, 9, listOf(Unlock.SLOTS_TORSO_LEGS_FEET, Unlock.FIRST_RARE_ITEM, Unlock.FIRST_VISUAL_TIER)),
+    RoadmapStep(2, 12, listOf(Unlock.SLOTS_FACE_ACCESSORY, Unlock.TITLE_OPERATIVE, Unlock.STREAK_30_MILESTONE)),
+    RoadmapStep(3, 15, listOf(Unlock.SLOT_BACK, Unlock.FIRST_EPIC_ITEM, Unlock.SECOND_VISUAL_TIERS)),
+    RoadmapStep(4, 18, listOf(Unlock.SLOT_AURA, Unlock.TITLE_VETERAN_COSMETIC)),
+    RoadmapStep(5, 20, listOf(Unlock.SLOT_BACKGROUND, Unlock.TITLE_ELITE, Unlock.LEGENDARY_GEAR)),
+    RoadmapStep(6, 22, listOf(Unlock.FULL_WARDROBE, Unlock.SEASON_RECAP)),
+)

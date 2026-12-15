@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="hub_level_format">LVL %1$d</string>
+    <string name="hub_hero_open">Open hero sheet</string>
+    <string name="hub_open_module">Open %1$s</string>
+
+    <string name="hub_tile_notes">Notes</string>
+    <string name="hub_tile_habits">Habits</string>
+    <string name="hub_tile_tasks">Tasks</string>
+    <string name="hub_tile_finance">Finance</string>
+    <string name="hub_tile_crypto">Crypto</string>
+    <string name="hub_tile_stats">Stats</string>
+
+    <plurals name="hub_notes_count">
+        <item quantity="one">%1$d note</item>
+        <item quantity="other">%1$d notes</item>
+    </plurals>
+    <plurals name="hub_tasks_open_today">
+        <item quantity="one">%1$d open today</item>
+        <item quantity="other">%1$d open today</item>
+    </plurals>
+    <string name="hub_habits_summary" tools:ignore="PluralsCandidate">%1$d/%2$d today · best %3$dd</string>
+    <string name="hub_habits_none">no habits yet</string>
+    <string name="hub_quick_add_task">Quick task</string>
+    <string name="hub_stats_summary">Hero level %1$d</string>
+    <string name="hub_crypto_coming_soon">Coming soon</string>
+    <string name="hub_crypto_launch">open app</string>
+    <string name="hub_crypto_configure">Set up the crypto app</string>
+    <string name="hub_module_coming">Coming soon.</string>
+    <string name="hub_finance_summary">Total %1$s · %2$s this week</string>
+    <string name="hub_finance_none">no accounts yet</string>
+    <string name="hub_daily_note">Open today’s daily note</string>
+    <string name="hub_daily_written">today’s note written</string>
+    <string name="hub_daily_started">today’s note started</string>
+    <string name="hub_daily_none">no daily note yet</string>
+    <string name="hub_notes_pick">choose a folder</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="HardcodedText"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/lrw_bg" android:orientation="vertical" android:padding="12dp" android:gravity="center_vertical">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/widget_preview_quit_name" android:textSize="11sp" android:textStyle="bold" android:textColor="@color/lrw_muted" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="14 d 03 h" android:fontFamily="monospace" android:textSize="24sp" android:textColor="@color/lrw_primary" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="best 21 d 06 h" android:textSize="12sp" android:textColor="@color/lrw_muted" />
+</LinearLayout>

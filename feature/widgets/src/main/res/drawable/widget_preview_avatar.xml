@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Picker-preview stand-in for the rendered avatar: simple hero silhouette in token colours. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="44dp" android:height="92dp" android:viewportWidth="44" android:viewportHeight="92">
+    <path android:fillColor="@color/lrw_surface3" android:strokeColor="@color/lrw_secondary" android:strokeWidth="1.2"
+        android:pathData="M22,4 a7,8 0 1,1 -0.01,0 Z M12,22 L32,22 L36,50 L31,50 L30,88 L24,88 L22,58 L20,88 L14,88 L13,50 L8,50 Z" />
+</vector>

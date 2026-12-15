@@ -1,0 +1,31 @@
+<!-- @dsCard group="Hub" height=400 subtitle="Horizon, grid, platform ring, level, HP, XP" -->
+<style>
+  .stage { position: relative; width: 320px; height: 360px; background: var(--grad-horizon); overflow: hidden; border: 1px solid var(--outline); }
+  .stage .grid { position: absolute; left: 0; right: 0; bottom: 0; height: 46%; margin: 0; background:
+    repeating-linear-gradient(90deg, var(--gridline) 0 1px, transparent 1px 32px),
+    repeating-linear-gradient(0deg, var(--gridline) 0 1px, transparent 1px 22px); transform: perspective(160px) rotateX(48deg); transform-origin: bottom; opacity: .9; }
+  .stage .vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 55%, transparent 55%, var(--scrim) 130%); }
+  .ring { position: absolute; left: 50%; bottom: 74px; width: 188px; height: 44px; margin-left: -94px; border: 1.5px solid var(--secondary); border-radius: 50%; box-shadow: 0 0 16px var(--glow-secondary), inset 0 0 12px var(--glow-secondary); animation: pulse 6s ease-in-out infinite; }
+  .ring.r2 { width: 148px; height: 32px; margin-left: -74px; bottom: 80px; border-color: var(--primary); box-shadow: none; opacity: .8; animation: none; }
+  .slot { position: absolute; left: 50%; bottom: 92px; width: 92px; height: 180px; margin-left: -46px; border: 1.5px dashed var(--text-muted); display: grid; place-items: center; text-align: center; color: var(--text-muted); font: 600 11px/14px var(--font-display); letter-spacing: .08em; background: var(--scrim); }
+  .hud { position: absolute; left: 12px; right: 12px; top: 12px; display: flex; align-items: center; gap: 12px; z-index: 4; }
+  .lv { width: 52px; height: 52px; border-radius: var(--round); background: var(--bg); border: 2px solid var(--primary); display: grid; place-items: center; font: 700 20px/1 var(--font-mono); color: var(--text); box-shadow: 0 0 14px var(--glow-primary); flex: none; }
+  .bars { flex: 1; display: grid; gap: 6px; }
+  .bars .t { display: flex; justify-content: space-between; font: 500 12px/16px var(--font-mono); color: var(--text); text-shadow: none; }
+  .title { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; z-index: 4; font: 600 12px/16px var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--text); }
+  .plate { position:absolute; left:50%; bottom:10px; transform:translateX(-50%); background: var(--scrim); padding: 4px 12px; z-index:4; }
+  @keyframes pulse { 0%,100% { opacity: .75; } 50% { opacity: 1; } }
+</style>
+<div class="stage lr-brackets">
+  <div class="grid"></div><div class="vig"></div>
+  <div class="ring"></div><div class="ring r2"></div>
+  <div class="slot">AVATAR<br>SLOT</div>
+  <div class="hud">
+    <div class="lv" aria-label="Level 12">12</div>
+    <div class="bars">
+      <div><div class="t"><span><i class="lr-i sm" data-i="heart"></i> HP</span><span>82 / 100</span></div><div class="lr-bar" style="--v:82%;--c:var(--success)"></div></div>
+      <div><div class="t"><span><i class="lr-i sm" data-i="bolt"></i> XP</span><span>1 240 / 1 500</span></div><div class="lr-bar xp ticks" style="--v:82%"></div></div>
+    </div>
+  </div>
+  <div class="plate title">Rising Operative</div>
+</div>

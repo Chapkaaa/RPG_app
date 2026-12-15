@@ -1,0 +1,35 @@
+<!-- @dsCard group="Actions" height=430 subtitle="Primary, secondary, tertiary, danger, FAB, icon; five states" -->
+<style> .lbl { width: 84px; } .st { display: grid; grid-template-columns: 84px repeat(5, auto); gap: 12px; align-items: center; justify-items: start; } </style>
+<div class="st">
+  <span class="cap"></span><span class="cap">Default</span><span class="cap">Pressed</span><span class="cap">Disabled</span><span class="cap">Focused</span><span class="cap">Error</span>
+  <span class="cap">Primary</span>
+  <div class="lr-glow"><button class="lr-shape lr-btn cut-btn primary"><span class="lr-fill">Complete</span></button></div>
+  <button class="lr-shape lr-btn cut-btn primary is-pressed"><span class="lr-fill">Complete</span></button>
+  <button class="lr-shape lr-btn cut-btn primary is-disabled"><span class="lr-fill">Complete</span></button>
+  <button class="lr-shape lr-btn cut-btn primary is-focus"><span class="lr-fill">Complete</span></button>
+  <button class="lr-shape lr-btn cut-btn primary is-error" style="--lr-bd:var(--danger);padding:2px"><span class="lr-fill">Complete</span></button>
+  <span class="cap">Secondary</span>
+  <button class="lr-shape lr-btn cut-btn secondary"><span class="lr-fill">Details</span></button>
+  <button class="lr-shape lr-btn cut-btn secondary is-pressed"><span class="lr-fill">Details</span></button>
+  <button class="lr-shape lr-btn cut-btn secondary is-disabled"><span class="lr-fill">Details</span></button>
+  <button class="lr-shape lr-btn cut-btn secondary is-focus"><span class="lr-fill">Details</span></button>
+  <button class="lr-shape lr-btn cut-btn secondary is-error"><span class="lr-fill">Details</span></button>
+  <span class="cap">Tertiary</span>
+  <button class="lr-shape lr-btn tertiary"><span class="lr-fill">Skip</span></button>
+  <button class="lr-shape lr-btn tertiary is-pressed"><span class="lr-fill">Skip</span></button>
+  <button class="lr-shape lr-btn tertiary is-disabled" style="background:none"><span class="lr-fill">Skip</span></button>
+  <button class="lr-shape lr-btn tertiary"><span class="lr-fill" style="outline:2px solid var(--focus-ring);outline-offset:-2px">Skip</span></button>
+  <button class="lr-shape lr-btn tertiary" style="color:var(--danger)"><span class="lr-fill">Skip</span></button>
+  <span class="cap">Danger</span>
+  <button class="lr-shape lr-btn cut-btn danger"><span class="lr-fill"><i class="lr-i sm" data-i="trash"></i>Relapse</span></button>
+  <button class="lr-shape lr-btn cut-btn danger is-pressed"><span class="lr-fill"><i class="lr-i sm" data-i="trash"></i>Relapse</span></button>
+  <button class="lr-shape lr-btn cut-btn danger is-disabled"><span class="lr-fill"><i class="lr-i sm" data-i="trash"></i>Relapse</span></button>
+  <button class="lr-shape lr-btn cut-btn danger is-focus"><span class="lr-fill"><i class="lr-i sm" data-i="trash"></i>Relapse</span></button>
+  <button class="lr-shape lr-btn cut-btn danger"><span class="lr-fill"><i class="lr-i sm" data-i="trash"></i>Confirm?</span></button>
+</div>
+<p class="cap" style="margin-top:20px">FAB and icon buttons</p>
+<div class="row">
+  <div class="lr-glow"><button class="lr-shape lr-fab" aria-label="Add"><span class="lr-fill"><i class="lr-i" data-i="plus"></i></span></button></div>
+  <button class="lr-shape lr-iconbtn" aria-label="Search"><span class="lr-fill"><i class="lr-i" data-i="search"></i></span></button>
+  <button class="lr-shape lr-iconbtn" aria-label="Settings"><span class="lr-fill"><i class="lr-i" data-i="gear"></i></span></button>
+</div>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="external_title">Crypto</string>
+    <string name="external_coming_soon">Coming soon</string>
+    <string name="external_explainer">Enter the crypto journal\'s package name and the Crypto tile will open it.</string>
+    <string name="external_package_label">Android package name of the app to launch</string>
+    <string name="external_pick_installed">Pick from installed apps</string>
+    <string name="external_save">Save</string>
+    <string name="external_test_launch">Test launch</string>
+    <string name="external_launch_failed">This app cannot be launched. Check the package name.</string>
+    <string name="external_cancel">Cancel</string>
+    <string name="external_linked">Linked: %1$s</string>
+    <string name="external_not_linked">Not linked yet</string>
+    <string name="external_planned">Planned</string>
+    <string name="external_planned_1">Portfolio and trade journal in its own app</string>
+    <string name="external_planned_2">One tap from the hub tile straight into it</string>
+    <string name="external_planned_3">Life RPG never stores keys or balances</string>
+    <string name="external_saved">Saved. The Crypto tile now opens this app.</string>
+    <string name="external_saved_cleared">Cleared. The Crypto tile shows this screen.</string>
+</resources>

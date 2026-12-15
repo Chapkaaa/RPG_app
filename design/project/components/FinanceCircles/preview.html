@@ -1,0 +1,30 @@
+<!-- @dsCard group="Finance" height=520 subtitle="Accounts, income, categories; drag ghost and drop target" -->
+<style>
+  .board { position: relative; width: 340px; display: grid; gap: 16px; }
+  .rowc { display: flex; gap: 14px; justify-content: center; }
+  .tk { width: 76px; text-align: center; font: 500 12px/16px var(--font-mono); }
+  .tk .lr-ring { width: 76px; height: 76px; }
+  .tk .lr-ring > span { width: 62px; height: 62px; }
+  .tk .amt { margin-top: 4px; }
+  .tk .nm { color: var(--text-muted); font: 600 11px/14px var(--font-display); letter-spacing: .08em; text-transform: uppercase; }
+  .ghost { filter: drop-shadow(0 0 14px var(--glow-primary)); transform: scale(1.1); }
+  .drop .lr-ring > span { box-shadow: 0 0 0 3px var(--secondary); animation: dp 1.4s ease-in-out infinite; }
+  @keyframes dp { 50% { box-shadow: 0 0 0 7px var(--glow-secondary), 0 0 0 3px var(--secondary); } }
+  .pop { max-width: 340px; }
+</style>
+<div class="board">
+  <span class="cap">Accounts</span>
+  <div class="rowc">
+    <div class="tk"><div class="lr-ring" style="--v:100;--c:var(--secondary)"><span><i class="lr-i" data-i="finance" style="color:var(--secondary)"></i></span></div><div class="amt">38 400 ₴</div><div class="nm">Mono card</div></div>
+    <div class="tk"><div class="lr-ring" style="--v:100;--c:var(--secondary)"><span><i class="lr-i" data-i="wlt" style="color:var(--secondary)"></i></span></div><div class="amt">9 100 ₴</div><div class="nm">Cash</div></div>
+  </div>
+  <span class="cap">Income (drag to an account)</span>
+  <div class="rowc"><div class="tk ghost"><div class="lr-ring" style="--v:100;--c:var(--success)"><span><i class="lr-i" data-i="plus" style="color:var(--success)"></i></span></div><div class="amt" style="color:var(--success)">+ Salary</div></div></div>
+  <span class="cap">Categories · ring = budget used</span>
+  <div class="rowc">
+    <div class="tk drop"><div class="lr-ring" style="--v:68;--c:var(--success)"><span><i class="lr-i" data-i="tasks" style="color:var(--text)"></i></span></div><div class="amt">6 800 ₴</div><div class="nm">Food</div></div>
+    <div class="tk"><div class="lr-ring" style="--v:92;--c:var(--warning)"><span><i class="lr-i" data-i="bolt" style="color:var(--text)"></i></span></div><div class="amt">2 760 ₴</div><div class="nm">Transport</div></div>
+    <div class="tk"><div class="lr-ring" style="--v:24;--c:var(--success)"><span><i class="lr-i" data-i="star" style="color:var(--text)"></i></span></div><div class="amt">480 ₴</div><div class="nm">Fun</div></div>
+  </div>
+  <div class="pop lr-shape lr-sheet cut-sheet"><div class="lr-fill"><span class="cap">Salary → Mono card</span><div class="mono" style="font:500 20px/24px var(--font-mono)">42 000 ₴</div></div></div>
+</div>

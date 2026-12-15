@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Window background before Compose draws: Miami Day bg / Miami Night bg (values-night). -->
+    <color name="launch_background">#FFFFF4EC</color>
+</resources>

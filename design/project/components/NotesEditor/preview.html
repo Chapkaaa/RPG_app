@@ -1,0 +1,28 @@
+<!-- @dsCard group="Notes" height=520 subtitle="Formatting toolbar and markdown styling" -->
+<style>
+  .ed { max-width: 380px; } .doc { padding: 4px 2px; } .doc h1 { font: 700 24px/28px var(--font-display); margin: 0 0 8px; }
+  .doc a { color: var(--secondary); } .wl { color: var(--secondary); text-decoration: underline; text-underline-offset: 3px; }
+  .tag { display: inline-block; padding: 0 8px; background: var(--surface-3); color: var(--text); font: 500 13px/20px var(--font-sans); clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 0 100%); }
+  .q { border-left: 3px solid var(--accent); padding: 2px 0 2px 12px; margin: 12px 0; color: var(--text-muted); }
+  .code { background: var(--surface-2); padding: 10px 12px; font: 400 13px/18px var(--font-mono); }
+  .tb { display: flex; gap: 4px; padding: 4px; }
+  .bl { margin-top: 16px; } .bl .row { gap: 8px; }
+</style>
+<div class="ed col">
+  <div class="doc">
+    <h1># Weekly review</h1>
+    <p>Plan the trip with <span class="wl">[[Lisbon]]</span> and tag it <span class="tag">#travel</span>. See <a>docs link</a> for the route.</p>
+    <div class="q">Do the hard thing first, then the rest is momentum.</div>
+    <div class="code">streak = days_since(last_relapse)</div>
+  </div>
+  <div class="lr-shape lr-sheet cut-sheet"><div class="lr-fill tb" style="flex-direction:row;padding:4px;gap:4px;justify-content:space-between">
+    <button class="lr-shape lr-iconbtn" aria-label="Bold"><span class="lr-fill"><i class="lr-i" data-i="bold"></i></span></button>
+    <button class="lr-shape lr-iconbtn" aria-label="List"><span class="lr-fill"><i class="lr-i" data-i="list"></i></span></button>
+    <button class="lr-shape lr-iconbtn" aria-label="Task"><span class="lr-fill"><i class="lr-i" data-i="tasks"></i></span></button>
+    <button class="lr-shape lr-iconbtn" aria-label="Link"><span class="lr-fill"><i class="lr-i" data-i="link"></i></span></button>
+    <button class="lr-shape lr-iconbtn" aria-label="Tag"><span class="lr-fill"><b style="font:600 18px var(--font-mono)">#</b></span></button>
+  </div></div>
+  <div class="bl lr-shape lr-row cut-row"><div class="lr-fill" style="flex-direction:column;align-items:flex-start;gap:4px">
+    <span class="cap">Backlinks · 2</span><span class="wl">Travel plan 2027</span><span class="wl">Budget November</span>
+  </div></div>
+</div>

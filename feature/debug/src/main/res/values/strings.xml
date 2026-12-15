@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hidden developer tools (Settings → About → tap version 7×): English only on purpose. -->
+<resources>
+    <string name="dev_tools_title" translatable="false">Developer tools</string>
+    <string name="dev_debug_panel" translatable="false">Debug panel</string>
+    <string name="dev_debug_panel_sub" translatable="false">Fire game events, fast-forward days</string>
+    <string name="dev_gallery" translatable="false">Design gallery</string>
+    <string name="dev_gallery_sub" translatable="false">Every token and component in the current theme</string>
+    <string name="debug_title" translatable="false">Debug panel</string>
+    <string name="debug_status" translatable="false">Status</string>
+    <string name="debug_status_line" translatable="false">Game day %1$s · offset %2$s\nLVL %3$d · %4$d XP · HP %5$d · %6$d CR · tokens %7$d\nMood %8$s · buffs %9$s\nLedger size: %10$d · last rollover %11$s</string>
+    <string name="debug_params" translatable="false">Parameters</string>
+    <string name="debug_streak" translatable="false">Streak: %1$d</string>
+    <string name="debug_clean_days" translatable="false">Clean days: %1$d</string>
+    <string name="debug_modules" translatable="false">Habits and tasks (real data)</string>
+    <string name="debug_habits" translatable="false">Raw habit events</string>
+    <string name="debug_tasks" translatable="false">Tasks</string>
+    <string name="debug_notes_money" translatable="false">Notes and money</string>
+    <string name="debug_economy" translatable="false">Economy</string>
+    <string name="debug_time" translatable="false">Time travel</string>
+    <string name="debug_time_hint" translatable="false">Fast-forward moves the app clock and runs the real day-rollover catch-up. Toggles below shape the skipped days.</string>
+    <string name="debug_all_done" translatable="false">Skipped days: all habits done (On fire)</string>
+    <string name="debug_auto_miss" translatable="false">Skipped days: miss a Medium STR habit</string>
+    <string name="debug_avatar_lab" translatable="false">Avatar lab (visual only)</string>
+    <string name="debug_danger" translatable="false">Danger zone</string>
+    <string name="debug_wipe_title" translatable="false">Wipe the hero?</string>
+    <string name="debug_wipe_body" translatable="false">Deletes every ledger event and resets the time offset. Settings and the install date stay. This cannot be undone.</string>
+    <string name="debug_done" translatable="false">Recorded: %1$s</string>
+    <string name="debug_minus" translatable="false">Decrease</string>
+    <string name="debug_plus" translatable="false">Increase</string>
+</resources>

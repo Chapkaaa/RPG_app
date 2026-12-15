@@ -1,0 +1,21 @@
+<!-- @dsCard group="Feedback" height=470 subtitle="XP, HP, stat bars, budget ring, streak flame" -->
+<style> .box { max-width: 460px; } .line { display: grid; grid-template-columns: 56px 1fr 72px; gap: 12px; align-items: center; } .line .n { font: 500 13px/18px var(--font-mono); text-align: right; } .flame { color: var(--accent); display: flex; align-items: center; gap: 6px; font: 500 20px/24px var(--font-mono); } </style>
+<div class="box col">
+  <span class="cap">XP bar · sunset, segmented ticks</span>
+  <div class="lr-bar xp ticks" style="--v:68%"></div>
+  <span class="cap">HP bar · semantic colour (high / mid / low)</span>
+  <div class="line"><span class="cap">HP</span><div class="lr-bar" style="--v:86%;--c:var(--success)"></div><span class="n">86 · OK</span></div>
+  <div class="line"><span class="cap">HP</span><div class="lr-bar" style="--v:52%;--c:var(--warning)"></div><span class="n">52 · MID</span></div>
+  <div class="line"><span class="cap">HP</span><div class="lr-bar" style="--v:18%;--c:var(--danger)"></div><span class="n">18 · LOW</span></div>
+  <span class="cap">Stat bars · colour + icon + label</span>
+  <div class="line"><span class="row" style="gap:4px;color:var(--stat-str)"><i class="lr-i sm" data-i="str"></i><b class="cap" style="color:var(--stat-str)">STR</b></span><div class="lr-bar" style="--v:64%;--c:var(--stat-str)"></div><span class="n">64</span></div>
+  <div class="line"><span class="row" style="gap:4px;color:var(--stat-int)"><i class="lr-i sm" data-i="int"></i><b class="cap" style="color:var(--stat-int)">INT</b></span><div class="lr-bar" style="--v:78%;--c:var(--stat-int)"></div><span class="n">78</span></div>
+  <div class="line"><span class="row" style="gap:4px;color:var(--stat-dis)"><i class="lr-i sm" data-i="dis"></i><b class="cap" style="color:var(--stat-dis)">DIS</b></span><div class="lr-bar" style="--v:41%;--c:var(--stat-dis)"></div><span class="n">41</span></div>
+  <div class="line"><span class="row" style="gap:4px;color:var(--stat-wlt)"><i class="lr-i sm" data-i="wlt"></i><b class="cap" style="color:var(--stat-wlt)">WLT</b></span><div class="lr-bar" style="--v:55%;--c:var(--stat-wlt)"></div><span class="n">55</span></div>
+  <div class="line"><span class="row" style="gap:4px;color:var(--stat-wil)"><i class="lr-i sm" data-i="wil"></i><b class="cap" style="color:var(--stat-wil)">WIL</b></span><div class="lr-bar" style="--v:72%;--c:var(--stat-wil)"></div><span class="n">72</span></div>
+  <div class="row" style="gap:24px;margin-top:8px">
+    <div class="col" style="align-items:center;gap:4px"><div class="lr-ring" style="--v:68;--c:var(--success)"><span class="mono small">68%</span></div><span class="cap">Budget</span></div>
+    <div class="col" style="align-items:center;gap:4px"><div class="lr-ring" style="--v:92;--c:var(--warning)"><span class="mono small">92%</span></div><span class="cap">Near limit</span></div>
+    <div class="col" style="gap:4px"><div class="flame"><i class="lr-i lg" data-i="habits"></i>14</div><span class="cap">Day streak</span></div>
+  </div>
+</div>

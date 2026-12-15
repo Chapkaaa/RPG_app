@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="habits_title">Звички</string>
+    <string name="habits_today_summary" tools:ignore="PluralsCandidate">%1$d/%2$d сьогодні · рекорд %3$dд</string>
+    <plurals name="habits_tokens_left">
+        <item quantity="one">Лишився %1$d жетон відпочинку цього тижня</item>
+        <item quantity="few">Лишилося %1$d жетони відпочинку цього тижня</item>
+        <item quantity="many">Лишилося %1$d жетонів відпочинку цього тижня</item>
+        <item quantity="other">Лишилося %1$d жетона відпочинку цього тижня</item>
+    </plurals>
+    <string name="habits_filter_all">Усі</string>
+    <string name="habits_filter_positive">Робити</string>
+    <string name="habits_filter_quit">Кинути</string>
+    <string name="habits_section_positive">Звички</string>
+    <string name="habits_section_quit">Кинути</string>
+    <string name="habits_empty">Звичок ще немає. Торкніться +, щоб додати щоденну справу або звичку, яку хочете кинути.</string>
+    <string name="habits_add">Нова звичка</string>
+    <string name="habit_kind_positive">Корисна звичка</string>
+    <string name="habit_kind_positive_hint">Щодня, у певні дні або N разів на тиждень чи місяць.</string>
+    <string name="habit_kind_quit">Кинути звичку</string>
+    <string name="habit_kind_quit_hint">Живий лічильник чистого часу. Кинути зовсім або зменшити.</string>
+    <string name="habit_more_actions">Інші дії</string>
+    <string name="habit_done_today">%1$s — виконано сьогодні</string>
+    <string name="habit_action_done">Готово</string>
+    <string name="habit_action_skip">День відпочинку</string>
+    <string name="habit_action_fail">Зрив</string>
+    <string name="habit_action_clear">Скасувати сьогодні</string>
+    <string name="habit_actions_today_only">Дні відмічаються лише сьогодні; закриті дні лишаються як були.</string>
+    <string name="state_done">Виконано сьогодні</string>
+    <string name="state_skipped">Сьогодні день відпочинку</string>
+    <string name="state_failed">Сьогодні «я зірвався»</string>
+    <string name="habit_period_progress" tools:ignore="PluralsCandidate">%1$d з %2$d за період</string>
+    <plurals name="streak_days">
+        <item quantity="one">%1$d день</item>
+        <item quantity="few">%1$d дні</item>
+        <item quantity="many">%1$d днів</item>
+        <item quantity="other">%1$d дня</item>
+    </plurals>
+    <plurals name="streak_weeks">
+        <item quantity="one">%1$d тиждень</item>
+        <item quantity="few">%1$d тижні</item>
+        <item quantity="many">%1$d тижнів</item>
+        <item quantity="other">%1$d тижня</item>
+    </plurals>
+    <plurals name="streak_months">
+        <item quantity="one">%1$d місяць</item>
+        <item quantity="few">%1$d місяці</item>
+        <item quantity="many">%1$d місяців</item>
+        <item quantity="other">%1$d місяця</item>
+    </plurals>
+    <string name="habit_today">Сьогодні</string>
+    <string name="habit_not_due_today">Сьогодні не за розкладом.</string>
+    <string name="habit_best_streak">Рекорд: %1$s</string>
+    <string name="habit_completion_rate">Виконання (30 днів): %1$d%%</string>
+    <string name="habit_heatmap">Останні 12 тижнів</string>
+    <string name="habit_heatmap_empty">Календар заповнюється з часом.</string>
+    <string name="habit_not_strict">не сувора</string>
+    <string name="habit_edit">Редагувати звичку</string>
+    <string name="habit_archive">В архів</string>
+    <string name="habit_unarchive">Повернути</string>
+    <string name="habit_delete">Видалити</string>
+    <string name="habit_delete_title">Видалити звичку?</string>
+    <string name="habit_delete_body">Звичка і її календар зникнуть. Уже зароблений XP лишається.</string>
+    <string name="legend_done">виконано</string>
+    <string name="legend_rest">відпочинок</string>
+    <string name="legend_missed">пропуск</string>
+    <string name="legend_open">відкрито</string>
+    <string name="heat_a11y" tools:ignore="PluralsCandidate">Виконано %1$d, днів відпочинку %2$d, пропущено %3$d з %4$d днів</string>
+
+    <string name="habit_new_positive">Нова звичка</string>
+    <string name="habit_new_quit">Новий лічильник відмови</string>
+    <string name="habit_name">Назва</string>
+    <string name="habit_name_hint">Віджимання</string>
+    <string name="habit_name_hint_quit">Куріння</string>
+    <string name="habit_name_error">Дайте звичці назву</string>
+    <string name="habit_description">Опис (необов’язково)</string>
+    <string name="habit_look">Іконка і колір</string>
+    <string name="habit_icon_option">Іконка %1$s</string>
+    <string name="habit_stat_difficulty">Характеристики (можна кілька) і складність</string>
+    <string name="habit_schedule">Розклад</string>
+    <string name="schedule_daily">Щодня</string>
+    <string name="schedule_weekdays">Певні дні</string>
+    <string name="schedule_weekly">На тиждень</string>
+    <string name="schedule_monthly">На місяць</string>
+    <string name="schedule_optional">Коли трапиться</string>
+    <plurals name="schedule_per_week">
+        <item quantity="one">%1$d раз на тиждень</item>
+        <item quantity="few">%1$d рази на тиждень</item>
+        <item quantity="many">%1$d разів на тиждень</item>
+        <item quantity="other">%1$d раза на тиждень</item>
+    </plurals>
+    <plurals name="schedule_per_month">
+        <item quantity="one">%1$d раз на місяць</item>
+        <item quantity="few">%1$d рази на місяць</item>
+        <item quantity="many">%1$d разів на місяць</item>
+        <item quantity="other">%1$d раза на місяць</item>
+    </plurals>
+    <string name="habit_times_per_week">Разів на тиждень</string>
+    <string name="habit_times_per_month">Разів на місяць</string>
+    <string name="habit_strict">Сувора</string>
+    <string name="habit_strict_hint">Пропущений день коштує HP і XP характеристики.</string>
+    <string name="habit_strict_hint_flexible">Невиконана ціль тижня чи місяця коштує HP один раз.</string>
+    <string name="habit_optional_hint">Позначайте, коли трапиться. Без штрафів.</string>
+    <string name="habit_reminder">Нагадування</string>
+    <string name="habit_reminder_on">Нагадувати</string>
+
+    <string name="quit_mode">Режим</string>
+    <string name="quit_mode_quit">Кинути</string>
+    <string name="quit_mode_reduce">Зменшити</string>
+    <string name="quit_mode_quit_hint">Ціль — нуль. Кожен зрив — це рецидив.</string>
+    <string name="quit_mode_reduce_hint">До N разів на тиждень — нормально; понад це — рецидив.</string>
+    <string name="quit_allowed_per_week">Дозволено на тиждень</string>
+    <string name="quit_severity">Тяжкість зриву</string>
+    <string name="quit_severity_hint">Легкий −10 HP, важкий −25.</string>
+    <string name="severity_minor">Легкий</string>
+    <string name="severity_major">Важкий</string>
+    <string name="quit_money">Зекономлені гроші</string>
+    <string name="quit_cost_per_day">Витрата на день, %1$s (необов’язково)</string>
+    <string name="quit_cost_hint">Кожен чистий день додає цю суму до «зекономлено».</string>
+    <string name="quit_cost_error">Введіть суму, наприклад 120 або 120,50</string>
+    <string name="quit_start">Початок лічильника</string>
+    <string name="quit_start_hint">Коли ви кинули? Нагороди почнуться з наступного закриття дня.</string>
+    <string name="quit_clean_for">Без зривів уже</string>
+    <string name="quit_best">Рекорд %1$s</string>
+    <string name="quit_best_short">рекорд %1$s</string>
+    <string name="quit_best_label">Найдовший чистий період</string>
+    <string name="quit_slipped">Записати зрив</string>
+    <string name="quit_log_use">Записати раз</string>
+    <string name="quit_hint">Зрив скидає лічильник, рекорд залишається.</string>
+    <string name="quit_reduce_week" tools:ignore="PluralsCandidate">Цього тижня: %1$d з %2$d дозволених</string>
+    <string name="quit_show_seconds">Показувати секунди</string>
+    <string name="quit_relapses">Рецидиви</string>
+    <plurals name="count_times">
+        <item quantity="one">%1$d раз</item>
+        <item quantity="few">%1$d рази</item>
+        <item quantity="many">%1$d разів</item>
+        <item quantity="other">%1$d раза</item>
+    </plurals>
+    <string name="quit_uses_total">Записано разів</string>
+    <string name="quit_average">Середній чистий період</string>
+    <string name="quit_money_saved">Зекономлено</string>
+    <string name="quit_periods_chart">Чисті періоди (дні)</string>
+    <string name="quit_periods_a11y" tools:ignore="PluralsCandidate">Останні чисті періоди: %1$d, найдовший %2$s</string>
+    <string name="quit_history">Історія</string>
+    <string name="quit_history_empty">Зривів не записано.</string>
+    <string name="quit_delete_slip_title">Видалити запис</string>
+    <string name="quit_delete_slip_body">Запис буде видалено, а нагороди за чисті дні перераховано.</string>
+    <string name="slip_within_allowance">у межах дозволеного</string>
+    <string name="slip_title">Записати зрив</string>
+    <string name="slip_now">Зараз</string>
+    <string name="slip_other_time">Раніше</string>
+    <string name="slip_time">Час зриву</string>
+    <string name="slip_note">Що спровокувало? (необов’язково)</string>
+    <string name="slip_note_hint">Стрес після роботи…</string>
+    <string name="slip_explain">Лічильник почнеться заново. Рекорд та історія залишаться.</string>
+    <string name="slip_explain_reduce">Лічильник почнеться заново. У межах тижневого ліміту — без штрафу.</string>
+    <string name="slip_confirm">Підтвердити</string>
+
+    <string name="tokens_title">Жетони відпочинку</string>
+    <string name="tokens_explain">Один безкоштовний жетон на тиждень скасовує штраф за пропуск. Він спрацьовує сам на найдорожчому пропуску, або застосуйте його тут.</string>
+    <string name="tokens_none">Немає штрафів, які можна повернути.</string>
+    <string name="tokens_miss_line" tools:ignore="PluralsCandidate">%1$s · %2$d HP · %3$d XP характеристики</string>
+    <string name="tokens_use">Використати</string>
+
+    <string name="unit_d">д</string>
+    <string name="unit_h">год</string>
+    <string name="unit_min">хв</string>
+    <string name="unit_s">с</string>
+    <string name="elapsed_compact">%1$d д %2$02d год %3$02d хв</string>
+    <plurals name="words_days">
+        <item quantity="one">%1$d день</item>
+        <item quantity="few">%1$d дні</item>
+        <item quantity="many">%1$d днів</item>
+        <item quantity="other">%1$d дня</item>
+    </plurals>
+    <plurals name="words_hours">
+        <item quantity="one">%1$d година</item>
+        <item quantity="few">%1$d години</item>
+        <item quantity="many">%1$d годин</item>
+        <item quantity="other">%1$d години</item>
+    </plurals>
+    <plurals name="words_minutes">
+        <item quantity="one">%1$d хвилина</item>
+        <item quantity="few">%1$d хвилини</item>
+        <item quantity="many">%1$d хвилин</item>
+        <item quantity="other">%1$d хвилини</item>
+    </plurals>
+    <string name="habit_reminder_quiet">Нагадувати й у тихі години</string>
+    <string name="habit_reminder_quiet_hint">Лише якщо це нагадування потрібне навіть уночі. Інші сповіщення в тихі години мовчать.</string>
+    <string name="chart_tap_hint">Торкніться, щоб побачити деталі</string>
+    <string name="quit_period_now">зараз</string>
+</resources>

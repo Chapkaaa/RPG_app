@@ -1,0 +1,16 @@
+<!-- @dsCard group="Overlays" height=560 subtitle="Hero sheet and relapse dialog" -->
+<style> .wrap { position: relative; width: 340px; background: var(--scrim); padding: 16px 0 0; } .dlg { margin: 0 16px 16px; } .sheet-head { display: flex; justify-content: space-between; align-items: center; } .grab { width: 40px; height: 4px; background: var(--outline); margin: 0 auto 8px; } .statline { display: grid; grid-template-columns: 56px 1fr 28px; gap: 8px; align-items: center; } .nm { font: 700 20px/24px var(--font-display); } </style>
+<div class="wrap">
+  <div class="dlg lr-shape lr-sheet cut-sheet" style="--lr-bd:var(--danger);--cut-x:0"><div class="lr-fill" style="gap:12px">
+    <div class="nm" style="color:var(--text)"><i class="lr-i" data-i="trash" style="color:var(--danger)"></i> Log a relapse?</div>
+    <div class="small muted">Your counter resets to 0 d 00 h. Your best streak, 14 d, is kept. No XP is lost.</div>
+    <div class="row" style="justify-content:flex-end"><button class="lr-shape lr-btn cut-btn secondary"><span class="lr-fill">Cancel</span></button><div style="--lr-glow:var(--glow-danger)" class="lr-glow"><button class="lr-shape lr-btn cut-btn danger"><span class="lr-fill">Confirm</span></button></div></div>
+  </div></div>
+  <div class="lr-shape lr-sheet cut-sheet" style="margin-top:12px"><div class="lr-fill">
+    <div class="grab"></div>
+    <div class="sheet-head"><div class="nm">Hero sheet</div><span class="mono small muted">LV 12</span></div>
+    <div class="statline"><span class="row" style="gap:4px;color:var(--stat-str)"><i class="lr-i sm" data-i="str"></i><b class="cap" style="color:var(--stat-str)">STR</b></span><div class="lr-bar" style="--v:64%;--c:var(--stat-str)"></div><span class="mono small">64</span></div>
+    <div class="statline"><span class="row" style="gap:4px;color:var(--stat-int)"><i class="lr-i sm" data-i="int"></i><b class="cap" style="color:var(--stat-int)">INT</b></span><div class="lr-bar" style="--v:78%;--c:var(--stat-int)"></div><span class="mono small">78</span></div>
+    <div class="row" style="gap:8px"><button class="lr-shape lr-btn cut-btn secondary"><span class="lr-fill">Wardrobe</span></button><button class="lr-shape lr-btn cut-btn secondary"><span class="lr-fill">Achievements</span></button></div>
+  </div></div>
+</div>

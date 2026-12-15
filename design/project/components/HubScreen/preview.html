@@ -1,0 +1,21 @@
+<!-- @dsCard group="Hub" height=720 subtitle="Hub composition: hero centre, six tiles around it" -->
+<style>
+  .ph { width: 360px; height: 640px; margin: 0 auto; background: var(--bg); border: 1px solid var(--outline); padding: 16px; display: grid; grid-template-columns: 1fr 1.3fr 1fr; grid-template-rows: 1fr 1fr 1fr; gap: 8px; }
+  .hero { grid-column: 2; grid-row: 1 / span 2; position: relative; background: var(--grad-horizon); border: 1px solid var(--outline); overflow: hidden; display: grid; place-items: end center; padding-bottom: 12px; }
+  .hero .ring { position: absolute; bottom: 52px; left: 50%; width: 110px; height: 26px; margin-left: -55px; border: 1.5px solid var(--secondary); border-radius: 50%; box-shadow: 0 0 14px var(--glow-secondary); }
+  .hero .slot { position: absolute; bottom: 62px; left: 50%; width: 56px; height: 120px; margin-left: -28px; border: 1.5px dashed var(--text-muted); background: var(--scrim); }
+  .hero .top { position: absolute; top: 8px; left: 8px; right: 8px; display: grid; gap: 4px; }
+  .hero .plate { position: relative; background: var(--scrim); padding: 2px 8px; font: 600 10px/14px var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--text); }
+  .lr-tile { min-height: 0; height: 100%; } .lr-tile .lr-fill { padding: 8px; } .lr-tile .sum { font-size: 12px; }
+  .l1 { grid-column: 1; grid-row: 1; } .l2 { grid-column: 1; grid-row: 2; } .r1 { grid-column: 3; grid-row: 1; } .r2 { grid-column: 3; grid-row: 2; }
+  .b1 { grid-column: 1 / span 2; grid-row: 3; } .b2 { grid-column: 3; grid-row: 3; }
+</style>
+<div class="ph">
+  <button class="lr-shape lr-tile cut-tile l1" style="--c:var(--secondary)"><span class="lr-fill"><i class="lr-i" data-i="notes" style="color:var(--secondary)"></i><span><span class="lbl">Notes</span><br><span class="sum">128</span></span></span></button>
+  <button class="lr-shape lr-tile cut-tile l2 hot" style="--c:var(--gold)"><span class="lr-fill"><i class="lr-i" data-i="tasks" style="color:var(--gold)"></i><span><span class="lbl">Tasks</span><br><span class="sum">5 due</span></span></span></button>
+  <div class="hero lr-brackets"><div class="top"><div class="plate">LV 12 · Rising Operative</div><div class="lr-bar" style="--v:82%;--c:var(--success);height:6px"></div><div class="lr-bar xp ticks" style="--v:82%;height:6px"></div></div><div class="ring"></div><div class="slot"></div></div>
+  <button class="lr-shape lr-tile cut-tile r1" style="--c:var(--primary)"><span class="lr-fill"><i class="lr-i" data-i="habits" style="color:var(--primary)"></i><span><span class="lbl">Habits</span><br><span class="sum">3 / 5</span></span></span></button>
+  <button class="lr-shape lr-tile cut-tile r2" style="--c:var(--success)"><span class="lr-fill"><i class="lr-i" data-i="finance" style="color:var(--success)"></i><span><span class="lbl">Finance</span><br><span class="sum">+4 200 ₴</span></span></span></button>
+  <button class="lr-shape lr-tile cut-tile b1" style="--c:var(--violet)"><span class="lr-fill"><i class="lr-i" data-i="crypto" style="color:var(--violet)"></i><span><span class="lbl">Crypto</span><br><span class="sum">open app</span></span></span></button>
+  <button class="lr-shape lr-tile cut-tile b2" style="--c:var(--accent)"><span class="lr-fill"><i class="lr-i" data-i="stats" style="color:var(--accent)"></i><span><span class="lbl">Stats</span><br><span class="sum">LV 12</span></span></span></button>
+</div>

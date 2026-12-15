@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <receiver android:name="app.liferpg.feature.widgets.HeroWidgetReceiver" android:exported="true" android:label="@string/widget_hero_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_hero" />
+        </receiver>
+        <receiver android:name="app.liferpg.feature.widgets.HabitsWidgetReceiver" android:exported="true" android:label="@string/widget_habits_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_habits" />
+        </receiver>
+        <receiver android:name="app.liferpg.feature.widgets.QuitWidgetReceiver" android:exported="true" android:label="@string/widget_quit_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_quit" />
+        </receiver>
+        <activity
+            android:name="app.liferpg.feature.widgets.QuitWidgetConfigActivity"
+            android:exported="true"
+            android:theme="@style/Theme.LifeRpgWidgetConfig">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" /></intent-filter>
+        </activity>
+    </application>
+</manifest>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Settings</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_uk" translatable="false">Українська</string>
+    <string name="settings_language_en" translatable="false">English</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_backup">Backup</string>
+    <string name="settings_backup_hint">All app data in one JSON file. Notes are already files in your folder.</string>
+    <string name="settings_backup_export">Export to JSON…</string>
+    <string name="settings_backup_import">Import from JSON…</string>
+    <string name="settings_backup_working">Working…</string>
+    <string name="settings_backup_exported">Backup saved.</string>
+    <plurals name="settings_backup_imported">
+        <item quantity="one">Imported %1$d section.</item>
+        <item quantity="other">Imported %1$d sections.</item>
+    </plurals>
+    <string name="settings_backup_newer">The file comes from a newer app version; unknown data was skipped.</string>
+    <string name="settings_backup_err_not_backup">This file is not a Life RPG backup.</string>
+    <string name="settings_backup_err_corrupt">The backup file is damaged and could not be read. Nothing was changed.</string>
+    <string name="settings_backup_err_io">Could not read or write the file.</string>
+    <string name="settings_import_confirm_title">Replace current data?</string>
+    <string name="settings_import_confirm_body">This replaces the current data with the backup. Notes aren\'t touched.</string>
+    <string name="settings_import_confirm_yes">Import</string>
+    <string name="settings_cancel">Cancel</string>
+    <string name="settings_external_app">Crypto app</string>
+    <string name="settings_external_app_none">Not set</string>
+    <string name="settings_about">About</string>
+    <string name="settings_credits">Credits &amp; licences</string>
+    <string name="settings_credits_intro">Third-party assets bundled with this app and their licences.</string>
+    <string name="settings_version">Version %1$s</string>
+    <string name="settings_vacation">Vacation mode</string>
+    <string name="settings_vacation_hint">Between the two dates (inclusive) no penalties, no missed habits and no stat decay. Rewards still count.</string>
+    <string name="settings_vacation_from">From</string>
+    <string name="settings_vacation_to">To</string>
+    <string name="settings_vacation_schedule">Schedule vacation</string>
+    <string name="settings_vacation_active">Active now</string>
+    <string name="settings_vacation_planned">Planned</string>
+    <string name="settings_vacation_cancel">Cancel vacation %1$s – %2$s</string>
+    <string name="settings_currency">Currency and rates</string>
+    <string name="settings_base_currency">Base currency (totals and budgets)</string>
+    <string name="settings_rates_hint">Rates are entered by hand.</string>
+    <string name="settings_rate_label">1 %1$s in %2$s</string>
+    <string name="settings_rate_invalid">Use a number like 41,50</string>
+    <string name="settings_notes">Notes</string>
+    <string name="settings_notes_folder_in_use">Notes folder: %1$s</string>
+    <string name="settings_notes_folder_none">No notes folder chosen yet.</string>
+    <string name="settings_notes_pick">Choose notes folder</string>
+    <string name="settings_notes_repick">Choose another folder</string>
+    <string name="settings_notes_repick_hint">Files are never moved or deleted.</string>
+    <string name="settings_daily_template">Daily note template</string>
+    <string name="settings_daily_template_hint">{{date}} — the date, {{weekday}} — the day of the week.</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_notifications_open">Notifications</string>
+    <string name="settings_notifications_on">On</string>
+    <string name="settings_notifications_off_hint">Off. The app works fine, but reminders won\'t show. Tap to allow.</string>
+    <string name="settings_game_day">Game day</string>
+    <string name="settings_rollover">Day ends at %1$s</string>
+    <string name="settings_rollover_earlier">Earlier</string>
+    <string name="settings_rollover_later">Later</string>
+    <string name="settings_rollover_hint">Anything before this hour counts for the previous day. Applies from the next day.</string>
+    <string name="settings_widgets">Widgets</string>
+    <string name="settings_widgets_help">Long-press the home screen → Widgets → Life RPG.</string>
+    <string name="settings_danger">Danger zone</string>
+    <string name="settings_danger_hint">Export a backup first.</string>
+    <string name="settings_reset_hero">Reset hero only</string>
+    <string name="settings_reset_hero_body">Level, XP, HP, credits, achievements and outfits reset. Habits, tasks, money and notes stay.</string>
+    <string name="settings_reset_hero_yes">Reset hero</string>
+    <string name="settings_reset_hero_done">Hero reset. A fresh start.</string>
+    <string name="settings_reset_all">Reset everything</string>
+    <string name="settings_reset_all_body">Everything in the app will be deleted; your .md files stay. This can\'t be undone.</string>
+    <string name="settings_reset_all_yes">Delete everything</string>
+    <string name="settings_credits_own_art">Hero, outfits and icon are drawn in code for this app.</string>
+</resources>

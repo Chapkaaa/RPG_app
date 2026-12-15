@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="external_title">Крипто</string>
+    <string name="external_coming_soon">Незабаром</string>
+    <string name="external_explainer">Вкажіть назву пакета криптожурналу, і плитка «Крипто» відкриватиме його.</string>
+    <string name="external_package_label">Назва Android-пакета застосунку для запуску</string>
+    <string name="external_pick_installed">Вибрати зі встановлених</string>
+    <string name="external_save">Зберегти</string>
+    <string name="external_test_launch">Тестовий запуск</string>
+    <string name="external_launch_failed">Цей застосунок не вдається запустити. Перевірте назву пакета.</string>
+    <string name="external_cancel">Скасувати</string>
+    <string name="external_linked">Під’єднано: %1$s</string>
+    <string name="external_not_linked">Ще не під’єднано</string>
+    <string name="external_planned">Заплановано</string>
+    <string name="external_planned_1">Портфель і журнал угод в окремому застосунку</string>
+    <string name="external_planned_2">Один дотик з плитки хабу — і ви там</string>
+    <string name="external_planned_3">Life RPG ніколи не зберігає ключі чи баланси</string>
+    <string name="external_saved">Збережено. Плитка «Крипто» тепер відкриває цей застосунок.</string>
+    <string name="external_saved_cleared">Очищено. Плитка «Крипто» показує цей екран.</string>
+</resources>

@@ -1,0 +1,30 @@
+<!-- @dsCard height=288 -->
+<style>
+  body { margin: 0; padding: 0; }
+  .ground { fill: var(--bg); } .p { fill: var(--primary); } .a { fill: var(--accent); } .s { fill: var(--secondary); } .v { fill: var(--violet); } .g { fill: var(--gold-fill); } .x { stroke: var(--outline); stroke-width: 1.5; fill: none; stroke-linecap: square; }
+  .nm { font: 700 84px/1 var(--font-display); fill: var(--text); } .tg { font: 400 13px/18px var(--font-sans); fill: var(--text-muted); }
+</style>
+<!--
+  Blocks: primary 144x240 slab, accent 108x108, secondary 144x96, violet 96x84, gold-fill 36x84 (sizes are multiples of space-4 and space-12); ground bg.
+  Arrangement: one tall primary slab with satellites staggered to its right, flush to the 24 px inset.
+  Pattern: HUD plus-grid at a 48 px pitch (2 x space-24) over the ground, chosen for a tech-wear HUD brand; ten columns by six rows.
+  Steps and radii: corners cut at cut-lg 14 on the top-left and bottom-right of each block, the app's tile chamfer.
+-->
+<svg viewBox="0 0 960 288" width="960" height="288" role="img" aria-label="Life RPG design system cover" style="display:block">
+  <rect class="ground" width="960" height="288"/>
+  <g class="x" id="plus">
+    <path d="M504 18v12M498 24h12M552 18v12M546 24h12M600 18v12M594 24h12M648 18v12M642 24h12M696 18v12M690 24h12M744 18v12M738 24h12M792 18v12M786 24h12M840 18v12M834 24h12M888 18v12M882 24h12M936 18v12M930 24h12"/>
+    <path d="M504 66v12M498 72h12M552 66v12M546 72h12M600 66v12M594 72h12M648 66v12M642 72h12M696 66v12M690 72h12M744 66v12M738 72h12M792 66v12M786 72h12M840 66v12M834 72h12M888 66v12M882 72h12M936 66v12M930 72h12"/>
+    <path d="M504 114v12M498 120h12M552 114v12M546 120h12M600 114v12M594 120h12M648 114v12M642 120h12M696 114v12M690 120h12M744 114v12M738 120h12M792 114v12M786 120h12M840 114v12M834 120h12M888 114v12M882 120h12M936 114v12M930 120h12"/>
+    <path d="M504 162v12M498 168h12M552 162v12M546 168h12M600 162v12M594 168h12M648 162v12M642 168h12M696 162v12M690 168h12M744 162v12M738 168h12M792 162v12M786 168h12M840 162v12M834 168h12M888 162v12M882 168h12M936 162v12M930 168h12"/>
+    <path d="M504 210v12M498 216h12M552 210v12M546 216h12M600 210v12M594 216h12M648 210v12M642 216h12M696 210v12M690 216h12M744 210v12M738 216h12M792 210v12M786 216h12M840 210v12M834 216h12M888 210v12M882 216h12M936 210v12M930 216h12"/>
+    <path d="M504 258v12M498 264h12M552 258v12M546 264h12M600 258v12M594 264h12M648 258v12M642 264h12M696 258v12M690 264h12M744 258v12M738 264h12M792 258v12M786 264h12M840 258v12M834 264h12M888 258v12M882 264h12M936 258v12M930 264h12"/>
+  </g>
+  <polygon class="p" points="518,24 648,24 648,250 634,264 504,264 504,38"/>
+  <polygon class="a" points="686,24 780,24 780,118 766,132 672,132 672,38"/>
+  <polygon class="s" points="806,72 936,72 936,154 922,168 792,168 792,86"/>
+  <polygon class="v" points="686,148 768,148 768,218 754,232 672,232 672,162"/>
+  <polygon class="g" points="806,180 828,180 828,250 814,264 792,264 792,194"/>
+  <text class="nm" x="48" y="206">Life RPG</text>
+  <text class="tg" x="48" y="242">Light cyberpunk HUD for a hero who levels on real life.</text>
+</svg>

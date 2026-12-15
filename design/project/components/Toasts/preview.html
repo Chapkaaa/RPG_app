@@ -1,0 +1,19 @@
+<!-- @dsCard group="Feedback" height=520 subtitle="Toast, snackbar, level-up and achievement overlays" -->
+<style>
+  .box { max-width: 380px; } .tst .lr-fill { gap: 12px; padding: 12px 16px; } .undo { margin-left: auto; color: var(--secondary); font: 600 12px/16px var(--font-display); letter-spacing: .08em; text-transform: uppercase; }
+  .lv { position: relative; height: 200px; background: var(--scrim); display: grid; place-items: center; text-align: center; overflow: hidden; }
+  .lv::before { content: ""; position: absolute; inset: -40%; background: conic-gradient(from 0deg, var(--primary), var(--accent), var(--gold-fill), var(--primary)); opacity: .22; filter: blur(22px); }
+  .lv > div { position: relative; padding: 16px; }
+  .lvn { font: 700 32px/36px var(--font-display); background: var(--grad-miami); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lvs { font: 500 40px/44px var(--font-mono); color: var(--text); }
+</style>
+<div class="box col">
+  <span class="cap">Toast</span>
+  <div class="tst lr-shape lr-sheet cut-sheet" style="--lr-bd:var(--success)"><div class="lr-fill" style="flex-direction:row"><i class="lr-i" data-i="check" style="color:var(--success)"></i><span>Habit done · +20 XP</span></div></div>
+  <span class="cap">Snackbar with undo</span>
+  <div class="tst lr-shape lr-sheet cut-sheet"><div class="lr-fill" style="flex-direction:row"><i class="lr-i" data-i="trash" style="color:var(--text-muted)"></i><span>Task deleted</span><span class="undo">Undo</span></div></div>
+  <span class="cap">Level-up · miami gradient burst, once</span>
+  <div class="lv"><div><div class="cap" style="color:var(--text)">Level up</div><div class="lvs">LV 13</div><div class="lvn">Street Operative</div></div></div>
+  <span class="cap">Achievement unlock</span>
+  <div class="lr-glow" style="--lr-glow:var(--glow-gold)"><div class="lr-shape lr-sheet cut-tile" style="--lr-bd:var(--gold-fill)"><div class="lr-fill" style="flex-direction:row;align-items:center"><i class="lr-i lg" data-i="star" style="color:var(--gold)"></i><div><div class="cap">Achievement unlocked</div><b style="font:600 17px/22px var(--font-display)">Iron Streak · 30 days</b></div></div></div></div>
+</div>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="hub_level_format">Рів. %1$d</string>
+    <string name="hub_hero_open">Відкрити картку героя</string>
+    <string name="hub_open_module">Відкрити: %1$s</string>
+
+    <string name="hub_tile_notes">Нотатки</string>
+    <string name="hub_tile_habits">Звички</string>
+    <string name="hub_tile_tasks">Завдання</string>
+    <string name="hub_tile_finance">Фінанси</string>
+    <string name="hub_tile_crypto">Крипто</string>
+    <string name="hub_tile_stats">Статистика</string>
+
+    <plurals name="hub_notes_count">
+        <item quantity="one">%1$d нотатка</item>
+        <item quantity="few">%1$d нотатки</item>
+        <item quantity="many">%1$d нотаток</item>
+        <item quantity="other">%1$d нотатки</item>
+    </plurals>
+    <plurals name="hub_tasks_open_today">
+        <item quantity="one">%1$d відкрита сьогодні</item>
+        <item quantity="few">%1$d відкриті сьогодні</item>
+        <item quantity="many">%1$d відкритих сьогодні</item>
+        <item quantity="other">%1$d відкритої сьогодні</item>
+    </plurals>
+    <string name="hub_habits_summary" tools:ignore="PluralsCandidate">%1$d/%2$d сьогодні · рекорд %3$dд</string>
+    <string name="hub_habits_none">звичок ще немає</string>
+    <string name="hub_quick_add_task">Швидке завдання</string>
+    <string name="hub_stats_summary">Рівень героя %1$d</string>
+    <string name="hub_crypto_coming_soon">Незабаром</string>
+    <string name="hub_crypto_launch">відкрити</string>
+    <string name="hub_crypto_configure">Налаштувати криптожурнал</string>
+    <string name="hub_module_coming">Скоро.</string>
+    <string name="hub_finance_summary">Разом %1$s · %2$s за тиждень</string>
+    <string name="hub_finance_none">рахунків ще немає</string>
+    <string name="hub_daily_note">Відкрити щоденну нотатку</string>
+    <string name="hub_daily_written">нотатку дня написано</string>
+    <string name="hub_daily_started">нотатку дня розпочато</string>
+    <string name="hub_daily_none">нотатки дня ще немає</string>
+    <string name="hub_notes_pick">оберіть теку</string>
+</resources>

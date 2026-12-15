@@ -1,0 +1,13 @@
+<!-- @dsCard group="Forms" height=470 subtitle="Text, search, money number pad, date picker" -->
+<style> .box { max-width: 360px; } .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .pad button { min-height: 48px; border: 0; background: var(--surface-2); color: var(--text); font: 500 20px/24px var(--font-mono); cursor: pointer; clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px)); } .pad button:active { background: var(--surface-3); } .amt { font: 500 40px/44px var(--font-mono); text-align: right; } .amt small { font-size: 20px; color: var(--text-muted); } .help { font-size: 13px; line-height: 18px; } </style>
+<div class="box col">
+  <span class="cap">Text field · default / focused / error</span>
+  <div class="lr-shape lr-input cut-input"><div class="lr-fill"><span class="ph">Note title</span></div></div>
+  <div class="lr-shape lr-input cut-input is-focus"><div class="lr-fill">Weekly review<span style="width:2px;height:20px;background:var(--secondary);margin-left:2px"></span></div></div>
+  <div><div class="lr-shape lr-input cut-input is-error"><div class="lr-fill"><span class="ph">Amount</span></div></div><div class="help" style="color:var(--danger)"><i class="lr-i sm" data-i="lock"></i> Enter an amount above 0</div></div>
+  <div class="lr-shape lr-input cut-input"><div class="lr-fill"><i class="lr-i" data-i="search" style="color:var(--text-muted)"></i><span class="ph">Search notes, #tags, [[links]]</span></div></div>
+  <button class="lr-shape lr-input cut-input" style="text-align:left"><span class="lr-fill"><i class="lr-i" data-i="calendar" style="color:var(--secondary)"></i>Tue, 17 Nov · 21:30</span></button>
+  <span class="cap">Money number pad</span>
+  <div class="amt">1 280<small> ₴</small></div>
+  <div class="pad"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>7</button><button>8</button><button>9</button><button>,</button><button>0</button><button aria-label="Backspace">⌫</button></div>
+</div>

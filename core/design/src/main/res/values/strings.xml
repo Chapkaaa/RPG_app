@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="design_back">Back</string>
+    <string name="common_save">Save</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_ok">OK</string>
+    <string name="common_less">Decrease</string>
+    <string name="common_more">Increase</string>
+    <string name="common_delete">Delete</string>
+    <string name="common_edit">Edit</string>
+    <string name="tags_title">Tags</string>
+    <string name="tags_new">New tag</string>
+    <string name="tags_name">Tag name</string>
+    <string name="tags_add">Add tag</string>
+    <string name="color_primary">Magenta</string>
+    <string name="color_secondary">Cyan</string>
+    <string name="color_accent">Orange</string>
+    <string name="color_gold">Gold</string>
+    <string name="color_success">Green</string>
+    <string name="color_violet">Violet</string>
+    <string name="color_warning">Amber</string>
+    <string name="color_danger">Red</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget-picker preview (Android 12+): static copy of the hero widget. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="HardcodedText"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/lrw_bg" android:orientation="horizontal" android:padding="12dp" android:gravity="center_vertical">
+    <ImageView android:layout_width="44dp" android:layout_height="92dp" android:src="@drawable/widget_preview_avatar" android:importantForAccessibility="no" />
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="8dp" android:orientation="vertical">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/widget_level" android:textAllCaps="true" android:textSize="11sp" android:textStyle="bold" android:textColor="@color/lrw_muted" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="7" android:fontFamily="monospace" android:textSize="24sp" android:textColor="@color/lrw_text" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/widget_preview_hero_title" android:textSize="11sp" android:textStyle="bold" android:textColor="@color/lrw_text" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="HP 88/100" android:fontFamily="monospace" android:textSize="11sp" android:textColor="@color/lrw_muted" />
+        <ProgressBar style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="match_parent" android:layout_height="6dp" android:max="100" android:progress="88" android:progressTint="@color/lrw_success" android:progressBackgroundTint="@color/lrw_surface3" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="XP 60/160" android:fontFamily="monospace" android:textSize="11sp" android:textColor="@color/lrw_muted" />
+        <ProgressBar style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="match_parent" android:layout_height="6dp" android:max="160" android:progress="60" android:progressTint="@color/lrw_primary" android:progressBackgroundTint="@color/lrw_surface3" />
+    </LinearLayout>
+</LinearLayout>

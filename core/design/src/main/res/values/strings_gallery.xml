@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Design Gallery is a hidden developer QA screen: English only on purpose. -->
+<resources>
+    <string name="gallery_title" translatable="false">Design gallery</string>
+    <string name="gallery_colors" translatable="false">Colour tokens</string>
+    <string name="gallery_gradients" translatable="false">Gradients</string>
+    <string name="gallery_type" translatable="false">Type scale</string>
+    <string name="gallery_buttons" translatable="false">Buttons</string>
+    <string name="gallery_progress" translatable="false">Progress</string>
+    <string name="gallery_chips" translatable="false">Chips</string>
+    <string name="gallery_controls" translatable="false">Controls</string>
+    <string name="gallery_inputs" translatable="false">Inputs</string>
+    <string name="gallery_lists" translatable="false">List rows</string>
+    <string name="gallery_feedback" translatable="false">Toasts, sheet, dialog</string>
+    <string name="gallery_hub" translatable="false">Hub tiles and hero stage</string>
+    <string name="gallery_icons" translatable="false">Icons</string>
+    <string name="gallery_motion" translatable="false">Motion: reduced=%1$s · battery saver=%2$s</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget colours = design tokens (Miami Day / Miami Night); the launcher picks by system theme. -->
+<resources>
+    <color name="lrw_surface">#FFFFFFFF</color>
+    <color name="lrw_surface3">#FFFFD9C4</color>
+    <color name="lrw_outline">#FFE8C9B5</color>
+    <color name="lrw_text">#FF1B0F2E</color>
+    <color name="lrw_muted">#FF6B5A82</color>
+    <color name="lrw_primary">#FFCC0F68</color>
+    <color name="lrw_secondary">#FF00758A</color>
+    <color name="lrw_success">#FF087A55</color>
+    <color name="lrw_warning">#FF8A5200</color>
+    <color name="lrw_danger">#FFC41F44</color>
+</resources>
