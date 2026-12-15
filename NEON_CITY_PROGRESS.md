@@ -5,7 +5,7 @@ Second app `app.liferpg.neon` ("Life RPG Neon"). Plan: `prompts/NEON_CITY_MASTER
 | Phase | What | Status | Commit | versionCode | Not verified |
 |---|---|---|---|---|---|
 | 0 | Second app id/name, doc fixes, progress + copy registry, backup import test | done (built on the Mac) | `Neon 0:` | 12 (0.7.0-neon.0) | Run on the S21 |
-| A | Miss twice, comeback quest, Static number, crits, `LegendSigned` model | code done; engine + habit-rule tests green in the cloud (102); full build pending on Mac | `Neon A:` | — | Full `testDebugUnitTest`, lint, APK, S21; crit toast not built |
+| A | Miss twice, comeback quest, Static number, crits, `LegendSigned` model | done (Mac: 195 tests green, strict lint clean, signed APK) | `Neon A:` | 13 (0.7.0-neon.1) | S21; crit toast not built |
 | B | Game section, character creation, Dossier, vows, weekly note | not started | | | |
 | C | Weekly board, chests, inventory, consumables | not started | | | |
 | D | City: rebuild tiers, light, NPC lines | not started | | | |
