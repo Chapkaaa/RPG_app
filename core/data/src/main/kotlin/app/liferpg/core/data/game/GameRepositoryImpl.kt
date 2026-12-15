@@ -83,6 +83,8 @@ class GameRepositoryImpl @Inject constructor(
 
     private val _unlocks = MutableSharedFlow<String>(extraBufferCapacity = 8)
     override val achievementUnlocks: SharedFlow<String> = _unlocks.asSharedFlow()
+    private val _toasts = MutableSharedFlow<GameToast>(extraBufferCapacity = 8)
+    override val gameToasts: SharedFlow<GameToast> = _toasts.asSharedFlow()
 
     init {
         scope.launch { mutex.withLock { ensureLoaded() } }
@@ -261,6 +263,14 @@ class GameRepositoryImpl @Inject constructor(
     }
 
     private suspend fun celebrate(effects: List<Effect>) {
+        // Neon City toasts: one per critical hit (with that event's XP) and per finished comeback
+        effects.filter { it.reason == app.liferpg.game.Reason.CRITICAL_HIT }.forEach { crit ->
+            val xp = effects.filter { it.eventId == crit.eventId && it.kind == EffectKind.XP }.sumOf { it.amount }
+            _toasts.tryEmit(GameToast.Crit(xp))
+        }
+        if (effects.any { it.reason == app.liferpg.game.Reason.COMEBACK_COMPLETED && it.kind == EffectKind.NOTE }) _toasts.tryEmit(GameToast.ComebackDone)
+        effects.filter { it.reason == app.liferpg.game.Reason.QUEST_PROGRESS }.forEach { _toasts.tryEmit(GameToast.Quest(it.amount, it.value ?: it.amount)) }
+        if (effects.any { it.kind == EffectKind.CHEST && it.reason == app.liferpg.game.Reason.CHEST_DROPPED }) _toasts.tryEmit(GameToast.ChestDropped)
         // achievements: announce each id once ever (a replay never re-announces)
         val ids = effects.filter { it.kind == EffectKind.ACHIEVEMENT }.mapNotNull { it.sourceId }
         if (ids.isNotEmpty()) {
@@ -290,7 +300,7 @@ class GameRepositoryImpl @Inject constructor(
     private suspend fun <T> io(block: suspend () -> T): T = withContext(Dispatchers.IO) { block() }
 
     companion object {
-        const val ENGINE_VERSION = 3 // v3: achievements, counters and metrics (replay once to backfill)
+        const val ENGINE_VERSION = 7 // v7: phase D (statXpEver, district light, NPC gifts); v6: phase C (board, quests, chests, inventory, tally); v5: Neon City phase B (vow votes, LegendRevised); v4: phase A (miss twice, legend, Static, comeback, crits)
         const val MAX_CATCH_UP_DAYS = 400
         private const val KEY_SNAPSHOT = "game.snapshot"
         private const val KEY_FINGERPRINT = "game.fingerprint"

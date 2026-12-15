@@ -57,7 +57,13 @@ data class WardrobeState(
     val credits: Long,
     val level: Int,
     val slotLevels: Map<WardrobeSlot, Int>,
+    /** Neon City chest vouchers: one free item of that rarity each. */
+    val vouchers: Map<Rarity, Int> = emptyMap(),
 ) {
+    /** A voucher can take an item that is for sale (level gates included), never an achievement item. */
+    fun canClaim(v: ItemView): Boolean = (vouchers[v.item.rarity] ?: 0) > 0 && v.item.achievementId == null &&
+        v.state in setOf(ItemState.BUYABLE, ItemState.NOT_ENOUGH_CREDITS, ItemState.LEVEL_LOCKED)
+
     val slotsFilled: Int get() = WardrobeRules.slotsFilled(equipped.mapValues { it.value.id })
 }
 
@@ -96,6 +102,8 @@ interface WardrobeRepository {
     val equippedIds: Flow<Map<WardrobeSlot, String>>
     suspend fun ensureSeeded()
     suspend fun buy(itemId: String): BuyResult
+    /** Takes an item for a chest voucher of its rarity (Neon City). */
+    suspend fun claim(itemId: String): Boolean
     suspend fun equip(itemId: String): Boolean
     suspend fun unequip(slot: WardrobeSlot)
     /** Danger zone "reset hero": purchases gone, starter outfit back on. */
@@ -138,6 +146,7 @@ class WardrobeRepositoryImpl @Inject constructor(
             credits = hero.state.credits,
             level = level,
             slotLevels = WardrobeSlot.entries.associateWith { WardrobeRules.slotLevel(it, config) },
+            vouchers = Rarity.entries.associateWith { hero.state.inventory[app.liferpg.game.Items.voucher(it)] ?: 0 }.filterValues { it > 0 },
         )
     }
 
@@ -180,6 +189,19 @@ class WardrobeRepositoryImpl @Inject constructor(
             game.record(ItemPurchased(st.id, st.occurredAt, st.day, itemId, v.item.price))
             dao.upsertOwned(WardrobeOwnedEntity(Ids.newId(now), itemId, "PURCHASE", st.id, now, now))
             BuyResult.BOUGHT
+        }
+    }
+
+    override suspend fun claim(itemId: String): Boolean = io {
+        mutex.withLock {
+            val s = state.first()
+            val v = s.items.firstOrNull { it.item.id == itemId } ?: return@withLock false
+            if (!s.canClaim(v)) return@withLock false
+            val now = time.nowMillis()
+            val st = game.stamp(now)
+            game.record(ItemPurchased(st.id, st.occurredAt, st.day, itemId, v.item.price, voucher = v.item.rarity))
+            dao.upsertOwned(WardrobeOwnedEntity(Ids.newId(now), itemId, "VOUCHER", st.id, now, now))
+            true
         }
     }
 

@@ -81,6 +81,15 @@ fun DebugPanelScreen(onBack: () -> Unit, viewModel: DebugViewModel = hiltViewMod
                         ),
                         style = t.counterTiny, color = c.text,
                     )
+                    Text(
+                        stringResource(
+                            R.string.debug_neon_line,
+                            h.state.legend?.origin?.name ?: "—", h.state.staticCharge,
+                            h.state.comeback?.let { "${it.trigger} → ${it.expiresAfterDay}" } ?: "—",
+                            h.state.critsToday,
+                        ),
+                        style = t.counterTiny, color = c.text,
+                    )
                 }
             }
             p.lastAction?.let { LrToast(stringResource(R.string.debug_done, it), LrToastKind.Success) }
@@ -129,6 +138,7 @@ fun DebugPanelScreen(onBack: () -> Unit, viewModel: DebugViewModel = hiltViewMod
                 Buttons(
                     "Achievement +50 XP +100 CR" to viewModel::achievement, "Buy item 150 CR" to viewModel::buyItem,
                     "Vacation next 7 d" to viewModel::vacationWeek, "Rest token → last miss" to viewModel::restTokenOnLastMiss,
+                    "Neon: test character" to viewModel::testLegend,
                 )
             }
             Section(stringResource(R.string.debug_time)) {

@@ -4,8 +4,8 @@
 
 A **personal Android app** (sideloaded APK, one user, Samsung Galaxy S21) that turns real life into an RPG. A hero stands in the middle of the main screen (the **Hub**); real actions level the hero up: completing habits and tasks, writing notes, logging money, and *not* relapsing into bad habits.
 
-- Current version: **0.6.0** (versionCode 8), built through **Phase 6** of 7 planned phases.
-- Package/app id: `app.liferpg` (debug build adds `.debug`, so it never overwrites the real app).
+- Current version: **0.6.1** (versionCode 11), built through **Phase 6** of 7 planned phases.
+- Package/app id: `app.liferpg` (debug build adds `.debug`, so it never overwrites the real app). The GitHub copy `Chapkaaa/RPG_app` builds a **second app**, `app.liferpg.neon` ("Life RPG Neon"), that installs next to it; Kotlin packages and `namespace` stay `app.liferpg`.
 - UI languages: Ukrainian (default) and English. Every user-visible string is a resource (`values/` = English, `values-uk/` = Ukrainian).
 - Offline-first and local-only today: no accounts, no analytics, no network use.
 - The original product spec is `LIFE_RPG_PROMPT.md` (in the repo root). It is still the product's "constitution" — if code and spec disagree, `DECISIONS.md` says which one won and why.
@@ -25,7 +25,7 @@ Hero, wardrobe, shop and achievements live in `feature:hero`; the game rules liv
 
 ## The game in one paragraph
 
-Five stats (STR, INT, DIS, WLT, WIL). Every habit/task is linked to one stat. Feature modules append **events** to an append-only **ledger**; the engine turns events into **effects** (XP, stat XP, HP, credits, buffs). Hero state is *derived* from the ledger by replay, so the economy can be rebalanced and history re-scored. Hero level = `max(1, floor(sqrt(totalXP / 40)))`. HP ("Vitality") 0–100 drops on misses and relapses; total XP and hero level never decrease, stat levels can decay after 7 idle days. Details: `04_GAME_LOGIC.md`.
+Five stats (STR, INT, DIS, WLT, WIL). Every habit/task is linked to one or more stats (since 0.6.1; XP is split equally between them). Feature modules append **events** to an append-only **ledger**; the engine turns events into **effects** (XP, stat XP, HP, credits, buffs). Hero state is *derived* from the ledger by replay, so the economy can be rebalanced and history re-scored. Hero level = `max(1, floor(sqrt(totalXP / 40)))`. HP ("Vitality") 0–100 drops on misses and relapses; total XP and hero level never decrease, stat levels can decay after 7 idle days. Details: `04_GAME_LOGIC.md`.
 
 ## Who the owner is and how they like to work
 

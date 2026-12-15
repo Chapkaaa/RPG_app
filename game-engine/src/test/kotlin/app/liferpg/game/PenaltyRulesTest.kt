@@ -10,7 +10,7 @@ class PenaltyRulesTest {
     private val d = w.dayN(3)
 
     @Test fun `missed strict habit costs hp by difficulty and half the base xp on the stat, at rollover`() {
-        w.habit(d, Stat.STR, Difficulty.HARD) // give STR some XP to lose (40)
+        w.habit(d, Stat.STR, Difficulty.HARD, name = "Warm-up") // give STR some XP to lose (40); another habit, so the miss is not a crack
         w.state = w.state.copy(restTokens = 0) // token already spent this week
         val pending = w.miss(d, Stat.STR, Difficulty.HARD)
         assertThat(pending).isEmpty() // waits for the rollover
@@ -41,7 +41,7 @@ class PenaltyRulesTest {
         assertThat(fx.filter { it.reason == Reason.HABIT_MISSED }.hp()).isEqualTo(-4) // only Floss was charged
         assertThat(w.state.restTokens).isEqualTo(0)
         // next miss in the same week is charged in full
-        w.miss(d.plusDays(1), diff = Difficulty.HARD)
+        w.miss(d.plusDays(1), diff = Difficulty.HARD, name = "Gym") // never completed → full penalty, no crack
         assertThat(w.rollover(d.plusDays(1)).filter { it.reason == Reason.HABIT_MISSED }.hp()).isEqualTo(-12)
         // new ISO week → new token
         val monday = GameClock.mondayOf(d).plusWeeks(1)

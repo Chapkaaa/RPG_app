@@ -116,6 +116,28 @@ object GameText {
         Reason.ACHIEVEMENT -> R.string.reason_achievement
         Reason.ITEM_PURCHASED -> R.string.reason_item_purchased
         Reason.NOT_ENOUGH_CREDITS -> R.string.reason_not_enough_credits
+        Reason.MISS_CRACK -> R.string.reason_miss_crack
+        Reason.CRITICAL_HIT -> R.string.reason_critical_hit
+        Reason.LEGEND_SIGNED -> R.string.reason_legend_signed
+        Reason.COMEBACK_OFFERED -> R.string.reason_comeback_offered
+        Reason.COMEBACK_COMPLETED -> R.string.reason_comeback_completed
+        Reason.COMEBACK_EXPIRED -> R.string.reason_comeback_expired
+        Reason.STATIC_ACTIVE_DAY, Reason.STATIC_IDLE_DAY, Reason.STATIC_LOW_HP -> R.string.reason_static
+        Reason.BOARD_GENERATED -> R.string.reason_board
+        Reason.QUEST_ACCEPTED -> R.string.reason_quest_accepted
+        Reason.QUEST_REROLLED -> R.string.reason_quest_rerolled
+        Reason.QUEST_PROGRESS -> R.string.reason_quest_progress
+        Reason.QUEST_COMPLETED -> R.string.reason_quest_completed
+        Reason.QUEST_EXPIRED -> R.string.reason_quest_expired
+        Reason.QUEST_REJECTED, Reason.ITEM_REFUSED -> R.string.reason_unavailable
+        Reason.WEEKLY_CHEST -> R.string.reason_weekly_chest
+        Reason.CHEST_DROPPED -> R.string.reason_chest_dropped
+        Reason.CHEST_OPENED -> R.string.reason_chest_opened
+        Reason.LOOT -> R.string.reason_loot
+        Reason.ITEM_BOUGHT -> R.string.reason_item_bought
+        Reason.ITEM_USED -> R.string.reason_item_used
+        Reason.STREAK_FREEZE_USED -> R.string.reason_streak_freeze
+        Reason.NPC_GIFT -> R.string.reason_npc_gift
     }
 
     /** Headline for an effect: each reason gets exactly the arguments its string uses. */
@@ -143,6 +165,11 @@ object GameText {
         Reason.NOTES_CAP_REACHED, Reason.FIRST_TRANSACTION, Reason.HP_RECOVERY, Reason.REST_TOKEN_GRANTED,
         Reason.REST_TOKEN_NONE, Reason.LEVEL_UP, Reason.ACHIEVEMENT, Reason.ITEM_PURCHASED,
         Reason.NOT_ENOUGH_CREDITS, Reason.BUFF_CHANGED,
+        Reason.CRITICAL_HIT, Reason.LEGEND_SIGNED, Reason.COMEBACK_OFFERED, Reason.COMEBACK_COMPLETED,
+        Reason.COMEBACK_EXPIRED, Reason.STATIC_ACTIVE_DAY, Reason.STATIC_IDLE_DAY, Reason.STATIC_LOW_HP,
+        Reason.BOARD_GENERATED, Reason.QUEST_ACCEPTED, Reason.QUEST_REROLLED, Reason.QUEST_PROGRESS, Reason.QUEST_COMPLETED,
+        Reason.QUEST_EXPIRED, Reason.QUEST_REJECTED, Reason.ITEM_REFUSED, Reason.WEEKLY_CHEST, Reason.CHEST_DROPPED,
+        Reason.CHEST_OPENED, Reason.LOOT, Reason.ITEM_BOUGHT, Reason.ITEM_USED, Reason.NPC_GIFT,
     )
 
     @Composable
@@ -158,6 +185,8 @@ object GameText {
                 ModifierCode.EXHAUSTED -> R.string.mod_exhausted
                 ModifierCode.ON_FIRE -> R.string.mod_on_fire
                 ModifierCode.SOFT_CAP -> R.string.mod_soft_cap
+                ModifierCode.CRIT -> R.string.mod_crit
+                ModifierCode.FOCUS -> R.string.mod_focus
             },
             factor,
         )

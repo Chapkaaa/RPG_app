@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_title">Гра</string>
+    <string name="game_hero_sheet">Лист героя</string>
+    <string name="game_gate_title">Персонажа ще немає</string>
+    <string name="game_gate_body">Розділ гри запускається після створення персонажа. XP, стати, стріки й ачівки в інструментах працюють як раніше.</string>
+    <string name="game_gate_create">Створити персонажа</string>
+
+    <string name="comeback_title">Квест повернення</string>
+    <string name="comeback_body">Одна будь-яка дія до кінця %1$s. Нагорода: зняти Shaken, HP +%2$d, Статика −%3$d, XP +%4$d.</string>
+
+    <string name="dossier_title">ДОСЬЄ</string>
+    <string name="dossier_title_named">ДОСЬЄ · %1$s</string>
+    <string name="dossier_origin">Походження</string>
+    <string name="dossier_class">Клас</string>
+    <string name="dossier_shadow">Тінь</string>
+    <string name="dossier_vows">Обітниці</string>
+    <string name="dossier_vow_line">%1$d. %2$s · %3$d</string>
+    <string name="dossier_vow_archived">звичка в архіві</string>
+    <string name="dossier_horizon">Горизонт</string>
+    <string name="dossier_horizon_value">%1$d міс. · до %2$s</string>
+    <string name="dossier_static">Статика</string>
+    <string name="dossier_static_value">%1$d / 100</string>
+    <string name="dossier_none">—</string>
+    <string name="class_harmony">Гармонія</string>
+
+    <string name="note_title">Записка · тиждень %1$d</string>
+    <string name="note_total">Дій: %1$d. XP: %2$d.</string>
+    <string name="note_best">Найкращий день: %1$s, дій: %2$d.</string>
+    <string name="note_weak">Найслабше: %1$s, днів без записів: %2$d.</string>
+    <string name="note_empty">За тиждень дій немає.</string>
+    <string name="note_sign">Ф.</string>
+
+    <string name="cc_title">Новий персонаж</string>
+    <string name="cc_step">Крок %1$d з %2$d</string>
+    <string name="cc_next">Далі</string>
+    <string name="cc_recommended_suffix">" · рекомендовано"</string>
+    <string name="boot_no_profile">ПРОФІЛЬ НЕ ЗНАЙДЕНО</string>
+    <string name="boot_scanning">СКАНУВАННЯ ДАНИХ…</string>
+    <string name="boot_days">Днів історії: %1$d.</string>
+    <string name="boot_habits">Звичок активних: %1$d.</string>
+    <string name="boot_tasks">Задач закрито: %1$d.</string>
+    <string name="boot_notes">Нотаток: %1$d.</string>
+    <string name="boot_streak">Найдовший стрік: %1$d д.</string>
+    <string name="boot_strongest">Найсильніший стат: %1$s.</string>
+    <string name="boot_empty">Даних немає. Починаємо з нуля.</string>
+    <string name="cc_quick_start">Швидкий старт</string>
+    <string name="cc_quick_start_hint">Прийняти всі рекомендації й одразу перейти до підпису.</string>
+    <string name="cc_look_title">Зовнішність</string>
+    <string name="cc_name">Ім\'я</string>
+    <string name="cc_address">Звертання</string>
+    <string name="cc_look_hint">Вигляд героя налаштовується в гардеробі.</string>
+    <string name="cc_wardrobe">Гардероб</string>
+    <string name="cc_class_hint">За історією: найбільше %1$s, тому %2$s.</string>
+    <string name="cc_class_harmony_for">Без головного стату</string>
+    <string name="cc_shadow_hint">Не більше %1$d.</string>
+    <string name="cc_shadow_suggested">Крапкою позначено те, на що вказують quit-трекери й пропущені звички.</string>
+    <string name="cc_vows_hint">До трьох. Обітниця = одна або кілька звичок. Кожне виконання = голос.</string>
+    <string name="cc_vow_slot">Обітниця %1$d · %2$d</string>
+    <string name="cc_vow_search">Пошук звички</string>
+    <string name="cc_vow_done">Виконань за %1$d д.: %2$d</string>
+    <string name="cc_vow_in_slot">%1$s · обітниця %2$d</string>
+    <string name="cc_vows_empty">Звичок не знайдено.</string>
+    <string name="cc_vow_create">Створити звичку</string>
+    <string name="cc_vow_create_hint">Звички створюються в розділі «Звички». Гра сама нічого не створює.</string>
+    <string name="cc_horizon_months">%1$d міс.</string>
+    <string name="cc_hold">Утримуй, щоб підписати</string>
+    <string name="cc_sign_a11y">Підписати</string>
+    <string name="cc_sign_hint">Походження змінюється лише з новим досьє в кінці акту.</string>
+
+    <string name="origin_clean_slate">Чистий аркуш</string>
+    <string name="origin_after_fall">Після падіння</string>
+    <string name="origin_night_shift">Нічна зміна</string>
+    <string name="origin_veteran">Ветеран системи</string>
+    <string name="origin_clean_slate_for">Новий старт, мало даних.</string>
+    <string name="origin_after_fall_for">Був добрий період, потім усе посипалось.</string>
+    <string name="origin_night_shift_for">Робота чи навчання з\'їдає все, сил мало.</string>
+    <string name="origin_veteran_for">Давно все трекає.</string>
+
+    <string name="district_arena">Арена</string>
+    <string name="district_archive">Архів</string>
+    <string name="district_dojo">Додзьо</string>
+    <string name="district_market">Ринок</string>
+    <string name="district_tower">Вежа</string>
+    <string name="district_centre">Центр</string>
+
+    <string name="shadow_scroll">Скрол</string>
+    <string name="shadow_delay">Відкладання</string>
+    <string name="shadow_sleep">Сон</string>
+    <string name="shadow_spending">Витрати</string>
+    <string name="shadow_sugar">Солодке й фастфуд</string>
+    <string name="shadow_substance">Алкоголь і куріння</string>
+    <string name="shadow_games">Ігри й серіали</string>
+    <string name="shadow_chaos">Безлад</string>
+
+    <string name="address_he">він</string>
+    <string name="address_she">вона</string>
+    <string name="address_neutral">нейтрально</string>
+
+    <!-- Phase C: board, inventory -->
+    <string name="board_title">Дошка квестів · тиждень %1$d</string>
+    <string name="board_status">Прийнято %1$d/%2$d · заміни %3$d</string>
+    <string name="board_closed">Вибір відкритий до четверга. Прийняті квести діють до неділі.</string>
+    <string name="board_progress">%1$d / %2$d</string>
+    <string name="board_done">Виконано</string>
+    <string name="board_tier_chip">%1$s · %2$d</string>
+    <string name="board_reward">XP +%1$d, CR +%2$d</string>
+    <string name="board_reward_gold">%1$s, шанс скрині %2$d %%</string>
+    <string name="board_accept">Прийняти</string>
+    <string name="board_reroll">Замінити</string>
+    <string name="board_targets">Цілі: %1$d / %2$d / %3$d</string>
+    <string name="tier_bronze">Бронза</string>
+    <string name="tier_silver">Срібло</string>
+    <string name="tier_gold">Золото</string>
+    <string name="quest_stat_actions">Дії · %1$s</string>
+    <string name="quest_stat_days">Дні з дією · %1$s</string>
+    <string name="quest_stat_habits">Звички · %1$s</string>
+    <string name="quest_hard">Важкі дії · %1$s</string>
+    <string name="quest_notes">Нотатки</string>
+    <string name="quest_daily_notes">Щоденні нотатки</string>
+    <string name="quest_on_time">Задачі вчасно</string>
+    <string name="quest_tasks">Закриті задачі</string>
+    <string name="quest_perfect_days">Дні з усіма звичками</string>
+    <string name="quest_tx_days">Дні із записом витрат</string>
+    <string name="quest_clean_days">Чисті дні</string>
+    <string name="quest_vow_habit">Звичка обітниці: %1$s</string>
+    <string name="quest_vow_each">Голос за кожну обітницю</string>
+    <string name="quest_shadow_clean">Чисті дні: %1$s</string>
+    <string name="quest_oldest_task">Закрити: %1$s</string>
+    <string name="quest_active_days">Дні з будь-якою дією</string>
+    <string name="inventory_title">Інвентар</string>
+    <string name="inventory_chests">Скрині: %1$d</string>
+    <string name="inventory_open">Відкрити</string>
+    <string name="inventory_shards">Уламки: %1$d/%2$d</string>
+    <string name="inventory_vouchers">Ваучери гардероба: %1$s</string>
+    <string name="inventory_to_wardrobe">До гардероба</string>
+    <string name="inventory_item">%1$s · %2$d</string>
+    <string name="inventory_buy">Купити · %1$d CR</string>
+    <string name="inventory_use">Використати</string>
+    <string name="loot_line">Зі скрині: %1$s.</string>
+    <string name="loot_credits">CR +%1$d</string>
+    <string name="loot_item">%1$s ×%2$d</string>
+    <string name="loot_shard">уламок ×%1$d</string>
+    <string name="loot_ok">Ок</string>
+    <string name="item_freeze">Заморозка стріку</string>
+    <string name="item_potion">Зілля відновлення</string>
+    <string name="item_focus">Сувій фокусу</string>
+    <string name="item_reroll">Перекидання дошки</string>
+    <string name="item_voucher">Ваучер</string>
+    <string name="item_voucher_rarity">Ваучер · %1$s</string>
+    <string name="item_freeze_hint">Сама гасить пропуск звички, після тижневого токена відпочинку. До %1$d шт.</string>
+    <string name="item_potion_hint">HP +%1$d, раз на день.</string>
+    <string name="item_focus_hint">XP ×1.1 для одного стату до кінця дня.</string>
+    <string name="item_reroll_hint">Ще одна заміна картки цього тижня.</string>
+    <string name="rarity_common">звичайний</string>
+    <string name="rarity_rare">рідкісний</string>
+    <string name="rarity_epic">епічний</string>
+    <string name="rarity_legendary">легендарний</string>
+    <!-- Phase D: city -->
+    <string name="city_title">Місто</string>
+    <string name="city_tier">Відбудова: %1$d</string>
+    <string name="city_light">Світло: %1$d %%</string>
+    <string name="city_light_unknown">Світло: ще не виміряно</string>
+    <string name="city_dim">тьмяніє</string>
+    <string name="npc_warden">Наглядач</string>
+    <string name="npc_warden_after_relapse">Буває. Один день без неї, і рахуємо заново.</string>
+</resources>

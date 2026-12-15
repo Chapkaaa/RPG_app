@@ -205,6 +205,8 @@ data class ItemPurchased(
     override val day: String,
     val itemId: String,
     val price: Long,
+    /** Claimed with a wardrobe voucher of this rarity instead of credits (Neon City chests). */
+    val voucher: Rarity? = null,
 ) : GameEvent
 
 /** Vacation mode: no penalties and no decay on days in [from]..[to] (inclusive, game days). */

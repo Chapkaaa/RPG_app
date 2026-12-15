@@ -82,7 +82,8 @@ fun EconomyLogScreen(onBack: () -> Unit, viewModel: EconomyLogViewModel = hiltVi
 
 /** Effects that explain the event best come first in the headline list. */
 private fun Effect.isHeadline() = kind != EffectKind.LEVEL_UP && kind != EffectKind.STAT_LEVEL &&
-    kind != EffectKind.BUFF_ON && kind != EffectKind.BUFF_OFF && reason != Reason.REST_TOKEN_GRANTED
+    kind != EffectKind.BUFF_ON && kind != EffectKind.BUFF_OFF && reason != Reason.REST_TOKEN_GRANTED &&
+    kind != EffectKind.STATIC && kind != EffectKind.ITEM && kind != EffectKind.CHEST // Game section (Neon City) only
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable

@@ -85,4 +85,8 @@
         <item quantity="one">%1$d day clean</item>
         <item quantity="other">%1$d days clean</item>
     </plurals>
+    <!-- Neon City 0.7, phase B -->
+    <string name="ns_game">Game</string>
+    <string name="ns_game_toasts">Game toasts</string>
+    <string name="ns_game_toasts_hint">Short notes inside the tools: critical hit, comeback quest.</string>
 </resources>

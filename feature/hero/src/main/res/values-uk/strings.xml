@@ -196,4 +196,30 @@
     <string name="wardrobe_buy_confirm">Купити</string>
     <string name="wardrobe_cancel">Скасувати</string>
     <string name="wardrobe_empty">Порожньо</string>
+    <!-- Neon City 0.7, phase A -->
+    <string name="reason_miss_crack">Тріщина: %1$s. Перший пропуск після виконання, штраф менший</string>
+    <string name="reason_critical_hit">Критичний удар</string>
+    <string name="reason_legend_signed">Персонажа створено</string>
+    <string name="reason_comeback_offered">Квест повернення: зроби одну будь-яку дію</string>
+    <string name="reason_comeback_completed">Квест повернення виконано</string>
+    <string name="reason_comeback_expired">Квест повернення минув. Без штрафу</string>
+    <string name="reason_static">Статика</string>
+    <string name="mod_crit">крит ×%1$s</string>
+    <string name="reason_board">Нова дошка квестів</string>
+    <string name="reason_quest_accepted">Квест прийнято</string>
+    <string name="reason_quest_rerolled">Картку квесту замінено</string>
+    <string name="reason_quest_progress">Прогрес квесту</string>
+    <string name="reason_quest_completed">Квест виконано</string>
+    <string name="reason_quest_expired">Квест не виконано. Без штрафу</string>
+    <string name="reason_unavailable">Недоступно</string>
+    <string name="reason_weekly_chest">Усі три квести: тижнева скриня</string>
+    <string name="reason_npc_gift">Подарунок району: скриня</string>
+    <string name="reason_chest_dropped">Знайдено скриню</string>
+    <string name="reason_chest_opened">Скриню відкрито</string>
+    <string name="reason_loot">Зі скрині</string>
+    <string name="reason_item_bought">Предмет куплено</string>
+    <string name="reason_item_used">Предмет використано</string>
+    <string name="reason_streak_freeze">Заморозка стріку: %1$s</string>
+    <string name="mod_focus">фокус ×%1$s</string>
+    <string name="wardrobe_claim">Забрати за ваучер</string>
 </resources>

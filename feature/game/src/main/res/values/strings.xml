@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Neon City, Game section. UI labels only; story copy lives in project-kit/copy/NEON_CITY_COPY_TODO.md. -->
+    <string name="game_title">Game</string>
+    <string name="game_hero_sheet">Hero sheet</string>
+    <string name="game_gate_title">No character yet</string>
+    <string name="game_gate_body">The game section starts once a character exists. XP, stats, streaks and achievements in the tools work as before.</string>
+    <string name="game_gate_create">Create character</string>
+    <string name="game_pair" translatable="false">%1$s · %2$s</string>
+
+    <string name="comeback_title">Comeback quest</string>
+    <string name="comeback_body">One action of any kind before the end of %1$s. Reward: Shaken removed, HP +%2$d, Static −%3$d, XP +%4$d.</string>
+
+    <string name="dossier_title">DOSSIER</string>
+    <string name="dossier_title_named">DOSSIER · %1$s</string>
+    <string name="dossier_origin">Origin</string>
+    <string name="dossier_class">Class</string>
+    <string name="dossier_shadow">Shadow</string>
+    <string name="dossier_vows">Vows</string>
+    <string name="dossier_vow_line">%1$d. %2$s · %3$d</string>
+    <string name="dossier_vow_archived">habit archived</string>
+    <string name="dossier_horizon">Horizon</string>
+    <string name="dossier_horizon_value">%1$d mo. · until %2$s</string>
+    <string name="dossier_static">Static</string>
+    <string name="dossier_static_value">%1$d / 100</string>
+    <string name="dossier_none">—</string>
+    <string name="class_harmony">Harmony</string>
+
+    <string name="note_title">Note · week %1$d</string>
+    <string name="note_total">Actions: %1$d. XP: %2$d.</string>
+    <string name="note_best">Best day: %1$s, actions: %2$d.</string>
+    <string name="note_weak">Weakest: %1$s, days without entries: %2$d.</string>
+    <string name="note_empty">No actions this week.</string>
+    <string name="note_sign">F.</string>
+
+    <string name="cc_title">New character</string>
+    <string name="cc_step">Step %1$d of %2$d</string>
+    <string name="cc_next">Next</string>
+    <string name="cc_recommended_suffix">" · recommended"</string>
+    <string name="boot_no_profile">PROFILE NOT FOUND</string>
+    <string name="boot_scanning">SCANNING DATA…</string>
+    <string name="boot_days">Days of history: %1$d.</string>
+    <string name="boot_habits">Active habits: %1$d.</string>
+    <string name="boot_tasks">Tasks closed: %1$d.</string>
+    <string name="boot_notes">Notes: %1$d.</string>
+    <string name="boot_streak">Longest streak: %1$d d.</string>
+    <string name="boot_strongest">Strongest stat: %1$s.</string>
+    <string name="boot_empty">No data. Starting from zero.</string>
+    <string name="cc_quick_start">Quick start</string>
+    <string name="cc_quick_start_hint">Accept every recommendation and go straight to signing.</string>
+    <string name="cc_look_title">Appearance</string>
+    <string name="cc_name">Name</string>
+    <string name="cc_address">Address as</string>
+    <string name="cc_look_hint">The hero\'s look is set in the wardrobe.</string>
+    <string name="cc_wardrobe">Wardrobe</string>
+    <string name="cc_class_hint">By history: most XP in %1$s, so %2$s.</string>
+    <string name="cc_class_harmony_for">No main stat</string>
+    <string name="cc_shadow_hint">Pick up to %1$d.</string>
+    <string name="cc_shadow_suggested">A dot marks what your quit trackers and missed habits suggest.</string>
+    <string name="cc_vows_hint">Up to three. A vow is one or more habits. Each completion is a vote.</string>
+    <string name="cc_vow_slot">Vow %1$d · %2$d</string>
+    <string name="cc_vow_search">Search habits</string>
+    <string name="cc_vow_done">Done in %1$d d: %2$d</string>
+    <string name="cc_vow_in_slot">%1$s · vow %2$d</string>
+    <string name="cc_vows_empty">No matching habits.</string>
+    <string name="cc_vow_create">Create a habit</string>
+    <string name="cc_vow_create_hint">Habits are created in Habits. The game never creates anything by itself.</string>
+    <string name="cc_horizon_months">%1$d mo.</string>
+    <string name="cc_hold">Hold to sign</string>
+    <string name="cc_sign_a11y">Sign</string>
+    <string name="cc_sign_hint">The origin changes only with a new dossier at the end of an act.</string>
+
+    <string name="origin_clean_slate">Clean slate</string>
+    <string name="origin_after_fall">After the fall</string>
+    <string name="origin_night_shift">Night shift</string>
+    <string name="origin_veteran">System veteran</string>
+    <string name="origin_clean_slate_for">A new start, little data.</string>
+    <string name="origin_after_fall_for">There was a good stretch, then everything fell apart.</string>
+    <string name="origin_night_shift_for">Work or study takes everything, little energy left.</string>
+    <string name="origin_veteran_for">Has been tracking everything for a long time.</string>
+
+    <string name="district_arena">Arena</string>
+    <string name="district_archive">Archive</string>
+    <string name="district_dojo">Dojo</string>
+    <string name="district_market">Market</string>
+    <string name="district_tower">Tower</string>
+    <string name="district_centre">Centre</string>
+
+    <string name="shadow_scroll">Scrolling</string>
+    <string name="shadow_delay">Putting things off</string>
+    <string name="shadow_sleep">Sleep</string>
+    <string name="shadow_spending">Spending</string>
+    <string name="shadow_sugar">Sugar and junk food</string>
+    <string name="shadow_substance">Alcohol and smoking</string>
+    <string name="shadow_games">Games and series</string>
+    <string name="shadow_chaos">Clutter</string>
+
+    <string name="address_he">he</string>
+    <string name="address_she">she</string>
+    <string name="address_neutral">neutral</string>
+
+    <!-- Phase C: board, inventory -->
+    <string name="board_title">Quest board · week %1$d</string>
+    <string name="board_status">Accepted %1$d/%2$d · rerolls %3$d</string>
+    <string name="board_closed">Picking is open until Thursday. Accepted quests run until Sunday.</string>
+    <string name="board_progress">%1$d / %2$d</string>
+    <string name="board_done">Done</string>
+    <string name="board_tier_chip">%1$s · %2$d</string>
+    <string name="board_reward">XP +%1$d, CR +%2$d</string>
+    <string name="board_reward_gold">%1$s, chest chance %2$d %%</string>
+    <string name="board_accept">Accept</string>
+    <string name="board_reroll">Replace</string>
+    <string name="board_targets">Targets: %1$d / %2$d / %3$d</string>
+    <string name="tier_bronze">Bronze</string>
+    <string name="tier_silver">Silver</string>
+    <string name="tier_gold">Gold</string>
+    <string name="quest_stat_actions">Actions · %1$s</string>
+    <string name="quest_stat_days">Days with an action · %1$s</string>
+    <string name="quest_stat_habits">Habits · %1$s</string>
+    <string name="quest_hard">Hard actions · %1$s</string>
+    <string name="quest_notes">Notes</string>
+    <string name="quest_daily_notes">Daily notes</string>
+    <string name="quest_on_time">Tasks on time</string>
+    <string name="quest_tasks">Tasks closed</string>
+    <string name="quest_perfect_days">Days with every habit done</string>
+    <string name="quest_tx_days">Days with expenses logged</string>
+    <string name="quest_clean_days">Clean days</string>
+    <string name="quest_vow_habit">Vow habit: %1$s</string>
+    <string name="quest_vow_each">A vote for every vow</string>
+    <string name="quest_shadow_clean">Clean days: %1$s</string>
+    <string name="quest_oldest_task">Close: %1$s</string>
+    <string name="quest_active_days">Days with any action</string>
+    <string name="inventory_title">Inventory</string>
+    <string name="inventory_chests">Chests: %1$d</string>
+    <string name="inventory_open">Open</string>
+    <string name="inventory_shards">Shards: %1$d/%2$d</string>
+    <string name="inventory_vouchers">Wardrobe vouchers: %1$s</string>
+    <string name="inventory_to_wardrobe">To the wardrobe</string>
+    <string name="inventory_item">%1$s · %2$d</string>
+    <string name="inventory_buy">Buy · %1$d CR</string>
+    <string name="inventory_use">Use</string>
+    <string name="loot_line">From the chest: %1$s.</string>
+    <string name="loot_credits">CR +%1$d</string>
+    <string name="loot_item">%1$s ×%2$d</string>
+    <string name="loot_shard">shard ×%1$d</string>
+    <string name="loot_ok">OK</string>
+    <string name="item_freeze">Streak freeze</string>
+    <string name="item_potion">Recovery potion</string>
+    <string name="item_focus">Focus scroll</string>
+    <string name="item_reroll">Board reroll</string>
+    <string name="item_voucher">Voucher</string>
+    <string name="item_voucher_rarity">Voucher · %1$s</string>
+    <string name="item_freeze_hint">Cancels a missed habit by itself, after the weekly rest token. Up to %1$d.</string>
+    <string name="item_potion_hint">HP +%1$d, once a day.</string>
+    <string name="item_focus_hint">XP ×1.1 for one stat until the end of the day.</string>
+    <string name="item_reroll_hint">One more card replacement this week.</string>
+    <string name="rarity_common">common</string>
+    <string name="rarity_rare">rare</string>
+    <string name="rarity_epic">epic</string>
+    <string name="rarity_legendary">legendary</string>
+    <!-- Phase D: city -->
+    <string name="city_title">City</string>
+    <string name="city_tier">Rebuild: %1$d</string>
+    <string name="city_light">Light: %1$d %%</string>
+    <string name="city_light_unknown">Light: not measured yet</string>
+    <string name="city_dim">dimming</string>
+    <string name="npc_warden">Warden</string>
+    <string name="npc_warden_after_relapse">It happens. One day without it, and we count again.</string>
+</resources>

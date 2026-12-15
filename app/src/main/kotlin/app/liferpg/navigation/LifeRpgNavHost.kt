@@ -33,7 +33,10 @@ import app.liferpg.feature.stats.AchievementsRoute
 import app.liferpg.feature.stats.RoadmapRoute
 import app.liferpg.feature.stats.StatsRoute
 import app.liferpg.feature.stats.statsScreens
+import app.liferpg.feature.game.GameRoute
+import app.liferpg.feature.game.gameScreens
 import app.liferpg.feature.hero.HeroRoute
+import app.liferpg.feature.hero.WardrobeRoute
 import app.liferpg.feature.hero.heroScreens
 import app.liferpg.feature.hub.HubModule
 import app.liferpg.feature.hub.HubRoute
@@ -71,7 +74,7 @@ fun LifeRpgNavHost(appVersion: String, externalAppPackage: String?, deepLink: St
                     else -> nav.navigate(ModulePlaceholderRoute(module))
                 }
             },
-            onOpenHero = { nav.navigate(HeroRoute) },
+            onOpenHero = { nav.navigate(GameRoute) },
             onOpenDailyNote = { nav.navigate(NoteEditorRoute(daily = true)) },
             onLongPressModule = { module ->
                 if (module == HubModule.CRYPTO) nav.navigate(ExternalAppRoute)
@@ -88,6 +91,10 @@ fun LifeRpgNavHost(appVersion: String, externalAppPackage: String?, deepLink: St
         )
         reminderScreens(onBack = back, navigate = { nav.navigate(it) })
         externalAppScreen(onBack = back)
+        gameScreens(
+            onBack = back, navigate = { nav.navigate(it) }, heroSheetRoute = HeroRoute,
+            wardrobeRoute = WardrobeRoute, onOpenHabits = { nav.navigate(HabitsRoute) },
+        )
         heroScreens(onBack = back, navigate = { nav.navigate(it) }, achievementsRoute = AchievementsRoute, roadmapRoute = RoadmapRoute)
         statsScreens(onBack = back, navigate = { nav.navigate(it) }, onOpenSettings = { nav.navigate(SettingsRoute) })
         habitsScreens(

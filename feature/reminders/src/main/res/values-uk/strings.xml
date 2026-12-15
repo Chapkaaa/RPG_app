@@ -93,4 +93,8 @@
         <item quantity="many">%1$d днів без зривів</item>
         <item quantity="other">%1$d дня без зривів</item>
     </plurals>
+    <!-- Neon City 0.7, phase B -->
+    <string name="ns_game">Гра</string>
+    <string name="ns_game_toasts">Ігрові сповіщення</string>
+    <string name="ns_game_toasts_hint">Короткі тости в інструментах: критичний удар, квест повернення.</string>
 </resources>

@@ -174,6 +174,9 @@ fun NotificationSettingsScreen(onBack: () -> Unit, navigate: (Any) -> Unit, view
                 )
             }
 
+            LrSectionLabel(stringResource(R.string.ns_game))
+            Toggle(stringResource(R.string.ns_game_toasts), stringResource(R.string.ns_game_toasts_hint), p.gameToasts) { v -> viewModel.update { it.copy(gameToasts = v) } }
+
             LrSectionLabel(stringResource(R.string.ns_quiet))
             Toggle(stringResource(R.string.ns_quiet_on), stringResource(R.string.ns_quiet_hint), p.quietHours) { v -> viewModel.update { it.copy(quietHours = v) } }
             if (p.quietHours) {

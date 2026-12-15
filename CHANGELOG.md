@@ -1,5 +1,43 @@
 # Changelog
 
+## 0.7.0-neon.4 — Phase D of Neon City: the city
+
+- **Game → City:** five districts (your five stats) with a permanent **rebuild** number and a **light** percentage. Rebuild never drops; it comes from all the XP you ever earned in that stat, so long-time users start with a built city. Light shows how close you are to *your own* usual pace over the last four weeks.
+- A district under 25 % is marked as dimming. Vacation days do not change the light.
+- **District gifts:** a chest when a district stays lit for a week, when a vow reaches 30 votes, on day 100, on each yearly anniversary and at 1000 actions.
+- One NPC line per app open when there is an approved text (so far only the Warden after a relapse).
+- The app recalculates history once (engine v7). Level, XP, HP and credits do not change.
+
+## 0.7.0-neon.3 — Phase C of Neon City: weekly board, chests, inventory
+
+- **Quest board** in the Game section every week: five cards from your own last four weeks. Pick a tier (Bronze, Silver, Gold) and accept up to three until Thursday; one card can be replaced. Unfinished quests just end on Sunday, no penalty.
+- Finished quests give XP to their district and credits; all three give a weekly chest. Hard habits and tasks sometimes drop a chest too.
+- **Chests** give credits, consumables, wardrobe vouchers or shards (five shards = a legendary voucher). Take an item for a voucher in the wardrobe.
+- **Consumables**: streak freeze, recovery potion, focus scroll, extra board reroll.
+- Toasts "Quest: 3/5" and "Chest in the inventory" in the tools (same switch).
+
+## 0.7.0-neon.2 — Phase B of Neon City: Game section and character
+
+- **Tap the hero on the Hub** to open the new Game section. The hero sheet, wardrobe, achievements and economy log are one tap further ("Hero sheet").
+- **Create a character** in seven short steps: a scan of your history, origin (with a recommendation), name and form of address, class (district), 1–2 shadows, up to three vows built from your habits, horizon of 3, 6 or 12 months, then hold to sign. "Quick start" takes every recommendation.
+- **Dossier:** origin, class, shadows, vows with votes, horizon date and Static. Vows start with the completions of the last 30 days; every completion adds a vote.
+- **Weekly note** with last week's facts: actions, best day, weakest district.
+- **Game toasts** in the tools for critical hits and a finished comeback quest; switch them off in Settings → Notifications.
+- The app recalculates history once (engine update). Nothing changes until you create a character.
+
+## 0.7.0-neon.1 — Phase A of Neon City: safety and comeback
+
+- **Don't miss twice.** The first miss of a strict habit right after you did it is a crack: a quarter of the usual HP and stat penalty, and the streak pauses instead of resetting. Miss it again the next time and it is a normal miss, and the streak resets.
+- **The app recalculates your history once** with this rule. Expect slightly higher HP and stat XP where you had single misses. Level, total XP, credits and achievements do not change.
+- For the future Game section (no screens yet): Static, the comeback quest after a slip, and rare critical hits (×2 XP). They switch on only after a character is created. To try them now: Debug panel → "Neon: test character".
+- The economy log shows cracks, critical hits and comeback quests.
+
+## 0.7.0-neon.0 — Phase 0 of Neon City: the second app
+
+- The app now installs as a separate app, **Life RPG Neon** (`app.liferpg.neon`), next to the original Life RPG. Same signing key; nothing in the original app changes.
+- Move your data in with Settings → Backup: export in the original app, import here. Use a copy of the notes folder.
+- No gameplay changes yet. Documents brought up to date with 0.6.1; plan and progress files for Neon City added.
+
 ## 0.6.1 — Polish after device tests
 
 ### Fixed (device bugs from 0.6.0)

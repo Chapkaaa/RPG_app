@@ -60,6 +60,25 @@ class BackupManagerTest {
         assertThat(result.newerSchema).isTrue()
     }
 
+    /** Neon build (app.liferpg.neon) must read backups exported by the original 0.6.1 app. */
+    @Test
+    fun `backup from the original 0_6_1 app imports into a build with extra sections`() = runTest {
+        val game = FakeContributor("game", "empty")
+        val habits = FakeContributor("habits", "empty")
+        val futureNeon = FakeContributor("neon_rewards", "untouched")
+        val json = """
+            {"format":"life-rpg-backup","schemaVersion":1,"appVersion":"0.6.1","exportedAt":5,
+             "sections":{"game":"ledger","habits":"list"}}
+        """.trimIndent()
+        val result = manager(game, habits, futureNeon).import(ByteArrayInputStream(json.toByteArray())) as ImportResult.Success
+        assertThat(game.value).isEqualTo("ledger")
+        assertThat(habits.value).isEqualTo("list")
+        assertThat(futureNeon.value).isEqualTo("untouched")
+        assertThat(futureNeon.importedFrom).isNull()
+        assertThat(result.skippedSections).isEmpty()
+        assertThat(result.newerSchema).isFalse()
+    }
+
     @Test
     fun `rejects foreign and corrupt files without touching data`() = runTest {
         val a = FakeContributor("a", "keep")

@@ -24,7 +24,8 @@ android {
     namespace = "app.liferpg"
 
     defaultConfig {
-        applicationId = "app.liferpg"
+        // Second app ("Neon" build): installs next to the original app.liferpg (DECISIONS 0.7, N1).
+        applicationId = "app.liferpg.neon"
         versionCode = versionProps.getProperty("versionCode").toInt()
         versionName = versionProps.getProperty("versionName")
     }
@@ -68,6 +69,7 @@ dependencies {
     implementation(project(":core:data"))
     implementation(project(":feature:hub"))
     implementation(project(":feature:hero"))
+    implementation(project(":feature:game"))
     implementation(project(":feature:debug"))
     implementation(project(":feature:habits"))
     implementation(project(":feature:tasks"))

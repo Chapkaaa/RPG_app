@@ -58,6 +58,55 @@ data class HeroState(
     /** Quit habits with a relapse not yet followed by a clean day ("Back on the Horse"). */
     val relapsedHabits: Set<String> = emptySet(),
 
+    // ---- Neon City (0.7)
+    /** The signed character; null = not created yet (the story layer is off). */
+    val legend: Legend? = null,
+    /** Votes per vow id (spec § 2.5): +1 for every completion of one of the vow's habits after signing. */
+    val vowVotes: Map<String, Long> = emptyMap(),
+    /** Static, 0–100 (spec § 3.3). Narrative only. */
+    val staticCharge: Int = 0,
+    /** The open comeback quest, if any (spec § 7.2). */
+    val comeback: ComebackState? = null,
+    /** Day on which a comeback reward already restored HP (that day's normal recovery is skipped). */
+    val comebackHpDay: String? = null,
+    /** Strict misses in a row per habit since its last completion; absent = never completed (spec § 7.1). */
+    val missStreaks: Map<String, Int> = emptyMap(),
+    /** Closed days in a row without a positive action (after the legend). */
+    val idleDays: Int = 0,
+    /** Critical hits on [critDay] (daily limit). */
+    val critDay: String? = null,
+    val critsToday: Int = 0,
+    /** Weekly quest board of the current ISO week (spec § 5). */
+    val board: WeekBoard? = null,
+    /** Template ids of the previous week's board (no repeat two weeks in a row). */
+    val lastBoardTemplates: Set<String> = emptySet(),
+    /** Quest-metric counts: current week + up to 4 closed weeks (baselines). Counted from all history. */
+    val tally: WeekTally? = null,
+    val pastTallies: List<WeekTally> = emptyList(),
+    /** Unopened chests. */
+    val chests: List<Chest> = emptyList(),
+    /** Consumables and wardrobe vouchers by id ([Items]). Never below 0. */
+    val inventory: Map<String, Int> = emptyMap(),
+    val shards: Int = 0,
+    val potionDay: String? = null,
+    /** Focus scroll: +XP for [focusStat] on [focusDay]. */
+    val focusDay: String? = null,
+    val focusStat: Stat? = null,
+
+    /** Stat XP ever earned (never lowered by penalties or decay); drives the district rebuild tier (spec § 3.2). */
+    val statXpEver: Map<Stat, Long> = emptyMap(),
+    /** Base XP (before modifiers) gained on [energyDay]; moved into [energyHistory] when that day closes. */
+    val energyToday: Map<Stat, Long> = emptyMap(),
+    val energyDay: String? = null,
+    /** Daily base XP per stat, newest last, at most `lightWindowDays` closed days (vacation days skipped). */
+    val energyHistory: Map<Stat, List<Long>> = emptyMap(),
+    /** EMA of (energy / norm) in permille per stat; absent = not measured yet (counts as fully lit). */
+    val lightEma: Map<Stat, Int> = emptyMap(),
+    /** Consecutive closed days with light ≥ gift threshold after the legend, per stat. */
+    val litDays: Map<Stat, Int> = emptyMap(),
+    /** NPC gifts already given (ids), so a milestone pays once. */
+    val gifts: Set<String> = emptySet(),
+
     /** Last processed event; a new event sorting before it forces a full replay. */
     val lastKey: EventKey? = null,
     val eventCount: Long = 0,
