@@ -160,6 +160,21 @@ data class CityConfig(
     val staticLowHpDay: Int = 2,
     val staticLowHpBelow: Int = 30,
     val staticBossDefeated: Int = -10,
+    /** Rebuild tier of a district = floor(level(statXpEver) / this) (spec § 3.2). */
+    val districtLevelsPerTier: Int = 3,
+    /** Light: median of the last [lightWindowDays] daily energies is the district's own norm, never below [lightFloor] base XP. */
+    val lightWindowDays: Int = 28,
+    val lightFloor: Long = 10,
+    /** Light = EMA over this many days of (energy / norm), 0–100 %. */
+    val lightEmaDays: Int = 7,
+    /** Below this a district is dim (NPC worry, spec § 3.2); at or above [lightGiftAt] for [lightGiftDays] closed days in a row the NPC gives a chest. */
+    val lightDimBelow: Int = 25,
+    val lightGiftAt: Int = 70,
+    val lightGiftDays: Int = 7,
+    /** NPC gifts / anniversaries (spec § 8): vow votes, signing anniversary day, total actions. */
+    val giftVowVotes: Long = 30,
+    val anniversaryDay: Long = 100,
+    val anniversaryActions: Long = 1_000,
 )
 
 /** Pleasant surprises (spec § 8). Deterministic: rolled from the legend seed and the event id. */

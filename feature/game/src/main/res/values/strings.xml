@@ -158,4 +158,12 @@
     <string name="rarity_rare">rare</string>
     <string name="rarity_epic">epic</string>
     <string name="rarity_legendary">legendary</string>
+    <!-- Phase D: city -->
+    <string name="city_title">City</string>
+    <string name="city_tier">Rebuild: %1$d</string>
+    <string name="city_light">Light: %1$d %%</string>
+    <string name="city_light_unknown">Light: not measured yet</string>
+    <string name="city_dim">dimming</string>
+    <string name="npc_warden">Warden</string>
+    <string name="npc_warden_after_relapse">It happens. One day without it, and we count again.</string>
 </resources>

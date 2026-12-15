@@ -226,3 +226,13 @@ One line per non-obvious decision. Newest at the bottom of each phase.
 - **Undo (N12)**: the inventory is rebuilt by replay; using or opening what is not there is refused (`ITEM_REFUSED`), so it never goes below 0.
 - Toasts "Quest: N/M" and "Chest" go through `GameToast` with the same switch. Items and chests stay out of the economy log (Game section only).
 - `ENGINE_VERSION` 5 → 6 (tally, board, inventory state).
+
+## 0.7 — Neon City, phase D (the city)
+
+- **`HeroState.statXpEver`** counts every stat XP gain (habits, tasks, notes, quests) and is never lowered by penalties, decay or refunds. It is built by replay from the whole ledger, so a veteran's city is rebuilt on the first open. `districtTier = floor(level(statXpEver) / CityConfig.districtLevelsPerTier)` with 3 levels per tier.
+- **Light** (0–100 %): per stat, the daily *base* XP (before modifiers and caps, split equally for multi-stat actions) goes into a 28-day buffer when the day closes. Norm = median of the buffer, never below `lightFloor` (10). Ratio = energy / norm, capped at 100 % so a big day does not bank credit. Light = integer EMA over 7 days (α = 2/8). An unmeasured stat counts as fully lit and dims by itself if unused. Decay of stats is untouched. Vacation days are skipped. Computed for the whole history.
+- **Dim** below 25 %. The weekly board's ×1.5 for a dim district is not wired (extension point only).
+- **NPC line** (`City.npcLine`, pure): one line per app open, priority story (phase E) > comeback > worry (dimmest) > praise (brightest ≥ 70 %). Only the Warden after a relapse has an approved text (spec 13.3); other keys are not shown (copy registry).
+- **Gifts** (chest each, once, id in `HeroState.gifts`, chest `chest:gift:<id>`): a district lit ≥ 70 % for 7 closed days in a row after signing, a vow at 30 votes, day 100 since signing, each signing anniversary, 1000 total actions. Checked at the day close, after the character and outside vacation. "Personal record" is not done: the spec does not define it.
+- Phase D was written in the Mac session (commit 05528c5 there) and carried into this branch by hand.
+- `ENGINE_VERSION` 6 → 7: every install replays once; no number before the character changes.

@@ -177,6 +177,13 @@ class GameEngine(
         var idleDays = orig.idleDays
         var critDay = orig.critDay
         var critsToday = orig.critsToday
+        val statXpEver = orig.statXpEver.toMutableMap()
+        var energyToday = orig.energyToday
+        var energyDay = orig.energyDay
+        val energyHistory = orig.energyHistory.toMutableMap()
+        val lightEma = orig.lightEma.toMutableMap()
+        val litDays = orig.litDays.toMutableMap()
+        val gifts = orig.gifts.toMutableSet()
         var board = orig.board
         var lastBoardTemplates = orig.lastBoardTemplates
         var tally = orig.tally
@@ -219,6 +226,8 @@ class GameEngine(
             board = board, lastBoardTemplates = lastBoardTemplates, tally = tally, pastTallies = pastTallies.toList(),
             chests = chests.toList(), inventory = inventory.filterValues { it > 0 }, shards = shards, potionDay = potionDay,
             focusDay = focusDay, focusStat = focusStat,
+            statXpEver = statXpEver.toMap(), energyToday = energyToday, energyDay = energyDay,
+            energyHistory = energyHistory.toMap(), lightEma = lightEma.toMap(), litDays = litDays.toMap(), gifts = gifts.toSet(),
             lastKey = event.key, eventCount = orig.eventCount + 1,
         )
 
@@ -255,6 +264,7 @@ class GameEngine(
             extraStats: List<Stat> = emptyList(),
         ): Long {
             if (base <= 0) return 0
+            addEnergy(base, (listOfNotNull(stat) + extraStats).distinct())
             val mods = ruleModifiers.toMutableList()
             var raw = base.toDouble()
             ruleModifiers.forEach { raw = raw * it.percent / 100.0 }
@@ -293,6 +303,7 @@ class GameEngine(
             targets.zip(splitEvenly(xp, targets.size)).forEach { (st, share) ->
                 if (share <= 0) return@forEach
                 statXp[st] = (statXp[st] ?: 0) + share
+                statXpEver[st] = (statXpEver[st] ?: 0) + share
                 statLastGainDay[st] = maxOf(statLastGainDay[st] ?: event.day, event.day)
                 decayWindows.remove(st)
                 emit(EffectKind.STAT_XP, reason, share, st, sourceId = sourceId, sourceName = sourceName, value = value)
@@ -480,7 +491,8 @@ class GameEngine(
             // 5. "Clean Slate": a closed day with no overdue task (only once tasks are in use)
             if (metrics[Keys.M_TASKS_OVERDUE] == 0L && (counters[Keys.TASKS_DONE] ?: 0) > 0) inc(Keys.CLEAN_SLATE_DAYS)
             else counters[Keys.CLEAN_SLATE_DAYS] = 0
-            // 6. Neon City: Static of the day, comeback expiry and new offers
+            // 6. Neon City: district light of the day (history too), then Static, comeback, gifts
+            closeLight(day)
             closeCityDay(day)
             lastRolloverDay = maxOf(lastRolloverDay ?: day, day)
         }
@@ -572,6 +584,63 @@ class GameEngine(
             comeback?.let { if (day >= it.expiresAfterDay) { comeback = null; note(Reason.COMEBACK_EXPIRED, value = it.trigger.ordinal.toLong(), day = day) } }
             if (idleDays >= config.comeback.offerAfterInactiveDays) offerComeback(ComebackTrigger.INACTIVE_DAYS, closingDay = true)
             if (hp < config.comeback.offerBelowHp) offerComeback(ComebackTrigger.LOW_HP, closingDay = true)
+            closeGifts(day, lg.signedDay)
+        }
+
+        // ---- Neon City phase D: district energy / light, NPC gifts
+
+        private fun addEnergy(base: Long, targets: List<Stat>) {
+            if (targets.isEmpty()) return
+            if (energyDay != event.day) { energyToday = emptyMap(); energyDay = event.day }
+            val m = energyToday.toMutableMap()
+            targets.zip(splitEvenly(base, targets.size)).forEach { (st, share) -> m[st] = (m[st] ?: 0) + share }
+            energyToday = m
+        }
+
+        /** Median of a non-empty list (mean of the two middle values, rounded down). */
+        private fun median(v: List<Long>): Long { val s = v.sorted(); return (s[(s.size - 1) / 2] + s[s.size / 2]) / 2 }
+
+        /** Closes the day's energy into the 28-day buffer and moves each stat's light (spec § 3.2). Vacation days are skipped. */
+        private fun closeLight(day: String) {
+            val today = if (energyDay == day) energyToday else emptyMap()
+            energyToday = emptyMap(); energyDay = null
+            if (onVacation(day)) return
+            val c = config.city
+            for (st in Stat.entries) {
+                val e = today[st] ?: 0
+                val hist = (energyHistory[st].orEmpty() + e).takeLast(c.lightWindowDays)
+                energyHistory[st] = hist
+                val norm = maxOf(median(hist), c.lightFloor)
+                val ratio = minOf(e * 1000 / norm, 1000L).toInt()
+                val prev = lightEma[st] ?: 1000
+                lightEma[st] = (ratio * 2 + prev * (c.lightEmaDays - 1)) / (c.lightEmaDays + 1)
+            }
+        }
+
+        /** Light of a stat in percent; unmeasured counts as fully lit. */
+        private fun lightOf(st: Stat): Int = (lightEma[st] ?: 1000) / 10
+
+        private fun giveGift(id: String, name: String) {
+            if (!gifts.add(id)) return
+            note(Reason.NPC_GIFT, id, name)
+            dropChest("chest:gift:$id")
+        }
+
+        /** Milestone gifts and anniversaries (spec § 8): a chest each, once, deterministic ids. */
+        private fun closeGifts(day: String, signedDay: String) {
+            val c = config.city
+            for (st in Stat.entries) {
+                litDays[st] = if (lightOf(st) >= c.lightGiftAt) (litDays[st] ?: 0) + 1 else 0
+                if ((litDays[st] ?: 0) >= c.lightGiftDays) giveGift("light:${st.name}", st.name)
+            }
+            legend?.vows?.forEach { v -> if ((vowVotes[v.vowId] ?: 0) >= c.giftVowVotes) giveGift("votes:${v.vowId}", v.vowId) }
+            val signed = LocalDate.parse(signedDay)
+            val d = LocalDate.parse(day)
+            if (java.time.temporal.ChronoUnit.DAYS.between(signed, d) >= c.anniversaryDay) giveGift("day:${c.anniversaryDay}", "day")
+            val years = java.time.temporal.ChronoUnit.YEARS.between(signed, d)
+            if (years >= 1 && signed.plusYears(years) == d) giveGift("birthday:$years", "birthday")
+            val actions = (counters[Keys.HABIT_COMPLETED] ?: 0) + (counters[Keys.TASKS_DONE] ?: 0) + (counters[Keys.NOTES_CREATED] ?: 0) + (counters[Keys.TX_LOGGED] ?: 0)
+            if (actions >= c.anniversaryActions) giveGift("actions:${c.anniversaryActions}", "actions")
         }
 
         /** Rolls the event's critical hit once (positive actions after the legend only). */
@@ -719,6 +788,7 @@ class GameEngine(
                 offer.rewardStats.zip(splitEvenly(xp, offer.rewardStats.size)).forEach { (st, share) ->
                     if (share <= 0) return@forEach
                     statXp[st] = (statXp[st] ?: 0) + share
+                    statXpEver[st] = (statXpEver[st] ?: 0) + share
                     statLastGainDay[st] = maxOf(statLastGainDay[st] ?: event.day, event.day)
                     decayWindows.remove(st)
                     emit(EffectKind.STAT_XP, Reason.QUEST_COMPLETED, share, st, sourceId = offer.offerId)

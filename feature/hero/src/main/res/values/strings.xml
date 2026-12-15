@@ -205,6 +205,7 @@
     <string name="reason_quest_expired">Quest ended unfinished. No penalty</string>
     <string name="reason_unavailable">Not available</string>
     <string name="reason_weekly_chest">All three quests done: weekly chest</string>
+    <string name="reason_npc_gift">District gift: a chest</string>
     <string name="reason_chest_dropped">Chest found</string>
     <string name="reason_chest_opened">Chest opened</string>
     <string name="reason_loot">From a chest</string>

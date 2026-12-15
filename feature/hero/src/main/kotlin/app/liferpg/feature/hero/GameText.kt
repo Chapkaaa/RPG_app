@@ -137,6 +137,7 @@ object GameText {
         Reason.ITEM_BOUGHT -> R.string.reason_item_bought
         Reason.ITEM_USED -> R.string.reason_item_used
         Reason.STREAK_FREEZE_USED -> R.string.reason_streak_freeze
+        Reason.NPC_GIFT -> R.string.reason_npc_gift
     }
 
     /** Headline for an effect: each reason gets exactly the arguments its string uses. */
@@ -168,7 +169,7 @@ object GameText {
         Reason.COMEBACK_EXPIRED, Reason.STATIC_ACTIVE_DAY, Reason.STATIC_IDLE_DAY, Reason.STATIC_LOW_HP,
         Reason.BOARD_GENERATED, Reason.QUEST_ACCEPTED, Reason.QUEST_REROLLED, Reason.QUEST_PROGRESS, Reason.QUEST_COMPLETED,
         Reason.QUEST_EXPIRED, Reason.QUEST_REJECTED, Reason.ITEM_REFUSED, Reason.WEEKLY_CHEST, Reason.CHEST_DROPPED,
-        Reason.CHEST_OPENED, Reason.LOOT, Reason.ITEM_BOUGHT, Reason.ITEM_USED,
+        Reason.CHEST_OPENED, Reason.LOOT, Reason.ITEM_BOUGHT, Reason.ITEM_USED, Reason.NPC_GIFT,
     )
 
     @Composable

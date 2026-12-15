@@ -7,6 +7,9 @@ import app.liferpg.core.data.habits.HabitsRepository
 import app.liferpg.core.data.neon.CharacterRepository
 import app.liferpg.core.data.neon.QuestRepository
 import app.liferpg.game.BoardGenerator
+import app.liferpg.game.City
+import app.liferpg.game.DistrictView
+import app.liferpg.game.NpcLine
 import app.liferpg.game.ComebackConfig
 import app.liferpg.game.EconomyConfig
 import app.liferpg.game.GameClock
@@ -49,6 +52,8 @@ data class GameUi(
     val shards: Int = 0,
     val credits: Long = 0,
     val economy: EconomyConfig = EconomyConfig(),
+    val districts: List<DistrictView> = emptyList(),
+    val npc: NpcLine? = null,
 )
 
 /** What the last opened chest gave (diff of credits / inventory / shards). */
@@ -68,6 +73,9 @@ class GameViewModel @Inject constructor(
     private val _loot = MutableStateFlow<Loot?>(null)
     val loot: StateFlow<Loot?> = _loot
     private var boardRequested: String? = null
+    /** One NPC line per app open: chosen on the first state with a character, then kept. */
+    private var npcChosen = false
+    private var npcLine: NpcLine? = null
 
 
     val ui: StateFlow<GameUi> = game.hero.filterNotNull()
@@ -78,6 +86,7 @@ class GameViewModel @Inject constructor(
                 boardRequested = week
                 viewModelScope.launch { quests.ensureBoard() }
             }
+            if (!npcChosen) { npcChosen = true; npcLine = City.npcLine(hero.state, game.config) }
             val live = habits.history().first.associateBy { it.id }
             val vows = legend.vows.map { v ->
                 val present = v.habitIds.mapNotNull { live[it] }
@@ -103,6 +112,8 @@ class GameViewModel @Inject constructor(
                 shards = hero.state.shards,
                 credits = hero.state.credits,
                 economy = game.config,
+                districts = City.districts(hero.state, game.config),
+                npc = npcLine,
             )
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), GameUi())

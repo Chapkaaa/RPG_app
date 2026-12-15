@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0-neon.4 — Phase D of Neon City: the city
+
+- **Game → City:** five districts (your five stats) with a permanent **rebuild** number and a **light** percentage. Rebuild never drops; it comes from all the XP you ever earned in that stat, so long-time users start with a built city. Light shows how close you are to *your own* usual pace over the last four weeks.
+- A district under 25 % is marked as dimming. Vacation days do not change the light.
+- **District gifts:** a chest when a district stays lit for a week, when a vow reaches 30 votes, on day 100, on each yearly anniversary and at 1000 actions.
+- One NPC line per app open when there is an approved text (so far only the Warden after a relapse).
+- The app recalculates history once (engine v7). Level, XP, HP and credits do not change.
+
 ## 0.7.0-neon.3 — Phase C of Neon City: weekly board, chests, inventory
 
 - **Quest board** in the Game section every week: five cards from your own last four weeks. Pick a tier (Bronze, Silver, Gold) and accept up to three until Thursday; one card can be replaced. Unfinished quests just end on Sunday, no penalty.

@@ -93,6 +93,20 @@ data class HeroState(
     val focusDay: String? = null,
     val focusStat: Stat? = null,
 
+    /** Stat XP ever earned (never lowered by penalties or decay); drives the district rebuild tier (spec § 3.2). */
+    val statXpEver: Map<Stat, Long> = emptyMap(),
+    /** Base XP (before modifiers) gained on [energyDay]; moved into [energyHistory] when that day closes. */
+    val energyToday: Map<Stat, Long> = emptyMap(),
+    val energyDay: String? = null,
+    /** Daily base XP per stat, newest last, at most `lightWindowDays` closed days (vacation days skipped). */
+    val energyHistory: Map<Stat, List<Long>> = emptyMap(),
+    /** EMA of (energy / norm) in permille per stat; absent = not measured yet (counts as fully lit). */
+    val lightEma: Map<Stat, Int> = emptyMap(),
+    /** Consecutive closed days with light ≥ gift threshold after the legend, per stat. */
+    val litDays: Map<Stat, Int> = emptyMap(),
+    /** NPC gifts already given (ids), so a milestone pays once. */
+    val gifts: Set<String> = emptySet(),
+
     /** Last processed event; a new event sorting before it forces a full replay. */
     val lastKey: EventKey? = null,
     val eventCount: Long = 0,

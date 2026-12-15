@@ -156,4 +156,12 @@
     <string name="rarity_rare">рідкісний</string>
     <string name="rarity_epic">епічний</string>
     <string name="rarity_legendary">легендарний</string>
+    <!-- Phase D: city -->
+    <string name="city_title">Місто</string>
+    <string name="city_tier">Відбудова: %1$d</string>
+    <string name="city_light">Світло: %1$d %%</string>
+    <string name="city_light_unknown">Світло: ще не виміряно</string>
+    <string name="city_dim">тьмяніє</string>
+    <string name="npc_warden">Наглядач</string>
+    <string name="npc_warden_after_relapse">Буває. Один день без неї, і рахуємо заново.</string>
 </resources>

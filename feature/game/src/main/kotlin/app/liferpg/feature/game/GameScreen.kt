@@ -55,8 +55,10 @@ fun GameScreen(
                 CharacterGate(onCreateCharacter)
             } else {
                 ui.comeback?.let { ComebackBanner(ui) }
+                NpcLineCard(ui)
                 BoardCard(ui, tiers, vm::pickTier, { vm.accept(it) }, { vm.reroll(it) })
                 InventoryCard(ui, loot, { vm.openChest() }, vm::dismissLoot, { vm.buy(it) }, { id, st -> vm.use(id, st) }, onOpenWardrobe)
+                DistrictsCard(ui)
                 Dossier(ui)
                 ui.note?.let { WeeklyNoteCard(it) }
             }
@@ -84,6 +86,40 @@ private fun ComebackBanner(ui: GameUi) {
             stringResource(R.string.comeback_body, LocalDate.parse(cb.expiresAfterDay).format(DATE), r.rewardHp, -r.rewardStatic, r.rewardXp),
             style = LifeRpgTheme.type.bodySmall, color = LifeRpgTheme.colors.textMuted,
         )
+    }
+}
+
+/** One NPC line per app open; hidden when no approved text exists for its key (spec § 13.4). */
+@Composable
+private fun NpcLineCard(ui: GameUi) {
+    val line = ui.npc ?: return
+    val text = NeonText.npcLine(line.key) ?: return
+    val c = LifeRpgTheme.colors
+    LrCardColumn(spacing = LrSpacing.s4) {
+        Text(stringResource(NeonText.npcName(line.stat)), style = LifeRpgTheme.type.counterTiny, color = c.secondary)
+        Text(stringResource(text), style = LifeRpgTheme.type.body, color = c.text)
+    }
+}
+
+/** Districts = stats: rebuild tier (permanent) and light (current, relative to your own norm), spec § 3.2. */
+@Composable
+private fun DistrictsCard(ui: GameUi) {
+    val c = LifeRpgTheme.colors
+    LrCardColumn(spacing = LrSpacing.s8) {
+        Text(stringResource(R.string.city_title), style = LifeRpgTheme.type.counterSmall, color = c.secondary)
+        ui.districts.forEach { d ->
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(LrSpacing.s12)) {
+                Text(stringResource(NeonText.district(d.stat)), style = LifeRpgTheme.type.bodyStrong, color = c.text, modifier = Modifier.width(88.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.city_tier, d.tier), style = LifeRpgTheme.type.counterSmall, color = c.text)
+                    val light = d.light
+                    Text(
+                        if (light == null) stringResource(R.string.city_light_unknown) else stringResource(R.string.city_light, light) + if (d.dim) " · " + stringResource(R.string.city_dim) else "",
+                        style = LifeRpgTheme.type.counterSmall, color = if (d.dim) c.danger else c.textMuted,
+                    )
+                }
+            }
+        }
     }
 }
 

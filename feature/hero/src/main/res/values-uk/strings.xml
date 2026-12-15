@@ -213,6 +213,7 @@
     <string name="reason_quest_expired">Квест не виконано. Без штрафу</string>
     <string name="reason_unavailable">Недоступно</string>
     <string name="reason_weekly_chest">Усі три квести: тижнева скриня</string>
+    <string name="reason_npc_gift">Подарунок району: скриня</string>
     <string name="reason_chest_dropped">Знайдено скриню</string>
     <string name="reason_chest_opened">Скриню відкрито</string>
     <string name="reason_loot">Зі скрині</string>

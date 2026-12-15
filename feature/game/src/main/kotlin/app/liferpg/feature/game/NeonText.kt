@@ -48,4 +48,13 @@ object NeonText {
         Address.SHE -> R.string.address_she
         Address.NEUTRAL -> R.string.address_neutral
     }
+
+    /** Approved NPC line for a text key; null = none yet (the line is not shown, spec § 13.4). */
+    @StringRes fun npcLine(key: String): Int? = when (key) {
+        app.liferpg.game.City.WARDEN_AFTER_RELAPSE -> R.string.npc_warden_after_relapse
+        else -> null
+    }
+
+    /** Speaker label; only the Warden has an approved name so far. */
+    @StringRes fun npcName(@Suppress("UNUSED_PARAMETER") stat: Stat?): Int = R.string.npc_warden
 }

@@ -300,7 +300,7 @@ class GameRepositoryImpl @Inject constructor(
     private suspend fun <T> io(block: suspend () -> T): T = withContext(Dispatchers.IO) { block() }
 
     companion object {
-        const val ENGINE_VERSION = 6 // v6: phase C (board, quests, chests, inventory, tally); v5: Neon City phase B (vow votes, LegendRevised); v4: phase A (miss twice, legend, Static, comeback, crits)
+        const val ENGINE_VERSION = 7 // v7: phase D (statXpEver, district light, NPC gifts); v6: phase C (board, quests, chests, inventory, tally); v5: Neon City phase B (vow votes, LegendRevised); v4: phase A (miss twice, legend, Static, comeback, crits)
         const val MAX_CATCH_UP_DAYS = 400
         private const val KEY_SNAPSHOT = "game.snapshot"
         private const val KEY_FINGERPRINT = "game.fingerprint"
