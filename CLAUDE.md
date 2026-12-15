@@ -1,6 +1,6 @@
 # Life RPG — instructions for Claude Code
 
-Personal Android app (Kotlin, Compose, Room, Hilt) + pure-Kotlin rules engine. Version 0.6.0, Phases 0–6 done. Owner: one Ukrainian-speaking user; **reply in Ukrainian**, keep code/identifiers in English. Be brief: what changed, what was verified, what was not.
+Personal Android app (Kotlin, Compose, Room, Hilt) + pure-Kotlin rules engine. Version 0.6.1, Phases 0–6 done. **This repo is the second app ("Life RPG Neon", `app.liferpg.neon`)**: the Neon City game layer is built here in phases from `prompts/NEON_CITY_MASTER_PROMPT.md`; progress in `NEON_CITY_PROGRESS.md`. Owner: one Ukrainian-speaking user; **reply in Ukrainian**, keep code/identifiers in English. Be brief: what changed, what was verified, what was not.
 
 ## Read first (in this order)
 1. `project-kit/knowledge/01_PRODUCT_AND_OWNER.md` — product, rules, glossary
@@ -19,7 +19,7 @@ If code and these files disagree, the code wins — fix the file.
 
 ## Commands
 ```bash
-./gradlew :game-engine:test testDebugUnitTest      # 171 JVM tests
+./gradlew :game-engine:test testDebugUnitTest      # ~178 JVM tests
 ./gradlew lintRelease                               # strict: warnings are errors
 scripts/build-release.sh <phase> <versionName>     # tests + lint + signed APK → releases/
 scripts/make-project-kit.sh                         # rebuild project-kit/upload for a Claude Project

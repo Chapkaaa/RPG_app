@@ -2,6 +2,8 @@ Life RPG is a personal, gamified life-management app for Android (Jetpack Compos
 
 The look is **light cyberpunk / tech-wear, 22nd century**: wearable-tech HUD, thin neon outlines, chamfered corners, small technical labels, data-readout numbers. The palette comes from Miami Vice sunsets: hot magenta-pink into sunset orange over deep violet night, with electric cyan accents. It is calm and legible first; contrast and readability beat decoration.
 
+> **Update 0.6.1 (code wins):** the "calm visual pass" (`DECISIONS.md` § 0.6.1) replaced chamfers with rounded shapes in `LrShapes`, removed UPPERCASE labels and HUD brackets, and keeps outlines only where they mean something. Where this file says chamfer, uppercase or HUD ornaments, follow `LrShapes.kt` and `DECISIONS.md` instead. Tokens are unchanged.
+
 ## Content fundamentals
 
 - Write short, direct, neutral sentences in the second person. Say what happened and what changed: "Habit done · +20 XP", "Your counter resets to 0 d 00 h. Best streak is kept."

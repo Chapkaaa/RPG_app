@@ -63,7 +63,7 @@
     <string name="settings_rollover_later">Later</string>
     <string name="settings_rollover_hint">Anything before this hour counts for the previous day. Applies from the next day.</string>
     <string name="settings_widgets">Widgets</string>
-    <string name="settings_widgets_help">Long-press the home screen → Widgets → Life RPG.</string>
+    <string name="settings_widgets_help">Long-press the home screen → Widgets → Life RPG Neon.</string>
     <string name="settings_danger">Danger zone</string>
     <string name="settings_danger_hint">Export a backup first.</string>
     <string name="settings_reset_hero">Reset hero only</string>

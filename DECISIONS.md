@@ -177,3 +177,10 @@ One line per non-obvious decision. Newest at the bottom of each phase.
 - **Copy:** developer leftovers removed ("phase 5"), each rule explained once (rest tokens, slips), long how-tos cut to one line, dialogs to one sentence. Ukrainian made gender-neutral ("Зрив", "Звідки зростання", moods as nouns) and less clumsy ("Рів." instead of "РІВ", "БГТ" instead of "БАГ", "Позначайте", "Скидання", "Криптожурнал").
 - **Hero sheet:** the inline roadmap is gone (it duplicated the Roadmap screen); Achievements / Roadmap / Economy log are one grouped list.
 - **Lint:** the "a newer version is available" checks (`GradleDependency`, `NewerVersionAvailable`, `AndroidGradlePluginVersion`) are disabled. They turned the strict build red whenever a library shipped, without any code change; upgrades stay a deliberate step.
+
+## 0.7 — Neon City (second app, phase 0)
+
+- **Second app (N1).** This repository builds `app.liferpg.neon` ("Life RPG Neon" in en and uk) so it installs next to the original `app.liferpg`; debug is `app.liferpg.neon.debug`. `namespace` and Kotlin packages stay `app.liferpg` (explicit intents and `DeepLinks.MAIN_ACTIVITY` resolve against the running package, so nothing else needed to change). Same signing key. APKs go to `releases/life-rpg-neon-<version>-<phase>.apk`, so they never overwrite the original app's files. `versionCode` keeps rising from 11.
+- **Data for comparison (N2).** Data moves in through the existing JSON backup; a backup from 0.6.1 imports into a build that has extra sections (new test in `BackupManagerTest`). Give the second app a *copy* of the notes folder: two apps writing the same `.md` files would create conflict copies.
+- **Docs follow the code.** 01/02 updated to 0.6.1 (versionCode 11, Room v8, multi-stat habits); `design/project/README.md` points to the 0.6.1 calm pass; spec sub-headings of sections 2 and 13 renumbered so in-text references match.
+

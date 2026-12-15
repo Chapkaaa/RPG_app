@@ -30,6 +30,6 @@ bt=$(ls -d "$sdk"/build-tools/* | sort -V | tail -1)
 "$bt/apksigner" verify --print-certs "$apk" | grep -E "SHA-256" | head -1
 
 mkdir -p releases
-out="releases/life-rpg-$name-$PHASE.apk"
+out="releases/life-rpg-neon-$name-$PHASE.apk"  # "neon" = the second app (app.liferpg.neon)
 cp "$apk" "$out"
 echo "APK: $out"

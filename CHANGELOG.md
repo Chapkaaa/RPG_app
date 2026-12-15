@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0-neon.0 — Phase 0 of Neon City: the second app
+
+- The app now installs as a separate app, **Life RPG Neon** (`app.liferpg.neon`), next to the original Life RPG. Same signing key; nothing in the original app changes.
+- Move your data in with Settings → Backup: export in the original app, import here. Use a copy of the notes folder.
+- No gameplay changes yet. Documents brought up to date with 0.6.1; plan and progress files for Neon City added.
+
 ## 0.6.1 — Polish after device tests
 
 ### Fixed (device bugs from 0.6.0)

@@ -2,6 +2,8 @@
 
 Source of truth for numbers: `game-engine/src/main/kotlin/app/liferpg/game/EconomyConfig.kt`. Source of truth for behaviour: `GameEngine.kt` (519 lines; the `Builder` class does the work) and `Achievements.kt`. Calibration harness: `SixMonthSimulationTest`. If this file disagrees with the code, the code wins — fix this file.
 
+> **Neon City (0.7, second app):** new game layer per `project-kit/design-options/neon-city-spec.md` and `DECISIONS.md` § 0.7 — Neon City. This file describes the engine as of 0.6.1.
+
 ## The pipeline
 
 `GameEngine.apply(state, event) → (state', effects)`; `replay()` sorts by `(occurredAt, priority, id)`, so the same ledger always gives the same hero. Replays are deterministic and tested with shuffled input and snapshot + tail replay.

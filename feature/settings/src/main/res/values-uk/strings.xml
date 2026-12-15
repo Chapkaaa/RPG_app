@@ -63,7 +63,7 @@
     <string name="settings_rollover_later">Пізніше</string>
     <string name="settings_rollover_hint">Усе до цієї години належить попередньому дню. Діє з наступного дня.</string>
     <string name="settings_widgets">Віджети</string>
-    <string name="settings_widgets_help">Довго натисніть на головний екран → Віджети → Life RPG.</string>
+    <string name="settings_widgets_help">Довго натисніть на головний екран → Віджети → Life RPG Neon.</string>
     <string name="settings_danger">Скидання</string>
     <string name="settings_danger_hint">Спершу зробіть резервну копію.</string>
     <string name="settings_reset_hero">Скинути лише героя</string>

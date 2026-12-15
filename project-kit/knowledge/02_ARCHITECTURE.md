@@ -42,7 +42,7 @@ UI (Compose) → ViewModel → Repository (interface) → Room DAO / DataStore /
 
 ## Persistence
 
-- **Room DB `liferpg.db`, version 7**, additive auto-migrations 1→2→…→7 (schema JSON in `core/data/schemas/…/7.json`, 62 KB). No destructive fallback. Tables: `app_meta`, `game_ledger`, `game_effects`, `tags`, `habits`, `habit_entries`, `habit_relapses`, `task_lists`, `tasks`, `fin_accounts`, `fin_categories`, `fin_budgets`, `fin_transactions`, `fin_goals`, `notes`, `note_folders`, `note_tags`, `note_links`, `notes_fts` (FTS4), `wardrobe_items`, `wardrobe_owned`, `wardrobe_equipped`.
+- **Room DB `liferpg.db`, version 8**, additive auto-migrations 1→2→…→8 (schema JSON in `core/data/schemas/…/8.json`; v8 = 0.6.1 multi-stat column in habits and tasks). No destructive fallback. Tables: `app_meta`, `game_ledger`, `game_effects`, `tags`, `habits`, `habit_entries`, `habit_relapses`, `task_lists`, `tasks`, `fin_accounts`, `fin_categories`, `fin_budgets`, `fin_transactions`, `fin_goals`, `notes`, `note_folders`, `note_tags`, `note_links`, `notes_fts` (FTS4), `wardrobe_items`, `wardrobe_owned`, `wardrobe_equipped`.
 - **DataStore**: app settings (language, theme, base currency + rates, notification settings, rollover hour, notes folder name, crypto package; the notes folder itself is a persisted SAF permission grant). Device-specific; part of the JSON backup's `settings` section except the notes folder.
 - **Notes**: `.md` files via the Storage Access Framework are the source of truth; Room only caches the index. `NoteFs` interface hides SAF so file logic is tested on an in-memory filesystem.
 - **Wardrobe catalogue**: `core/data/src/main/assets/wardrobe/catalog.json` (35 items), seeded into Room, versioned.
@@ -56,7 +56,7 @@ scripts/build-release.sh <phase-label> [versionName]   # e.g. phase6 0.6.0
 
 Runs `:game-engine:test testDebugUnitTest lintRelease assembleRelease`, bumps `versionCode` in `version.properties`, verifies the cert with `apksigner`, copies to `releases/life-rpg-<versionName>-<phase>.apk`. It refuses to build if `local.properties` has no signing config (no silent debug-signing fallback). `.github/workflows/build.yml` is an optional CI path (needs 4 secrets; never configured).
 
-- **171 unit tests**, all JVM. Key suites: `XpRulesTest`, `PenaltyRulesTest`, `DecayBuffReplayTest`, `AchievementsTest`, `LevelsAndClockTest`, `SixMonthSimulationTest` (calibration harness), `HabitRolloverEngineTest`, `FinanceRulesTest`, `FinanceGameSyncTest`, `NotesTest`, `NotifyTest`, `ProgressTest`, `BackupManagerTest`, `GameRepositoryTest`, `ContrastTest` (fails the build if a text colour pair drops under 4.5:1).
+- **178 unit tests** (count of `@Test` at 0.7.0-neon.0), all JVM. Key suites: `XpRulesTest`, `PenaltyRulesTest`, `DecayBuffReplayTest`, `AchievementsTest`, `LevelsAndClockTest`, `SixMonthSimulationTest` (calibration harness), `HabitRolloverEngineTest`, `FinanceRulesTest`, `FinanceGameSyncTest`, `NotesTest`, `NotifyTest`, `ProgressTest`, `BackupManagerTest`, `GameRepositoryTest`, `ContrastTest` (fails the build if a text colour pair drops under 4.5:1).
 - There are **no instrumented (on-device) tests**. UI verification so far = emulator (AVD `Medium_Phone_API_37.0`, headless) + the owner's S21.
 - Design tokens: edit `design/project/tokens.json`, run `python3 scripts/generate_design_tokens.py`; a unit test fails if `LrPalette.kt` drifts from the JSON.
 
