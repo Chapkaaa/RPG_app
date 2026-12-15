@@ -8,6 +8,7 @@
     <string name="dev_gallery_sub" translatable="false">Every token and component in the current theme</string>
     <string name="debug_title" translatable="false">Debug panel</string>
     <string name="debug_status" translatable="false">Status</string>
+    <string name="debug_neon_line" translatable="false">Neon · origin %1$s · Static %2$d · comeback %3$s · crits today %4$d</string>
     <string name="debug_status_line" translatable="false">Game day %1$s · offset %2$s\nLVL %3$d · %4$d XP · HP %5$d · %6$d CR · tokens %7$d\nMood %8$s · buffs %9$s\nLedger size: %10$d · last rollover %11$s</string>
     <string name="debug_params" translatable="false">Parameters</string>
     <string name="debug_streak" translatable="false">Streak: %1$d</string>

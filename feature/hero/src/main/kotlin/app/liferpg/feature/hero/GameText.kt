@@ -116,6 +116,13 @@ object GameText {
         Reason.ACHIEVEMENT -> R.string.reason_achievement
         Reason.ITEM_PURCHASED -> R.string.reason_item_purchased
         Reason.NOT_ENOUGH_CREDITS -> R.string.reason_not_enough_credits
+        Reason.MISS_CRACK -> R.string.reason_miss_crack
+        Reason.CRITICAL_HIT -> R.string.reason_critical_hit
+        Reason.LEGEND_SIGNED -> R.string.reason_legend_signed
+        Reason.COMEBACK_OFFERED -> R.string.reason_comeback_offered
+        Reason.COMEBACK_COMPLETED -> R.string.reason_comeback_completed
+        Reason.COMEBACK_EXPIRED -> R.string.reason_comeback_expired
+        Reason.STATIC_ACTIVE_DAY, Reason.STATIC_IDLE_DAY, Reason.STATIC_LOW_HP -> R.string.reason_static
     }
 
     /** Headline for an effect: each reason gets exactly the arguments its string uses. */
@@ -143,6 +150,8 @@ object GameText {
         Reason.NOTES_CAP_REACHED, Reason.FIRST_TRANSACTION, Reason.HP_RECOVERY, Reason.REST_TOKEN_GRANTED,
         Reason.REST_TOKEN_NONE, Reason.LEVEL_UP, Reason.ACHIEVEMENT, Reason.ITEM_PURCHASED,
         Reason.NOT_ENOUGH_CREDITS, Reason.BUFF_CHANGED,
+        Reason.CRITICAL_HIT, Reason.LEGEND_SIGNED, Reason.COMEBACK_OFFERED, Reason.COMEBACK_COMPLETED,
+        Reason.COMEBACK_EXPIRED, Reason.STATIC_ACTIVE_DAY, Reason.STATIC_IDLE_DAY, Reason.STATIC_LOW_HP,
     )
 
     @Composable
@@ -158,6 +167,7 @@ object GameText {
                 ModifierCode.EXHAUSTED -> R.string.mod_exhausted
                 ModifierCode.ON_FIRE -> R.string.mod_on_fire
                 ModifierCode.SOFT_CAP -> R.string.mod_soft_cap
+                ModifierCode.CRIT -> R.string.mod_crit
             },
             factor,
         )

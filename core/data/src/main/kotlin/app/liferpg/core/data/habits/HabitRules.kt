@@ -1,5 +1,6 @@
 package app.liferpg.core.data.habits
 
+import app.liferpg.game.EconomyConfig
 import app.liferpg.game.GameClock
 import app.liferpg.game.GameEvent
 import app.liferpg.game.HabitMissed
@@ -93,45 +94,62 @@ object HabitRules {
 
     // ------------------------------------------------------------------ streaks & stats
 
-    fun streaks(h: Habit, entries: Map<LocalDate, HabitEntry>, today: LocalDate): StreakInfo = when (h.schedule) {
-        ScheduleType.PER_WEEK -> periodStreak(h, entries, today, StreakUnit.WEEKS) { it.plusWeeks(1) }
-        ScheduleType.PER_MONTH -> periodStreak(h, entries, today, StreakUnit.MONTHS) { it.plusMonths(1) }
-        else -> dayStreak(h, entries, today)
+    /** "Don't miss twice" (Neon City § 7.1): the number lives in EconomyConfig, like every game rule. */
+    private val PRESERVE_FIRST_MISS = EconomyConfig().comeback.missTwicePreservesStreak
+
+    /**
+     * [preserveFirstMiss]: a single missed period right after a done one pauses the streak (a
+     * "crack") instead of resetting it; the second miss in a row resets it.
+     */
+    fun streaks(h: Habit, entries: Map<LocalDate, HabitEntry>, today: LocalDate, preserveFirstMiss: Boolean = PRESERVE_FIRST_MISS): StreakInfo = when (h.schedule) {
+        ScheduleType.PER_WEEK -> periodStreak(h, entries, today, StreakUnit.WEEKS, preserveFirstMiss) { it.plusWeeks(1) }
+        ScheduleType.PER_MONTH -> periodStreak(h, entries, today, StreakUnit.MONTHS, preserveFirstMiss) { it.plusMonths(1) }
+        else -> dayStreak(h, entries, today, preserveFirstMiss)
     }
 
-    private fun dayStreak(h: Habit, entries: Map<LocalDate, HabitEntry>, today: LocalDate): StreakInfo {
+    /** Streak bookkeeping shared by daily and period streaks. */
+    private class Run(private val preserveFirstMiss: Boolean) {
         var run = 0
         var best = 0
+        private var misses = 0
+        fun done() { run++; misses = 0; best = maxOf(best, run) }
+        fun missed() {
+            misses++
+            if (!(preserveFirstMiss && misses == 1 && run > 0)) run = 0
+        }
+    }
+
+    private fun dayStreak(h: Habit, entries: Map<LocalDate, HabitEntry>, today: LocalDate, preserveFirstMiss: Boolean): StreakInfo {
+        val r = Run(preserveFirstMiss)
         var d = h.startDay
         while (!d.isAfter(today)) {
             val counts = h.schedule == ScheduleType.OPTIONAL || isScheduled(h, d)
             if (counts) {
                 when (entries[d]?.state) {
-                    DayState.DONE -> { run++; best = maxOf(best, run) }
+                    DayState.DONE -> r.done()
                     DayState.SKIPPED -> Unit // rest day: neither breaks nor extends
-                    DayState.FAILED -> run = 0
-                    null -> if (d != today) run = 0 // today is still open
+                    DayState.FAILED -> r.missed()
+                    null -> if (d != today) r.missed() // today is still open
                 }
             }
             d = d.plusDays(1)
         }
-        return StreakInfo(run, best, StreakUnit.DAYS)
+        return StreakInfo(r.run, r.best, StreakUnit.DAYS)
     }
 
-    private fun periodStreak(h: Habit, entries: Map<LocalDate, HabitEntry>, today: LocalDate, unit: StreakUnit, next: (LocalDate) -> LocalDate): StreakInfo {
-        var run = 0
-        var best = 0
+    private fun periodStreak(h: Habit, entries: Map<LocalDate, HabitEntry>, today: LocalDate, unit: StreakUnit, preserveFirstMiss: Boolean, next: (LocalDate) -> LocalDate): StreakInfo {
+        val r = Run(preserveFirstMiss)
         var p = periodOf(h, h.startDay)
         while (!p.start.isAfter(today)) {
             val met = requiredIn(h, p) > 0 && periodMet(h, p, entries)
             when {
-                met -> { run++; best = maxOf(best, run) }
+                met -> r.done()
                 today in p -> Unit // current period still open
-                requiredIn(h, p) > 0 -> run = 0
+                requiredIn(h, p) > 0 -> r.missed()
             }
             p = periodOf(h, next(p.start))
         }
-        return StreakInfo(run, best, unit)
+        return StreakInfo(r.run, r.best, unit)
     }
 
     /** Streak value to put on a HabitCompleted event (≥ 1, includes the period just completed). */

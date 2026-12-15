@@ -188,4 +188,13 @@
     <string name="wardrobe_buy_confirm">Buy</string>
     <string name="wardrobe_cancel">Cancel</string>
     <string name="wardrobe_empty">Empty</string>
+    <!-- Neon City 0.7, phase A -->
+    <string name="reason_miss_crack">Crack: %1$s. First miss after a done day, smaller penalty</string>
+    <string name="reason_critical_hit">Critical hit</string>
+    <string name="reason_legend_signed">Character created</string>
+    <string name="reason_comeback_offered">Comeback quest: do any one thing</string>
+    <string name="reason_comeback_completed">Comeback quest done</string>
+    <string name="reason_comeback_expired">Comeback quest expired. No penalty</string>
+    <string name="reason_static">Static</string>
+    <string name="mod_crit">crit ×%1$s</string>
 </resources>

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0-neon.1 — Phase A of Neon City: safety and comeback
+
+- **Don't miss twice.** The first miss of a strict habit right after you did it is a crack: a quarter of the usual HP and stat penalty, and the streak pauses instead of resetting. Miss it again the next time and it is a normal miss, and the streak resets.
+- **The app recalculates your history once** with this rule. Expect slightly higher HP and stat XP where you had single misses. Level, total XP, credits and achievements do not change.
+- For the future Game section (no screens yet): Static, the comeback quest after a slip, and rare critical hits (×2 XP). They switch on only after a character is created. To try them now: Debug panel → "Neon: test character".
+- The economy log shows cracks, critical hits and comeback quests.
+
 ## 0.7.0-neon.0 — Phase 0 of Neon City: the second app
 
 - The app now installs as a separate app, **Life RPG Neon** (`app.liferpg.neon`), next to the original Life RPG. Same signing key; nothing in the original app changes.

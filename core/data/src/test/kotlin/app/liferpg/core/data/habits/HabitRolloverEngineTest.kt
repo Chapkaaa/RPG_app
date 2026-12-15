@@ -36,7 +36,8 @@ class HabitRolloverEngineTest {
         w.log(h, w.day(4), DayState.DONE)
         w.log(h, w.day(5), DayState.SKIPPED)
         val fx = w.closeThrough(w.day(6)) // day 6 missed
-        assertThat(fx.missHp()).isEqualTo(-4)
+        assertThat(fx.missHp()).isEqualTo(-1) // first miss after a done day: crack, 25 % of 4 (0.7, don't miss twice)
+        assertThat(fx.any { it.reason == Reason.MISS_CRACK }).isTrue()
         assertThat(fx.filter { it.reason == Reason.HABIT_MISSED && it.kind == EffectKind.HP }.single().day).isEqualTo(w.day(6).toString())
     }
 

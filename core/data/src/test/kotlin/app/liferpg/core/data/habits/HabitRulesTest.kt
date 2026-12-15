@@ -46,11 +46,29 @@ class HabitRulesTest {
             mon.plusDays(3) to DayState.DONE, mon.plusDays(5) to DayState.DONE)
         assertThat(HabitRules.streaks(h, e, mon.plusDays(3)).current).isEqualTo(3)
         assertThat(HabitRules.streaks(h, e, mon.plusDays(4)).current).isEqualTo(3) // today (day 4) open
-        val later = HabitRules.streaks(h, e, mon.plusDays(5))
-        assertThat(later.current).isEqualTo(1) // day 4 missed
+        val later = HabitRules.streaks(h, e, mon.plusDays(5), preserveFirstMiss = false)
+        assertThat(later.current).isEqualTo(1) // day 4 missed (pre-0.7 rule)
         assertThat(later.best).isEqualTo(3)
         val failed = entries(h, mon to DayState.DONE, mon.plusDays(1) to DayState.FAILED)
-        assertThat(HabitRules.streaks(h, failed, mon.plusDays(1)).current).isEqualTo(0)
+        assertThat(HabitRules.streaks(h, failed, mon.plusDays(1), preserveFirstMiss = false).current).isEqualTo(0)
+    }
+
+    @Test fun `don't miss twice - one miss pauses the streak, two in a row reset it`() {
+        val h = w.positive("d")
+        val e = entries(h, mon to DayState.DONE, mon.plusDays(1) to DayState.DONE, mon.plusDays(2) to DayState.SKIPPED,
+            mon.plusDays(3) to DayState.DONE, mon.plusDays(5) to DayState.DONE)
+        val paused = HabitRules.streaks(h, e, mon.plusDays(5))
+        assertThat(paused.current).isEqualTo(4) // day 4 missed once: paused, not reset
+        assertThat(paused.best).isEqualTo(4)
+        val failedOnce = entries(h, mon to DayState.DONE, mon.plusDays(1) to DayState.FAILED)
+        assertThat(HabitRules.streaks(h, failedOnce, mon.plusDays(1)).current).isEqualTo(1)
+        val twice = entries(h, mon to DayState.DONE, mon.plusDays(1) to DayState.DONE, mon.plusDays(4) to DayState.DONE)
+        assertThat(HabitRules.streaks(h, twice, mon.plusDays(4)).current).isEqualTo(1) // days 2 and 3 missed
+        val fromStart = entries(h, mon.plusDays(1) to DayState.DONE)
+        assertThat(HabitRules.streaks(h, fromStart, mon.plusDays(1)).current).isEqualTo(1) // nothing to pause yet
+        val week = w.positive("w", ScheduleType.PER_WEEK, target = 1)
+        val we = entries(week, mon to DayState.DONE, mon.plusDays(14) to DayState.DONE)
+        assertThat(HabitRules.streaks(week, we, mon.plusDays(15)).current).isEqualTo(2) // week 2 missed once
     }
 
     @Test fun `weekday streak ignores unscheduled days, weekly streak counts weeks`() {

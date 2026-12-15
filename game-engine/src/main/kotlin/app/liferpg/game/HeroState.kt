@@ -58,6 +58,23 @@ data class HeroState(
     /** Quit habits with a relapse not yet followed by a clean day ("Back on the Horse"). */
     val relapsedHabits: Set<String> = emptySet(),
 
+    // ---- Neon City (0.7)
+    /** The signed character; null = not created yet (the story layer is off). */
+    val legend: Legend? = null,
+    /** Static, 0–100 (spec § 3.3). Narrative only. */
+    val staticCharge: Int = 0,
+    /** The open comeback quest, if any (spec § 7.2). */
+    val comeback: ComebackState? = null,
+    /** Day on which a comeback reward already restored HP (that day's normal recovery is skipped). */
+    val comebackHpDay: String? = null,
+    /** Strict misses in a row per habit since its last completion; absent = never completed (spec § 7.1). */
+    val missStreaks: Map<String, Int> = emptyMap(),
+    /** Closed days in a row without a positive action (after the legend). */
+    val idleDays: Int = 0,
+    /** Critical hits on [critDay] (daily limit). */
+    val critDay: String? = null,
+    val critsToday: Int = 0,
+
     /** Last processed event; a new event sorting before it forces a full replay. */
     val lastKey: EventKey? = null,
     val eventCount: Long = 0,

@@ -16,6 +16,8 @@ import app.liferpg.game.HabitCompleted
 import app.liferpg.game.HabitMissed
 import app.liferpg.game.HabitSkipped
 import app.liferpg.game.ItemPurchased
+import app.liferpg.game.LegendSigned
+import app.liferpg.game.Origin
 import app.liferpg.game.NoteCreated
 import app.liferpg.game.Relapse
 import app.liferpg.game.RelapseSeverity
@@ -160,6 +162,10 @@ class DebugViewModel @Inject constructor(
     fun budgetKept() = fire("BudgetKept") { s, _ -> BudgetKept(s.id, s.occurredAt, s.day, "cat-food", "Food", s.day.take(7)) }
     fun savingsGoal() = fire("SavingsGoalReached") { s, _ -> SavingsGoalReached(s.id, s.occurredAt, s.day, "goal-${s.id}", "Debug goal") }
     fun achievement() = fire("AchievementUnlocked") { s, _ -> AchievementUnlocked(s.id, s.occurredAt, s.day, "debug", 50, 100) }
+    /** Neon City phase A has no character screen yet: signs a test character so Static, comeback and crits switch on. */
+    fun testLegend() = fire("LegendSigned (test, Clean slate)") { s, _ ->
+        LegendSigned(s.id, s.occurredAt, s.day, Origin.CLEAN_SLATE, Stat.DIS, horizonMonths = 6, heroName = "Test", legendSeed = s.occurredAt)
+    }
     fun buyItem() = fire("ItemPurchased (150 CR)") { s, _ -> ItemPurchased(s.id, s.occurredAt, s.day, "debug-item", 150) }
     fun vacationWeek() = fire("VacationScheduled (next 7 days)") { s, _ ->
         val d = LocalDate.parse(s.day)

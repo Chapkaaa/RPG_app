@@ -35,6 +35,7 @@ object Keys {
     const val WAS_EXHAUSTED = "hp.wasExhausted"
     const val PHOENIX = "hp.phoenix"
     const val ACTIVE_DAYS = "active.days"
+    const val COMEBACKS = "neon.comebacks"
 
     // module metrics (latest values reported by the app)
     const val M_HABITS_ACTIVE = "habits.active"

@@ -196,4 +196,13 @@
     <string name="wardrobe_buy_confirm">Купити</string>
     <string name="wardrobe_cancel">Скасувати</string>
     <string name="wardrobe_empty">Порожньо</string>
+    <!-- Neon City 0.7, phase A -->
+    <string name="reason_miss_crack">Тріщина: %1$s. Перший пропуск після виконання, штраф менший</string>
+    <string name="reason_critical_hit">Критичний удар</string>
+    <string name="reason_legend_signed">Персонажа створено</string>
+    <string name="reason_comeback_offered">Квест повернення: зроби одну будь-яку дію</string>
+    <string name="reason_comeback_completed">Квест повернення виконано</string>
+    <string name="reason_comeback_expired">Квест повернення минув. Без штрафу</string>
+    <string name="reason_static">Статика</string>
+    <string name="mod_crit">крит ×%1$s</string>
 </resources>

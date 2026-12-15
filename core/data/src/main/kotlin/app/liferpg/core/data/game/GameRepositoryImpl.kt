@@ -290,7 +290,7 @@ class GameRepositoryImpl @Inject constructor(
     private suspend fun <T> io(block: suspend () -> T): T = withContext(Dispatchers.IO) { block() }
 
     companion object {
-        const val ENGINE_VERSION = 3 // v3: achievements, counters and metrics (replay once to backfill)
+        const val ENGINE_VERSION = 4 // v4: Neon City phase A (don't miss twice, legend, Static, comeback, crits)
         const val MAX_CATCH_UP_DAYS = 400
         private const val KEY_SNAPSHOT = "game.snapshot"
         private const val KEY_FINGERPRINT = "game.fingerprint"

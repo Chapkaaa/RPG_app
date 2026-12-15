@@ -115,9 +115,57 @@ data class EconomyConfig(
 
     // ---- Hero sheet roadmap (spec §4.6), data-driven
     val roadmap: List<RoadmapStep> = DefaultRoadmap,
+
+    // ---- Neon City (0.7): forgiveness + comeback, city/Static, surprises
+    val comeback: ComebackConfig = ComebackConfig(),
+    val city: CityConfig = CityConfig(),
+    val surprise: SurpriseConfig = SurpriseConfig(),
 ) {
     fun base(d: Difficulty): Long = baseXp.getValue(d)
 }
+
+/**
+ * "Don't miss twice" (spec § 7.1, applies to everyone and to all history) and the comeback
+ * quest (spec § 7.2, only after the character is created).
+ */
+data class ComebackConfig(
+    /** First miss of a strict habit right after a done period ("crack"): this % of the normal penalty. */
+    val missTwiceFirstPercent: Int = 25,
+    /** The crack pauses the habit's streak instead of resetting it; the second miss in a row resets. */
+    val missTwicePreservesStreak: Boolean = true,
+    /** Offer a comeback quest when HP falls below this. */
+    val offerBelowHp: Int = 30,
+    /** … or after this many closed days in a row without any action. */
+    val offerAfterInactiveDays: Int = 2,
+    /** Rewards: HP now (replaces that day's normal recovery), Static, hero XP (bypasses buffs and the soft cap). */
+    val rewardHp: Int = 15,
+    val rewardStatic: Int = -15,
+    val rewardXp: Long = 20,
+)
+
+/** Neon City state numbers (spec § 3). Static is 0–100 and only narrative: it never changes XP. */
+data class CityConfig(
+    val staticMax: Int = 100,
+    val staticStart: Map<Origin, Int> = mapOf(
+        Origin.CLEAN_SLATE to 30, Origin.AFTER_FALL to 60, Origin.NIGHT_SHIFT to 40, Origin.VETERAN to 20,
+    ),
+    val staticRelapse: Map<RelapseSeverity, Int> = mapOf(RelapseSeverity.MINOR to 12, RelapseSeverity.MAJOR to 25),
+    val staticStrictMiss: Int = 3,
+    val staticCrack: Int = 1,
+    val staticIdleDay: Int = 5,
+    val staticActiveDay: Int = -4,
+    val staticLowHpDay: Int = 2,
+    val staticLowHpBelow: Int = 30,
+    val staticBossDefeated: Int = -10,
+)
+
+/** Pleasant surprises (spec § 8). Deterministic: rolled from the legend seed and the event id. */
+data class SurpriseConfig(
+    val critPercent: Int = 6,
+    /** XP multiplier of a critical hit, in % (200 = ×2). */
+    val critMultiplierPercent: Int = 200,
+    val critsPerDayMax: Int = 3,
+)
 
 /** Unlock labels on the roadmap; UI localises them. */
 enum class Unlock {

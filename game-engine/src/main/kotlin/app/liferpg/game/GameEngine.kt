@@ -66,10 +66,12 @@ class GameEngine(
             is VacationCancelled -> b.cancelVacation(event)
             is RestTokenApplied -> b.manualToken(event)
             is MetricsObserved -> b.metrics.putAll(event.metrics)
+            is LegendSigned -> b.legendSigned(event)
         }
         if (event is PositiveAction) {
             if (b.lastPositiveDay != event.day) b.inc(Keys.ACTIVE_DAYS)
             b.lastPositiveDay = event.day
+            b.tryCompleteComeback()
         }
         return b.finish()
     }
@@ -158,6 +160,16 @@ class GameEngine(
         val metrics = orig.metrics.toMutableMap()
         val unlocked = orig.unlocked.toMutableMap()
         val relapsed = orig.relapsedHabits.toMutableSet()
+        var legend = orig.legend
+        var staticCharge = orig.staticCharge
+        var comeback = orig.comeback
+        var comebackHpDay = orig.comebackHpDay
+        val missStreaks = orig.missStreaks.toMutableMap()
+        var idleDays = orig.idleDays
+        var critDay = orig.critDay
+        var critsToday = orig.critsToday
+        /** One crit roll per event, even when the event credits XP more than once. */
+        private var critRolled = false
         val effects = ArrayList<Effect>()
 
         fun inc(key: String, by: Long = 1) { counters[key] = (counters[key] ?: 0) + by }
@@ -183,6 +195,8 @@ class GameEngine(
             pendingMisses = pendingMisses.toList(), refundableMisses = refundable.takeLast(MAX_REFUNDABLE),
             vacations = vacations.toList(), counters = counters.toMap(), metrics = metrics.toMap(),
             unlocked = unlocked.toMap(), relapsedHabits = relapsed.toSet(),
+            legend = legend, staticCharge = staticCharge, comeback = comeback, comebackHpDay = comebackHpDay,
+            missStreaks = missStreaks.toMap(), idleDays = idleDays, critDay = critDay, critsToday = critsToday,
             lastKey = event.key, eventCount = orig.eventCount + 1,
         )
 
@@ -222,6 +236,10 @@ class GameEngine(
             val mods = ruleModifiers.toMutableList()
             var raw = base.toDouble()
             ruleModifiers.forEach { raw = raw * it.percent / 100.0 }
+            if (rollCrit()) {
+                mods += Modifier(ModifierCode.CRIT, config.surprise.critMultiplierPercent)
+                raw = raw * config.surprise.critMultiplierPercent / 100.0
+            }
             if (event.occurredAt < shakenUntil) {
                 mods += Modifier(ModifierCode.SHAKEN, config.shakenXpPercent); raw = raw * config.shakenXpPercent / 100.0
             }
@@ -272,6 +290,7 @@ class GameEngine(
             if (hp == 0) { exhausted = true; counters[Keys.WAS_EXHAUSTED] = 1 }
             if (counters[Keys.WAS_EXHAUSTED] == 1L && hp >= config.phoenixHp) { counters[Keys.PHOENIX] = 1; counters[Keys.WAS_EXHAUSTED] = 0 }
             if (exhausted && hp >= config.exhaustedRecoverAtHp) exhausted = false
+            if (delta < 0 && hp < config.comeback.offerBelowHp) offerComeback(ComebackTrigger.LOW_HP, closingDay = event is DayRollover)
         }
 
         fun loseStatXp(stat: Stat, amount: Long, reason: Reason, sourceId: String?, sourceName: String?, value: Long? = null, day: String = event.day): Long {
@@ -294,6 +313,7 @@ class GameEngine(
 
         // ---- habits
         fun habitCompleted(e: HabitCompleted) {
+            missStreaks[e.habitId] = 0
             inc(Keys.HABIT_COMPLETED)
             max(Keys.HABIT_MAX_STREAK, e.streak.toLong())
             val bonus = minOf(config.streakBonusCapPercent, config.streakBonusPercentPerPeriod * (e.streak - 1).coerceAtLeast(0))
@@ -308,8 +328,12 @@ class GameEngine(
             if (closed != null && e.day <= closed) settleMisses(e.day, listOf(miss)) else pendingMisses += miss
         }
 
-        private fun missHp(m: PendingMiss) = config.missedHabitHp.getValue(m.difficulty)
-        private fun missXp(m: PendingMiss) = config.base(m.difficulty) * config.missedHabitStatXpPercent / 100
+        /** "Don't miss twice": the first miss right after a completion is a crack (reduced penalty). */
+        private fun isCrack(m: PendingMiss) = missStreaks[m.habitId] == 0
+        private fun crackScale(v: Long, m: PendingMiss): Long =
+            if (isCrack(m)) (v * config.comeback.missTwiceFirstPercent + 50) / 100 else v
+        private fun missHp(m: PendingMiss) = crackScale(config.missedHabitHp.getValue(m.difficulty).toLong(), m).toInt()
+        private fun missXp(m: PendingMiss) = crackScale(config.base(m.difficulty) * config.missedHabitStatXpPercent / 100, m)
 
         fun settleMisses(day: String, misses: List<PendingMiss>) {
             if (misses.isEmpty()) return
@@ -329,9 +353,16 @@ class GameEngine(
                 }
                 // always logged, even when HP/stat are already at 0 and nothing else changes
                 note(reason, m.habitId, m.habitName, day = day)
-                changeHp(-missHp(m), reason, m.habitId, m.habitName, day)
-                val lostBy = loseSplit(statsOf(m.stat, m.stats), missXp(m), reason, m.habitId, m.habitName, day = day)
-                refundable += AppliedMiss(m.eventId, day, missHp(m), m.stat, lostBy.values.sum(), m.habitName, if (lostBy.size > 1) lostBy else emptyMap())
+                val crack = isCrack(m)
+                val hpLoss = missHp(m)
+                val xpLoss = missXp(m)
+                if (crack) note(Reason.MISS_CRACK, m.habitId, m.habitName, value = config.comeback.missTwiceFirstPercent.toLong(), day = day)
+                missStreaks[m.habitId]?.let { missStreaks[m.habitId] = it + 1 }
+                changeHp(-hpLoss, reason, m.habitId, m.habitName, day)
+                val lostBy = loseSplit(statsOf(m.stat, m.stats), xpLoss, reason, m.habitId, m.habitName, day = day)
+                refundable += AppliedMiss(m.eventId, day, hpLoss, m.stat, lostBy.values.sum(), m.habitName, if (lostBy.size > 1) lostBy else emptyMap())
+                addStatic(if (crack) config.city.staticCrack else config.city.staticStrictMiss, reason, m.habitId, m.habitName, day)
+                if (missStreaks[m.habitId] == 2) offerComeback(ComebackTrigger.MISSED_TWICE, closingDay = true)
             }
         }
 
@@ -340,9 +371,11 @@ class GameEngine(
             val pause = penaltyPause(snapshot(), e.day)
             if (pause != null) { note(pause, e.habitId, e.habitName); return }
             note(Reason.RELAPSE, e.habitId, e.habitName)
+            offerComeback(ComebackTrigger.RELAPSE, closingDay = false) // before HP, so the trigger reads "relapse"
             changeHp(-config.relapseHp.getValue(e.severity), Reason.RELAPSE, e.habitId, e.habitName)
             loseSplit(statsOf(e.stat, e.stats), config.base(e.difficulty) * config.relapseStatXpMultiplier, Reason.RELAPSE, e.habitId, e.habitName)
             shakenUntil = maxOf(shakenUntil, e.occurredAt + config.shakenDurationMillis)
+            addStatic(config.city.staticRelapse.getValue(e.severity), Reason.RELAPSE, e.habitId, e.habitName)
         }
 
         fun cleanDay(e: CleanDayElapsed) {
@@ -401,8 +434,8 @@ class GameEngine(
             val due = pendingMisses.filter { it.day <= day }
             pendingMisses.removeAll(due)
             due.groupBy { it.day }.toSortedMap().forEach { (d, list) -> settleMisses(d, list) }
-            // 2. HP recovery for an active day
-            if (lastPositiveDay == day) changeHp(config.hpRecoveryPerActiveDay, Reason.HP_RECOVERY)
+            // 2. HP recovery for an active day (a comeback reward already restored HP today)
+            if (lastPositiveDay == day && comebackHpDay != day) changeHp(config.hpRecoveryPerActiveDay, Reason.HP_RECOVERY)
             // 3. inactivity decay
             decay(day)
             // 4. all-habits streak (On fire)
@@ -415,7 +448,95 @@ class GameEngine(
             // 5. "Clean Slate": a closed day with no overdue task (only once tasks are in use)
             if (metrics[Keys.M_TASKS_OVERDUE] == 0L && (counters[Keys.TASKS_DONE] ?: 0) > 0) inc(Keys.CLEAN_SLATE_DAYS)
             else counters[Keys.CLEAN_SLATE_DAYS] = 0
+            // 6. Neon City: Static of the day, comeback expiry and new offers
+            closeCityDay(day)
             lastRolloverDay = maxOf(lastRolloverDay ?: day, day)
+        }
+
+        // ---- Neon City (0.7): legend, Static, comeback, crits
+
+        /** Story-layer rules run only with a character and outside vacation (DECISIONS 0.7 N4, N13). */
+        private fun storyOn(day: String = event.day) = legend != null && !onVacation(day)
+        private fun onVacation(day: String) = vacations.any { it.contains(day) }
+
+        fun legendSigned(e: LegendSigned) {
+            legend = Legend(
+                origin = e.origin, homeStat = e.homeStat, shadows = e.shadows, vows = e.vows,
+                horizonMonths = e.horizonMonths, address = e.address, heroName = e.heroName,
+                seed = e.legendSeed, signedDay = e.day, signedAt = e.occurredAt, quickStart = e.quickStart,
+            )
+            val start = config.city.staticStart.getValue(e.origin).coerceIn(0, config.city.staticMax)
+            emit(EffectKind.STATIC, Reason.LEGEND_SIGNED, (start - staticCharge).toLong(), value = start.toLong())
+            staticCharge = start
+            idleDays = 0
+            comeback = null
+            note(Reason.LEGEND_SIGNED)
+        }
+
+        fun addStatic(delta: Int, reason: Reason, sourceId: String? = null, sourceName: String? = null, day: String = event.day) {
+            if (delta == 0 || !storyOn(day)) return
+            val next = (staticCharge + delta).coerceIn(0, config.city.staticMax)
+            if (next == staticCharge) return
+            emit(EffectKind.STATIC, reason, (next - staticCharge).toLong(), sourceId = sourceId, sourceName = sourceName, value = next.toLong(), day = day)
+            staticCharge = next
+        }
+
+        /**
+         * Offers the comeback quest if none is open. [closingDay] = offered while closing a day,
+         * so the user gets the whole next game day; otherwise the quest runs until today closes.
+         */
+        fun offerComeback(trigger: ComebackTrigger, closingDay: Boolean) {
+            if (!storyOn() || comeback != null) return
+            val expires = if (closingDay) LocalDate.parse(event.day).plusDays(1).toString() else event.day
+            comeback = ComebackState(event.occurredAt, event.day, expires, trigger)
+            emit(EffectKind.NOTE, Reason.COMEBACK_OFFERED, 0, value = trigger.ordinal.toLong())
+        }
+
+        /** Any positive action inside the window completes the comeback quest (spec § 7.2). */
+        fun tryCompleteComeback() {
+            val cb = comeback ?: return
+            if (event.occurredAt <= cb.offeredAt || event.day > cb.expiresAfterDay) return
+            comeback = null
+            inc(Keys.COMEBACKS)
+            note(Reason.COMEBACK_COMPLETED, value = cb.trigger.ordinal.toLong())
+            if (shakenUntil > event.occurredAt) shakenUntil = event.occurredAt
+            changeHp(config.comeback.rewardHp, Reason.COMEBACK_COMPLETED)
+            comebackHpDay = event.day
+            addStatic(config.comeback.rewardStatic, Reason.COMEBACK_COMPLETED)
+            val xp = config.comeback.rewardXp
+            if (xp > 0) { totalXp += xp; emit(EffectKind.XP, Reason.COMEBACK_COMPLETED, xp) }
+        }
+
+        private fun closeCityDay(day: String) {
+            val lg = legend ?: return
+            if (day < lg.signedDay) return
+            if (onVacation(day)) return // vacation: Static frozen, no offers (N13)
+            val active = lastPositiveDay == day
+            if (active) {
+                idleDays = 0
+                addStatic(config.city.staticActiveDay, Reason.STATIC_ACTIVE_DAY, day = day)
+            } else {
+                idleDays += 1
+                addStatic(config.city.staticIdleDay, Reason.STATIC_IDLE_DAY, day = day)
+            }
+            if (hp < config.city.staticLowHpBelow) addStatic(config.city.staticLowHpDay, Reason.STATIC_LOW_HP, day = day)
+            comeback?.let { if (day >= it.expiresAfterDay) { comeback = null; note(Reason.COMEBACK_EXPIRED, value = it.trigger.ordinal.toLong(), day = day) } }
+            if (idleDays >= config.comeback.offerAfterInactiveDays) offerComeback(ComebackTrigger.INACTIVE_DAYS, closingDay = true)
+            if (hp < config.comeback.offerBelowHp) offerComeback(ComebackTrigger.LOW_HP, closingDay = true)
+        }
+
+        /** Rolls the event's critical hit once (positive actions after the legend only). */
+        private fun rollCrit(): Boolean {
+            if (critRolled) return false
+            critRolled = true
+            val lg = legend ?: return false
+            if (event !is PositiveAction || event.occurredAt < lg.signedAt) return false
+            if (critDay != event.day) { critDay = event.day; critsToday = 0 }
+            if (critsToday >= config.surprise.critsPerDayMax) return false
+            if (!GameRng.of(lg.seed, event.id, "crit").chance(config.surprise.critPercent)) return false
+            critsToday += 1
+            note(Reason.CRITICAL_HIT)
+            return true
         }
 
         private fun decay(day: String) {
